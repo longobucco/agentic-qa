@@ -25,6 +25,7 @@ import re
 from pathlib import Path
 
 from benchmarks.osworld import arms, config, phase3
+from benchmarks.osworld.data import inconclusive_rule
 from benchmarks.osworld.runners.common import OBSERVATION_SURFACES, observation_surface
 
 HERE = Path(__file__).resolve().parent
@@ -130,6 +131,32 @@ AMENDMENTS = [
                  "a stage-1 table ranking the four arms must carry the caveat that one of them "
                  "reads text the others cannot see, so a difference in its favour is not "
                  "attributable to the prompt alone."),
+    },
+    {
+        "n": 5, "on": "2026-11-15",
+        "made_before": "any run of pkgfix3d existed",
+        "change": ("every run records a second, independent axis next to the official score: "
+                   "`result.json.infra_validity`, from one read-only probe of the guest taken "
+                   "after the agent stops and before scoring. Its `evidence_class` is derived by "
+                   "data/inconclusive_rule.py (sha256 " + inconclusive_rule.rule_hash()
+                   + ") from the probe ALONE. INCONCLUSIVE_ENVIRONMENT and UNKNOWN "
+                   "are excluded from pass rates and reported as their own classes."),
+        "why": ("INC-2026-11-15-01: a reward of 0.00 produced by getters that read nothing, on a "
+                "guest that was already gone, is not evidence about the agent. Three of the "
+                "renounced 69 runs were recorded that way."),
+        "justification": ("the two axes are never merged. The official checker's verdict, reward "
+                          "and source stay byte for byte as produced -- the class is a second "
+                          "field, never an override, and the verdict is deliberately not an input "
+                          "to the classification, or the class would depend on the outcome. The "
+                          "rule was frozen in its own commit (298c594) before anything applied "
+                          "it, because it decides the denominator of every pass rate."),
+        "cost": ("empty artefact capture is recorded but is NOT a criterion: an agent that never "
+                 "created the file also leaves files_captured 0, so keying on it would discard "
+                 "genuine agent failures. The B7 ambiguity therefore stays open and is declared. "
+                 "No guest recovery, no checker re-run, no retroactive relabelling: runs produced "
+                 "before this amendment keep their records and get UNKNOWN. An "
+                 "INCONCLUSIVE_ENVIRONMENT attempt may be repeated at most once, as a fresh run "
+                 "with a fresh sandbox, with the inconclusive artefacts preserved."),
     },
     {
         "n": 4, "on": "2026-11-15",
@@ -312,7 +339,9 @@ def build():
                       "the guarantee is detection, not prevention. The `code` arm sat at 7.1%, "
                       "which is why Gate B halts the campaign above 5% of a 40-run window."),
         },
-        "amendments": AMENDMENTS,
+        # sorted, so the order of the list in this file can never make the record look like a
+        # different chronology than the amendment numbers state
+        "amendments": sorted(AMENDMENTS, key=lambda a: a["n"]),
         "stages": list(STAGES),
         "groups": groups,
         "total_runs": sum(g["runs"] for g in groups),

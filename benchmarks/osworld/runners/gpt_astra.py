@@ -14,6 +14,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from benchmarks.osworld import arms, config, official_protocol, tasks
+from benchmarks.osworld.data import inconclusive_rule
+from benchmarks.osworld.env import sandbox as sandbox_mod
 from benchmarks.osworld.env import osworld_eval
 from benchmarks.osworld.runners import astra_common
 from benchmarks.osworld.runners.common import (
@@ -181,6 +183,48 @@ def _typed_texts(computer_inputs):
         acts = inp.get("actions") if isinstance(inp.get("actions"), list) else [inp]
         out += [a.get("text") or "" for a in acts if isinstance(a, dict) and a.get("action") == "type"]
     return out
+
+
+def _infra_validity(probe, out_dir, eval_rec):
+    """The infrastructural-validity record: the probe, its derived class, and audit fields.
+
+    Separate from the official score by construction. `rule_sha256` names the exact rule in force,
+    so a run states which classification it was produced under instead of relying on the reader
+    knowing.
+    """
+    ev = eval_rec if isinstance(eval_rec, dict) else {}
+    capture = ev.get("artefact_capture") or {}
+    rec = {
+        "guest_reachable_after_agent": probe,
+        "probe": "controller execute('true') after the agent; read-only, fails closed",
+        "rule_sha256": inconclusive_rule.rule_hash(),
+        # audit only -- see the rule's docstring for why neither is a criterion
+        "final_screenshot_present": (Path(out_dir) / "final.png").exists(),
+        "artefact_capture_files": capture.get("files_captured"),
+        "expected_getters": capture.get("expected_getters"),
+    }
+    rec["evidence_class"] = inconclusive_rule.classify(rec)
+    return rec
+
+
+def _guest_reachable_after_agent(ctrl):
+    """One read-only probe of the guest, taken after the agent has stopped. Fails CLOSED.
+
+    The decisive axis of data/inconclusive_rule.py: it says whether the environment was still
+    there, never whether the task was solved. An exception, a missing controller, or a
+    controller/proxy error body returned in place of output all count as NOT reachable -- that
+    last case is why `true` is checked through _controller_error_body: Controller.execute hands
+    back the proxy's 400 body as if it were the command's output.
+
+    Changes nothing in the guest, attempts no recovery, and never touches the checker.
+    """
+    if ctrl is None:
+        return None                      # nothing was provisioned: not a probe result
+    try:
+        out = ctrl.execute("true", timeout=20)
+    except Exception:
+        return False
+    return not sandbox_mod._controller_error_body(out)
 
 
 def _bounce_needed(events, steps_used):
@@ -549,6 +593,14 @@ def run(task, *, env, out, refs=None, dry=False):
                 print(f"[osworld] final-state capture after a tool-surface violation failed: {e}")
         return ""
 
+    # P2 (INC-2026-11-15-01, rule in data/inconclusive_rule.py): record whether the environment
+    # was still THERE when the agent stopped, as an axis separate from whatever the official
+    # checker is about to say. Taken before PRE_EVAL_WAIT and before scoring, so it describes the
+    # guest the agent actually worked against. Read-only, fails closed, changes nothing: no
+    # recovery is attempted and the checker is never re-run. The official verdict below is left
+    # byte for byte as produced -- this is a second field, never an override.
+    infra_probe = _guest_reachable_after_agent(ctrl)
+
     protocol_wait(config.PRE_EVAL_WAIT_S)   # upstream: sleep 20 before evaluate
     # Some official evaluators materialize their result in `postconfig` (for example a
     # vm_file such as /home/user/log.txt). Capture only after scoring, otherwise the read sees
@@ -587,6 +639,12 @@ def run(task, *, env, out, refs=None, dry=False):
         "id": task["id"], "bucket": tasks.bucket_of(task),
         "instruction": task["instruction"], "answer": answer,
         "eval_state": eval_state, "provenance": provenance,
+        # P2: the second axis, next to the official score and never over it. `evidence_class` is
+        # derived by data/inconclusive_rule.py from the probe ALONE -- the verdict is not an input,
+        # or the class would depend on the outcome. The audit fields are recorded and deliberately
+        # not criteria: an agent that never created the file also leaves files_captured 0, so
+        # keying on that would discard genuine agent failures (the B7 ambiguity stays open).
+        "infra_validity": _infra_validity(infra_probe, out, rec),
         "phase_seconds": phase_seconds(env, agent=agent_s, bounce=bounce_s),
         "agent_sessions": 2 if bounce else 1,
         "task_timeout_per_session_s": config.TASK_TIMEOUT,
