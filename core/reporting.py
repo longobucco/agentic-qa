@@ -42,12 +42,21 @@ def collect(results_dir, system):
             except Exception:
                 continue
             answer = ""
+            evidence_class = guest_reachable = None
             res = rdir / "result.json"
             if res.exists():
                 try:
                     r = json.loads(res.read_text())
                     answer = r.get("answer", "")
                     bucket = r.get("bucket") or bucket
+                    # Second axis, independent of the verdict (benchmarks/osworld/data/
+                    # inconclusive_rule.py): whether the environment was still there when the
+                    # agent stopped. Absent for every run produced before the rule, which the
+                    # rule itself classifies as UNKNOWN rather than assuming it was fine.
+                    iv = r.get("infra_validity")
+                    if isinstance(iv, dict):
+                        evidence_class = iv.get("evidence_class")
+                        guest_reachable = iv.get("guest_reachable_after_agent")
                 except Exception:
                     pass
             try:
@@ -57,6 +66,8 @@ def collect(results_dir, system):
             runs.append({
                 "idx": idx,
                 "verdict": e.get("verdict"),
+                "evidence_class": evidence_class,
+                "guest_reachable_after_agent": guest_reachable,
                 "reason": e.get("reason", ""),
                 "answer": answer,
                 "judge_rate": e.get("judge_success_rate"),
@@ -69,6 +80,11 @@ def collect(results_dir, system):
 def _ok(run):
     return run["verdict"] == "SUCCESS"
 
+
+# Validity-axis classes excluded from every pass rate. Imported by value, not from the rule
+# module, so core/ keeps no dependency on benchmarks/: the rule is the source of truth and this
+# list must match it (asserted in benchmarks/osworld/tests/test_inconclusive_integration.py).
+_EXCLUDED_EVIDENCE_CLASSES = {"INCONCLUSIVE_ENVIRONMENT", "UNKNOWN"}
 
 _INCONCLUSIVE_VERDICTS = {
     "ENVIRONMENT_ERROR",  # task's environment never prepared correctly (e.g. OSWorld config
@@ -83,8 +99,37 @@ _INCONCLUSIVE_VERDICTS = {
 def _env_error(run):
     """Neither evidence of agent success nor failure — excluded from pass-rate, variance, and
     per-bucket stats below. Reported as its own count instead of silently dropped: either kind
-    recurring is itself a finding."""
-    return run["verdict"] in _INCONCLUSIVE_VERDICTS
+    recurring is itself a finding.
+
+    TWO independent grounds, and a run is excluded if EITHER holds:
+
+    1. the verdict itself is inconclusive (_INCONCLUSIVE_VERDICTS above);
+    2. the run carries an inconclusive `evidence_class` on the validity axis
+       (benchmarks/osworld/data/inconclusive_rule.py). A guest that was gone when the agent
+       stopped makes the official verdict evidence about the environment, not the agent — the
+       verdict itself stays untouched, here and on disk. INC-2026-11-15-01.
+
+    A run with no validity record at all (every run produced before the rule) classifies as
+    UNKNOWN and is excluded too: it is not known to be sound, and assuming it was is exactly the
+    assumption that produced the incident. `evidence_class` absent means the field was never
+    written -- treated as UNKNOWN, not as a pass.
+    """
+    if run["verdict"] in _INCONCLUSIVE_VERDICTS:
+        return True
+    cls = run.get("evidence_class")
+    if cls is None:
+        return False          # pre-rule run: see _unclassified(), counted separately
+    return cls in _EXCLUDED_EVIDENCE_CLASSES
+
+
+def _unclassified(run):
+    """A judged run with no validity record: produced before the rule existed.
+
+    Kept OUT of _env_error so historical trees keep reporting the pass rates they always had --
+    silently moving every past run into an excluded class would rewrite every number in the thesis
+    -- but counted and printed, so the share of runs whose soundness is unknown is never invisible.
+    """
+    return run["verdict"] not in _INCONCLUSIVE_VERDICTS and run.get("evidence_class") is None
 
 
 def collect_infra_errors(results_dir, system):
@@ -140,8 +185,23 @@ def summarize(results_dir, system, *, title="Benchmark"):
         by_verdict = {}
         for r in env_errors:
             by_verdict[r["verdict"]] = by_verdict.get(r["verdict"], 0) + 1
+        by_class = {}
+        for r in env_errors:
+            c = r.get("evidence_class")
+            if c in _EXCLUDED_EVIDENCE_CLASSES:
+                by_class[c] = by_class.get(c, 0) + 1
         print(f"Excluded (inconclusive): {len(env_errors)} {by_verdict} — not evidence of "
               f"agent success or failure; see reasons below")
+        if by_class:
+            # The validity axis, reported on its own line: these runs have an ordinary verdict on
+            # disk and are excluded because the environment was gone, not because of what they
+            # scored (benchmarks/osworld/data/inconclusive_rule.py).
+            print(f"  of which by validity axis: {by_class} — the official verdict of each is "
+                  f"kept unchanged on disk")
+    unclassified = [r for rs in tasks.values() for r in rs["runs"] if _unclassified(r)]
+    if unclassified:
+        print(f"Validity axis not recorded: {len(unclassified)} run(s) predate "
+              f"data/inconclusive_rule.py — counted in the rates above, soundness unknown")
 
     infra = collect_infra_errors(results_dir, system)
     if infra:

@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from benchmarks.osworld import config
+from benchmarks.osworld.data.inconclusive_rule import EXCLUDED_FROM_PASS_RATE as EXCLUDED_EVIDENCE_CLASSES
 from benchmarks.osworld.gates.calibrate import mcnemar_p
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -28,15 +29,40 @@ REGISTER = ROOT / "docs" / "phase3" / "x22_look_register.jsonl"
 HARM_MEAN_POINTS = -10.0
 
 
+def _evidence_class(run_dir):
+    """The validity-axis class of one run, or None when the run predates the rule.
+
+    Read from result.json, never from the verdict: a pre-rule run has no record and is left as
+    None so historical trees keep behaving exactly as before, rather than being retro-excluded.
+    """
+    r = run_dir / "result.json"
+    if not r.exists():
+        return None
+    try:
+        iv = (json.loads(r.read_text()) or {}).get("infra_validity")
+    except ValueError:
+        return None
+    return iv.get("evidence_class") if isinstance(iv, dict) else None
+
+
 def task_outcomes(tree, tasks, runs_per_task, results_dir):
-    """{task: (passes, judged)} for the tasks of one arm."""
+    """{task: (passes, judged, inconclusive)} for the tasks of one arm.
+
+    A run counts as judged only if it is BOTH scored and conclusive on the validity axis
+    (benchmarks/osworld/data/inconclusive_rule.py). A run whose guest was gone when the agent
+    stopped carries an ordinary verdict on disk -- untouched -- but is not evidence about the
+    agent, so letting it complete a task would take a look on data the rule excludes.
+
+    `inconclusive` is returned, not discarded: a task held out of the look sample because its
+    environment broke is a SELECTION, and a silent one would be invisible. paired() reports it.
+    """
     out = {}
     root = Path(results_dir) / tree
     for task in tasks:
         d = root / task
         if not d.is_dir():
             continue
-        passes = judged = 0
+        passes = judged = inconclusive = 0
         for p in sorted(d.glob("run_*")):
             # A run is judged iff eval.json carries a verdict (core.results.is_done).
             # infra_error.json is the log of attempts that died before one, so a run holding both
@@ -50,10 +76,15 @@ def task_outcomes(tree, tasks, runs_per_task, results_dir):
             except ValueError:
                 continue
             if v not in ("SUCCESS", "FAILURE"):
+                inconclusive += 1
+                continue
+            cls = _evidence_class(p)
+            if cls in EXCLUDED_EVIDENCE_CLASSES:
+                inconclusive += 1
                 continue
             judged += 1
             passes += (v == "SUCCESS")
-        out[task] = (passes, judged)
+        out[task] = (passes, judged, inconclusive)
     return out
 
 
@@ -71,15 +102,25 @@ def paired(lock, results_dir=None, stratum=None):
     runs = s3["runs_per_task"]
     base = task_outcomes(groups["a0"]["tree"], tasks, runs, results_dir)
     armd = task_outcomes(groups["e1card2"]["tree"], tasks, runs, results_dir)
-    rows = []
+    rows, blocked = [], []
     for task in tasks:
-        b0, a0_ = base.get(task, (0, 0)), armd.get(task, (0, 0))
+        b0, a0_ = base.get(task, (0, 0, 0)), armd.get(task, (0, 0, 0))
         if b0[1] < runs or a0_[1] < runs:
+            # Incomplete pair: it carries no information and never enters a look. Separate the
+            # two reasons, because they are not the same finding -- a task still running is a
+            # matter of time, a task whose environment broke is a selection.
+            if b0[2] or a0_[2]:
+                blocked.append({"task": task, "inconclusive_base": b0[2],
+                                "inconclusive_arm": a0_[2]})
             continue
         rows.append({"task": task,
                      "base_pass": b0[0], "arm_pass": a0_[0], "runs": runs,
                      "gain_base": b0[0] >= 1, "gain_arm": a0_[0] >= 1,
                      "harm_base": b0[0] == runs, "harm_arm": a0_[0] == runs})
+    if blocked:
+        print(f"[gate C] {len(blocked)} task held out of the look sample by inconclusive runs "
+              f"(validity axis): {', '.join(b['task'][:8] for b in blocked[:12])}"
+              f"{' ...' if len(blocked) > 12 else ''}")
     return rows, len(tasks)
 
 

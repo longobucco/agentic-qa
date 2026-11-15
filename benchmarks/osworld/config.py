@@ -398,6 +398,14 @@ SUFFIX_IMAGES = {
     # image too would confound the comparison, which is the whole reason pkgfix3c shared it.
     "pkgfix3d": "ghcr.io/longobucco/osworld-ab@sha256:"
                 "5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e",
+    # Smoke of the C2 harness, on its OWN suffix and deliberately NOT a campaign: the lock does
+    # not declare it, phase3.py's CAMPAIGNS whitelist refuses it, and no group can be launched
+    # into it. The point is that proving registration, gates and provenance work on this commit
+    # must not create a `pkgfix3d` tree -- the first one freezes the tag, and anything still to
+    # correct (core.reporting denominators, the repetition rule) would then cost another suffix
+    # and another renunciation, as pkgfix3c just did. Same guest digest, as everywhere here.
+    "pkgfix3dsmoke": "ghcr.io/longobucco/osworld-ab@sha256:"
+                     "5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e",
 }
 
 
