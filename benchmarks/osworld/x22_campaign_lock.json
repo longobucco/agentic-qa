@@ -2,8 +2,8 @@
   "campaign": "x22",
   "about": "Confirmatory campaign of Phase 3, allocation confirmed by the user on 2026-11-12. Gate A refuses any group this lock does not declare.",
   "fixed_on": "2026-11-12",
-  "harness_tag": "phase3-confirmatory-frozen",
-  "tree_suffix": "pkgfix3c",
+  "harness_tag": "phase3-confirmatory-d-frozen",
+  "tree_suffix": "pkgfix3d",
   "model": "gpt-6-astra",
   "reasoning_effort": "max",
   "codex_cli_version": "0.153.4",
@@ -67,6 +67,15 @@
       "why": "the harness recorded `observation: screenshot` on every run, including the code arms, and that is false: `run_command` returns the exit code, stdout and stderr of the command to the model, capped at 8000 characters each. The statement is a protocol claim about what the model can see, so an arm that hands it text read from the guest was being described as if it saw only pixels.",
       "justification": "the alternative -- suppressing command output -- would make `run_command` useless and would change the arm X12 already measured. The honest fix is to declare the difference: GUI perception stays screenshot-only in every arm, command output is admitted in the code arms under the tool contract, and the record says so.",
       "cost": "`code2` is no longer comparable to the other three stage-1 arms on perception: a stage-1 table ranking the four arms must carry the caveat that one of them reads text the others cannot see, so a difference in its favour is not attributable to the prompt alone."
+    },
+    {
+      "n": 4,
+      "on": "2026-11-15",
+      "made_before": "any run of pkgfix3d existed",
+      "change": "the campaign restarts under the tree suffix `pkgfix3d` and a new tag, `phase3-confirmatory-d-frozen`. The 69 runs of the first attempt (suffix `pkgfix3c`, tag `phase3-confirmatory-frozen`, commit 8de94cf) are RENOUNCED: kept on disk as development data, never pooled into any pkgfix3d analysis, never reused in the primary.",
+      "why": "INC-2026-11-15-01. A Daytona sandbox that degrades AFTER the setup verification leaves no mark the harness records: the agent reports it cannot reach the application and answers [INFEASIBLE], the evaluator's getters then read nothing (files_captured 0, no final screenshot, the B7 ambiguity), and the official checker returns reward 0.00 with setup_error None. 3 of 69 runs were recorded as agent FAILUREs on that path. A reward of 0.00 produced by getters that read nothing is not evidence about the agent.",
+      "justification": "restarting costs 2.25M fresh input tokens, about 10% of one weekly window, against 1.61-1.85 windows for the whole stage and 2.83 available before the 29/11 no-run date. The alternative -- continuing and excluding the affected runs in analysis -- would decide the denominator of the primary result after seeing which runs it removes.",
+      "cost": "the 69 runs (63 a0, 6 e1card2, 4.8% of stage 3) are not reused. The defect itself is NOT fixed by this amendment: the minimal patch in this commit closes a verified fail-open liveness probe (_process_running read the proxy's error body as pgrep output) which is a real defect but demonstrably NOT the mechanism of those 3 runs. A guest-reachability check at scoring time (P2) would address it and is deliberately NOT included: it changes what counts as an agent verdict, so it is a method decision to pre-register on its own, not a bug fix. Until it is taken, runs of this class stay ambiguous and must be identified in analysis with results/_incidents/INC-2026-11-15-01/scan.py."
     }
   ],
   "stages": [
@@ -115,7 +124,7 @@
       "model": "astra",
       "arm": "a0",
       "set": "heldoutP",
-      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3c_official",
+      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3d_official",
       "tasks": 14,
       "runs_per_task": 5,
       "runs": 70
@@ -125,7 +134,7 @@
       "model": "astra",
       "arm": "e1card2",
       "set": "heldoutP",
-      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3c_e1card2_official",
+      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3d_e1card2_official",
       "tasks": 14,
       "runs_per_task": 5,
       "runs": 70
@@ -135,7 +144,7 @@
       "model": "astra",
       "arm": "e1b2",
       "set": "heldoutP",
-      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3c_e1b2_official",
+      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3d_e1b2_official",
       "tasks": 14,
       "runs_per_task": 5,
       "runs": 70
@@ -145,7 +154,7 @@
       "model": "astra",
       "arm": "code2",
       "set": "heldoutP",
-      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3c_code2_official",
+      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3d_code2_official",
       "tasks": 14,
       "runs_per_task": 5,
       "runs": 70
@@ -155,7 +164,7 @@
       "model": "astra",
       "arm": "a0",
       "set": "heldoutCsat",
-      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3c_official",
+      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3d_official",
       "tasks": 40,
       "runs_per_task": 2,
       "runs": 80
@@ -165,7 +174,7 @@
       "model": "astra",
       "arm": "e1card2",
       "set": "heldoutCsat",
-      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3c_e1card2_official",
+      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3d_e1card2_official",
       "tasks": 40,
       "runs_per_task": 2,
       "runs": 80
@@ -175,7 +184,7 @@
       "model": "astra",
       "arm": "a0",
       "set": "population361",
-      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3c_official",
+      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3d_official",
       "tasks": 361,
       "runs_per_task": 2,
       "runs": 722
@@ -185,7 +194,7 @@
       "model": "astra",
       "arm": "e1card2",
       "set": "population361",
-      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3c_e1card2_official",
+      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3d_e1card2_official",
       "tasks": 361,
       "runs_per_task": 2,
       "runs": 722
@@ -195,7 +204,7 @@
       "model": "astra",
       "arm": "a0",
       "set": "heldoutC",
-      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3c_official",
+      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3d_official",
       "tasks": 6,
       "runs_per_task": 5,
       "runs": 30
@@ -205,7 +214,7 @@
       "model": "astra",
       "arm": "e1card2",
       "set": "heldoutC",
-      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3c_e1card2_official",
+      "tree": "agent_computer_gpt6astra_max_codex01534_pkgfix3d_e1card2_official",
       "tasks": 6,
       "runs_per_task": 5,
       "runs": 30

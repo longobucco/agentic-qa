@@ -22,7 +22,7 @@ from benchmarks.osworld import config
 # image through config.SUFFIX_IMAGES, so a value absent from there would silently run on the
 # Phase-2 default digest -- config.resolve_image is what refuses that, and the whitelist here
 # stops a typo before it gets that far.
-CAMPAIGNS = ("pkgfix3", "pkgfix3c")
+CAMPAIGNS = ("pkgfix3", "pkgfix3c", "pkgfix3d")
 SUFFIX = os.environ.get("OSW_PHASE3_SUFFIX", "pkgfix3").strip() or "pkgfix3"
 if SUFFIX not in CAMPAIGNS:
     raise SystemExit(f"OSW_PHASE3_SUFFIX={SUFFIX!r}: expected one of {', '.join(CAMPAIGNS)}")
@@ -33,6 +33,8 @@ CAMPAIGN_SETS = {
     "pkgfix3": ("classF", "infeasible", "controls", "classP", "heldoutH", "heldoutP",
                 "heldoutPsat"),
     "pkgfix3c": ("heldoutP", "heldoutCsat", "population361", "heldoutC"),
+    # C2 (INC-2026-11-15-01): same four sets as pkgfix3c, own trees, no pooling with it.
+    "pkgfix3d": ("heldoutP", "heldoutCsat", "population361", "heldoutC"),
 }
 
 COMMON_ENV = {"OSW_POPULATION": "verified361", "OSW_MAX_STEPS": "100",

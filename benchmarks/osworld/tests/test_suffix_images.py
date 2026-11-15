@@ -25,7 +25,9 @@ def test_an_undeclared_suffix_is_refused_instead_of_falling_back():
     """The failure this prevents was observed live on 12/11: passing the DEV1 suffix through the
     wrong environment variable left the image on the Phase-2 digest with no error, so a whole
     tranche would have run on the wrong guest and only the provenance would have shown it."""
-    for bad in ("x", "pkgfix3d", "pkgfix3cdev2", "PKGFIX3C"):
+    # "pkgfix3d" used to be an example of an undeclared suffix; it became the C2 campaign
+    # (INC-2026-11-15-01), so the example moved on. The point of the test is unchanged.
+    for bad in ("x", "pkgfix3e", "pkgfix3cdev2", "PKGFIX3C"):
         with pytest.raises(SystemExit) as e:
             config.resolve_image("", (bad,))
         assert "not declared" in str(e.value)

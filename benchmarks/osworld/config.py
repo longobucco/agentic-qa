@@ -391,6 +391,13 @@ SUFFIX_IMAGES = {
     # as the other two: a diagnosis of the guest X22 runs on is only informative on that guest.
     "pkgfix3cdev1": "ghcr.io/longobucco/osworld-ab@sha256:"
                     "5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e",
+    # Confirmatory campaign, second attempt (C2 after INC-2026-11-15-01). Its own suffix because
+    # the first attempt's 69 runs are NOT reused: a guest that degraded after setup verification
+    # had its reward-0.00 recorded as an agent FAILURE, so that stratum is development data and
+    # must never pool with this one. Same guest digest as every other suffix here -- changing the
+    # image too would confound the comparison, which is the whole reason pkgfix3c shared it.
+    "pkgfix3d": "ghcr.io/longobucco/osworld-ab@sha256:"
+                "5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e",
 }
 
 

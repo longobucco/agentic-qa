@@ -32,8 +32,8 @@ ROOT = HERE.parents[1]
 LOCK = HERE / "x22_campaign_lock.json"
 POPULATION = ROOT / "scripts" / "g_protocol361_ids.txt"
 
-TAG = "phase3-confirmatory-frozen"
-SUFFIX = "pkgfix3c"
+TAG = "phase3-confirmatory-d-frozen"   # C2: a NEW tag, never a move of the old one
+SUFFIX = "pkgfix3d"
 EVALUATOR_COMMIT = "091f5ef1d5544bc74953c77875d5feb5bed30108"
 
 # Documents that wrote the arms: the failure analysis and the register the card texts were
@@ -58,7 +58,7 @@ LOG_DOCS = (
 _ID8 = re.compile(r"\b([0-9a-f]{8})\b")
 
 AMENDMENTS = [
-    {
+   {
         "n": 1, "on": "2026-11-12",
         "made_before": "any X22 run existed and any look boundary was frozen",
         "change": ("the primary stratum of stage 3 becomes `out_of_design` (the population minus "
@@ -130,6 +130,36 @@ AMENDMENTS = [
                  "a stage-1 table ranking the four arms must carry the caveat that one of them "
                  "reads text the others cannot see, so a difference in its favour is not "
                  "attributable to the prompt alone."),
+    },
+    {
+        "n": 4, "on": "2026-11-15",
+        "made_before": "any run of pkgfix3d existed",
+        "change": ("the campaign restarts under the tree suffix `pkgfix3d` and a new tag, "
+                   "`phase3-confirmatory-d-frozen`. The 69 runs of the first attempt (suffix "
+                   "`pkgfix3c`, tag `phase3-confirmatory-frozen`, commit 8de94cf) are RENOUNCED: "
+                   "kept on disk as development data, never pooled into any pkgfix3d analysis, "
+                   "never reused in the primary."),
+        "why": ("INC-2026-11-15-01. A Daytona sandbox that degrades AFTER the setup verification "
+                "leaves no mark the harness records: the agent reports it cannot reach the "
+                "application and answers [INFEASIBLE], the evaluator's getters then read nothing "
+                "(files_captured 0, no final screenshot, the B7 ambiguity), and the official "
+                "checker returns reward 0.00 with setup_error None. 3 of 69 runs were recorded as "
+                "agent FAILUREs on that path. A reward of 0.00 produced by getters that read "
+                "nothing is not evidence about the agent."),
+        "justification": ("restarting costs 2.25M fresh input tokens, about 10% of one weekly "
+                          "window, against 1.61-1.85 windows for the whole stage and 2.83 "
+                          "available before the 29/11 no-run date. The alternative -- continuing "
+                          "and excluding the affected runs in analysis -- would decide the "
+                          "denominator of the primary result after seeing which runs it removes."),
+        "cost": ("the 69 runs (63 a0, 6 e1card2, 4.8% of stage 3) are not reused. The defect "
+                 "itself is NOT fixed by this amendment: the minimal patch in this commit closes "
+                 "a verified fail-open liveness probe (_process_running read the proxy's error "
+                 "body as pgrep output) which is a real defect but demonstrably NOT the mechanism "
+                 "of those 3 runs. A guest-reachability check at scoring time (P2) would address "
+                 "it and is deliberately NOT included: it changes what counts as an agent "
+                 "verdict, so it is a method decision to pre-register on its own, not a bug fix. "
+                 "Until it is taken, runs of this class stay ambiguous and must be identified in "
+                 "analysis with results/_incidents/INC-2026-11-15-01/scan.py."),
     },
 ]
 

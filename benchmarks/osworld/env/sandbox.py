@@ -13,6 +13,7 @@ Two things handled here rather than by hand:
 CLI: python -m benchmarks.osworld.env.sandbox up|down <id>|list|resume <id>
 """
 import io
+import json
 import os
 import re
 import shutil
@@ -242,8 +243,40 @@ def _launch_binary(step):
     return os.path.basename(tokens[0]) if tokens else None
 
 
+def _controller_error_body(out):
+    """True when `out` is a controller/proxy ERROR RECORD rather than a command's output.
+
+    Controller.execute returns the error body as if it were output: it does
+    `json.loads(out).get("output", out)`, and a Daytona 400
+    {"statusCode":400,"code":"SANDBOX_NOT_RUNNING",...} has no "output" key, so the whole body
+    comes back as the command's stdout. Every liveness probe built on execute() therefore has to
+    reject it explicitly, or it FAILS OPEN on a dead guest -- which is exactly how a dead sandbox
+    was scored as an agent FAILURE (INC-2026-11-15-01: 3 of 69 runs).
+    """
+    s = (out or "").strip()
+    if not s.startswith("{"):
+        return False
+    try:
+        rec = json.loads(s)
+    except ValueError:
+        return False
+    return (isinstance(rec, dict) and "output" not in rec
+            and (rec.get("status") == "error" or "statusCode" in rec or "code" in rec))
+
+
 def _process_running(ctrl, name):
-    return bool((ctrl.execute(f"pgrep -f {name}", shell=True) or "").strip())
+    """True only when the guest ANSWERED and pgrep actually printed something.
+
+    Fails CLOSED: an unreachable guest means "not running", never "running". See
+    _controller_error_body for why the naive check was the opposite.
+    """
+    try:
+        out = ctrl.execute(f"pgrep -f {name}", shell=True) or ""
+    except Exception:
+        return False
+    if _controller_error_body(out):
+        return False
+    return bool(out.strip())
 
 
 # Launch targets that never open a window (headless/background helpers) -- checking them for a
