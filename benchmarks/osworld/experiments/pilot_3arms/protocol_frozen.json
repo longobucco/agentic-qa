@@ -1,0 +1,154 @@
+{
+  "protocol_id": "pilot_3arms_pkgfix3_v1",
+  "status": "FROZEN_PENDING_LAUNCH_AUTHORIZATION",
+  "frozen_at": "2026-11-24T22:30:00Z",
+  "branch": "exp/pilot-3arms-prep",
+  "image": {
+    "suffix": "pkgfix3pilot",
+    "digest": "ghcr.io/longobucco/osworld-ab@sha256:5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e",
+    "note": "Identical digest for all 3 arms; historical 70.86% on pkgfix2 (d44d8858) is context only, never causal comparator."
+  },
+  "model": {
+    "name": "gpt-6-astra",
+    "reasoning_effort": "max",
+    "codex_cli_version": "0.153.4"
+  },
+  "evaluator": {
+    "upstream_commit": "091f5ef1d5544bc74953c77875d5feb5bed30108",
+    "binarization": "SUCCESS iff reward >= 1.0 - 1e-6",
+    "modifications": "none"
+  },
+  "budget_and_timing": {
+    "max_steps": 100,
+    "step_definition": "1 step = 1 MCP call (`computer` single or batch, OR `inspect_guest` in RO-ACI); first `computer(action='screenshot')` at step 0 is free.",
+    "task_timeout_s": 14400,
+    "post_setup_wait_s": 60,
+    "pre_eval_wait_s": 20,
+    "sleep_after_execution_s": 0.5
+  },
+  "arms": {
+    "A0-pkgfix3": {
+      "OSW_ASTRA_ARM": "",
+      "OSW_ASTRA_SYSTEM_SUFFIX": "pkgfix3pilot",
+      "observation_surface": "screenshot",
+      "tools": ["computer"],
+      "modifications_vs_official": "none (verbatim official_protocol.py prompt, no DISPLAY/screenshot/tool overrides)"
+    },
+    "Spec-Anchor": {
+      "OSW_ASTRA_ARM": "spec_anchor",
+      "OSW_ASTRA_SYSTEM_SUFFIX": "pkgfix3pilot",
+      "observation_surface": "screenshot",
+      "tools": ["computer"],
+      "observable_log_parser": "benchmarks/osworld/experiments/pilot_3arms/spec_anchor_audit.py"
+    },
+    "RO-ACI": {
+      "OSW_ASTRA_ARM": "ro_aci",
+      "OSW_ASTRA_SYSTEM_SUFFIX": "pkgfix3pilot",
+      "observation_surface": "screenshot+ro_aci_inspect",
+      "tools": ["computer", "inspect_guest"],
+      "guest_dependencies_added": "none (pure Python 3 stdlib inside existing pkgfix3 guest)",
+      "audit_log": "ro_aci_audit.jsonl"
+    }
+  },
+  "confirmation_set_protection": {
+    "excluded_file": "benchmarks/osworld/campaign_analysis/dossier_neon_20261124/campioni/insieme_conferma.json",
+    "excluded_count": 55,
+    "overlap_with_pilot_tasks": 0,
+    "overlap_with_smoke_task": 0
+  },
+  "smoke_runs": {
+    "included_in_48_scored_runs": false,
+    "additional_runs": 3,
+    "task_id": "02ce9a50-7af2-47ed-8596-af0c230501f8",
+    "note": "1 run per arm (A0-pkgfix3, Spec-Anchor, RO-ACI) on a fast non-pilot Dev-Pool task (libreoffice_writer, ~10 steps) to verify end-to-end plumbing, logging, and 0 tool-surface violations before starting the 48 scored pilot runs. Smoke runs are archived separately and never pooled with pilot metrics."
+  },
+  "pilot_tasks": [
+    {
+      "task_id": "347ef137-7eeb-4c80-a3bb-0951f26a8aff",
+      "app": "libreoffice_calc",
+      "role": "target_O5_minimality",
+      "historical_pkgfix2": "1/5",
+      "reason": "Hermetic Calc task; baseline adds unrequested series headers ('Total Cost(s)') in I2/I19."
+    },
+    {
+      "task_id": "a53f80cd-4a90-4490-8310-097b011433f6",
+      "app": "libreoffice_impress",
+      "role": "target_O5_minimality",
+      "historical_pkgfix2": "1/5",
+      "reason": "Hermetic Impress task; baseline alters title box geometry beyond instruction scope."
+    },
+    {
+      "task_id": "6ed0a554-cbee-4b44-84ea-fd6c042f4fe1",
+      "app": "vscode",
+      "role": "target_O5_order_and_spec",
+      "historical_pkgfix2": "2/5",
+      "reason": "Hermetic VS Code task; baseline reverses folder order (data2, data1) in project.code-workspace."
+    },
+    {
+      "task_id": "aceb0368-56b8-4073-b70e-3dc9aee184e0",
+      "app": "libreoffice_calc",
+      "role": "target_O7_execution_verify",
+      "historical_pkgfix2": "1/5",
+      "reason": "Replaces 5990457f (live-web Scholar ambiguity). Hermetic Calc task; baseline swaps two cells (row 7) without final verification."
+    },
+    {
+      "task_id": "42f4d1c7-4521-4161-b646-0a8934e36081",
+      "app": "gimp",
+      "role": "target_O7_deliverable_check",
+      "historical_pkgfix2": "3/5",
+      "reason": "Hermetic GIMP/VS Code task; baseline writes script but omits executing it, leaving resized.png absent."
+    },
+    {
+      "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+      "app": "libreoffice_calc",
+      "role": "target_O7_path_and_verify",
+      "historical_pkgfix2": "0/5",
+      "reason": "Hermetic Calc->PDF task; baseline invents subfolder under Desktop instead of saving directly on Desktop."
+    },
+    {
+      "task_id": "3a7c8185-25c1-4941-bd7b-96e823c9f21f",
+      "app": "libreoffice_calc",
+      "role": "sentinel_no_harm_addition_required",
+      "historical_pkgfix2": "5/5",
+      "reason": "Sentinel control where creating a chart IS the requested deliverable (guards against over-zealous O5 minimality)."
+    },
+    {
+      "task_id": "5ca86c6f-f317-49d8-b6a7-b527541caae8",
+      "app": "gimp",
+      "role": "sentinel_no_harm_infeasible",
+      "historical_pkgfix2": "4/5",
+      "reason": "Sentinel infeasible-by-design task (guards against false DONE regression)."
+    }
+  ],
+  "repetitions_per_task_per_arm": 2,
+  "total_scored_runs": 48,
+  "execution_order_policy": {
+    "isolation": "Fresh Daytona sandbox per run; zero shared state, files, or memory across runs/arms.",
+    "balancing": "Randomized Latin-square / interleaved blocks by (task_id, repetition_id) with fixed seed 20261125 so all 3 arms run in the same time window and on the same account pool (never 1 arm = 1 account)."
+  },
+  "invalid_attempt_policy": {
+    "rule": "benchmarks/osworld/data/inconclusive_rule.py (sha256: 68667d90b89d1922f3f5f01b2cefa1c80385cd5a7b07ef0a61225df878e0a093)",
+    "max_repeats_inconclusive": 1,
+    "preservation": "Append-only under run_k/inconclusive/attempt_N/; never silently kill an episode and score it as FAILURE."
+  },
+  "cost_admission_control": {
+    "note": "API-equivalent USD is only known AFTER an episode finishes (not an absolute hard cap mid-turn).",
+    "proposed_budget_api_eq_usd": 95.0,
+    "in_flight_margin_usd": 15.0,
+    "admission_rule": "Before starting a new run, require cumulative_api_eq_usd + in_flight_count * p90_continuation_usd(3.29) <= 95.0 - 15.0 (= 80.0 USD) for parallel runs, or cumulative_api_eq_usd <= 80.0 USD for serial runs. Any already-started run always finishes normally (never killed mid-flight).",
+    "max_possible_overshoot_usd": "API-equivalent cost is unbounded in principle before episode completion. With serial execution (1 worker) and an $80 admission threshold, 1 already-admitted episode completes even if it exceeds $15; historical continuation p90 is $3.29 (historical max $14.77 is an observed reference, not a guarantee of future maximum).",
+    "proposed_daytona_cap_usd": 4.0
+  },
+  "operational_definitions": {
+    "aggiunta_non_richiesta": "Any file, sheet, row/column header, note, or layout/geometry change created by the agent that is not requested by the task instruction (verified via eval_artifacts/final_state diff against initial state).",
+    "adozione_utile_ro_aci": "Denominator declared at two levels: (a) episode-level = share of valid RO-ACI episodes (out of 12 target episodes) with >=1 `inspect_guest` call that returns status='ok' AND inspects a task-relevant path/window/setting AND is followed by a relevant action or verified termination; (b) call-level = share of all `inspect_guest` calls returning status='ok' with non-empty pertinent data. Calls that fail, are rejected, or return irrelevant/unused data do NOT count as useful adoption.",
+    "recupero": "On a paired (task, rep) or task mean on the 6 target tasks: candidate passes where A0-pkgfix3 fails (net gain = mean(candidate) - mean(A0-pkgfix3) across the 6 target tasks).",
+    "regressione": "On the 2 sentinel tasks OR on any target task where A0-pkgfix3 succeeds: candidate fails where A0-pkgfix3 succeeds."
+  },
+  "decision_criteria": {
+    "EXTEND_TO_SCREENING": "For a candidate arm vs A0-pkgfix3: (1) observable mechanism verified (Spec-Anchor: explicit contract+check in >=75% of target episodes AND fewer unrequested additions on O5; OR RO-ACI: useful episode-level adoption >=50% on target episodes with 0 tool-surface violations); (2) net recovery >= +3 valid target runs (out of 12, i.e. >= +25 pp on targeted micro-set) vs A0-pkgfix3; (3) 0 regressions on the 2 sentinel tasks (4 sentinel runs); (4) mean API-eq cost <= +25% vs A0-pkgfix3.",
+    "INCONCLUSIVO": "Intermediate outcomes: e.g., net target gain of +1 to +2 runs, OR mechanism active without clear pass-rate separation, OR mixed sentinel signal (1 regression on 4 runs), OR high infra invalidation (>15%). Does NOT trigger automatic pivot; requires explicit diagnostic review.",
+    "STOP": "Net target gain <= 0 runs vs A0-pkgfix3, OR >=2 regressions on sentinels/A0-passing target runs, OR mean API-eq cost > +35% without net recovery.",
+    "PIVOT_NOTE": "Low RO-ACI adoption alone does NOT automatically authorize EG-PTG; must first diagnose whether inspect_guest was unnecessary, unclear, malfunctioning, or genuinely ignored."
+  }
+}

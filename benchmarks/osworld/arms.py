@@ -95,11 +95,50 @@ CODE2_CONTRACT = (
     "any other shell, exec, or code-execution tool.")
 CODE2_CARD = CODE_CARD + CODE2_CONTRACT
 
+# Pilot 3-arm experimental arms (branch exp/pilot-3arms-prep; zero changes to frozen arms above).
+# 1. spec_anchor: same computer-only tool surface, same screenshot observation; enforces an
+#    explicit, log-observable task contract (deliverables, paths/order, do-not-modify scope) and
+#    final visual/state check before DONE, preserving the official [INFEASIBLE] rule unchanged.
+SPEC_ANCHOR_CARD = (
+    "Structured execution discipline:\n"
+    "1. Before making any modifying action, inspect the initial screen and establish a minimal "
+    "task contract listing: (a) each explicit deliverable requested, (b) exact target paths, "
+    "filenames, or ordering stated in the instruction, and (c) what must NOT be added, renamed, "
+    "reformatted, or resized unless explicitly requested. If using Code Mode, emit this contract "
+    "once via text(\"[TASK_CONTRACT] ... [/TASK_CONTRACT]\").\n"
+    "2. Do not add unrequested headers, notes, helper columns, new files, or layout changes; "
+    "only create additions that are explicitly requested as deliverables.\n"
+    "3. Before concluding DONE, visually verify every explicit deliverable against your contract "
+    "and include a concise [SPEC_CHECK] ... [/SPEC_CHECK] block in your final response stating "
+    "each verified deliverable and confirming no unrequested edits were left behind.\n"
+    "4. Keep the official [INFEASIBLE] rule unchanged: if a task is genuinely impossible, "
+    "declare [INFEASIBLE] without inventing workarounds."
+)
+
+# 2. ro_aci: asymmetric read-only observation extension (`inspect_guest`) next to `computer`.
+#    All modifications remain GUI-only via `computer`; `inspect_guest` provides bounded read-only
+#    inspection of guest files, Office document structure, mapped windows, and gsettings values.
+RO_ACI_CARD = (
+    "Additional read-only inspection tool (`inspect_guest`):\n"
+    "- You have a second MCP tool, `inspect_guest`, strictly for read-only inspection inside the "
+    "Ubuntu desktop (`op` in: `list_dir`, `read_text`, `inspect_office`, `list_windows`, "
+    "`gsettings_get`).\n"
+    "- All modifications must still be performed through the GUI (`computer`). `inspect_guest` "
+    "cannot write files or run arbitrary shell commands.\n"
+    "- Each `inspect_guest` call consumes 1 step of the same 100-step budget as `computer`.\n"
+    "- Use `inspect_guest` only when direct read-only inspection clarifies existing files, "
+    "persisted document structure/contents, window state, or settings (e.g., verifying saved "
+    "paths, exact ordering, or table/text contents before concluding DONE).\n"
+    "- Use only `computer`, `inspect_guest`, and permitted MCP resource functions. Do not call "
+    "any other tool (such as `apply_patch` or host shell/exec tools)."
+)
+
 ADDENDA = {"e1card": E1_CARD, "e1bounce": E1_CARD, "e1b": E1B_CARD, "e1card2": E1C2_CARD,
-           "code": CODE_CARD, "e1b2": E1B2_CARD, "code2": CODE2_CARD}
+           "code": CODE_CARD, "e1b2": E1B2_CARD, "code2": CODE2_CARD,
+           "spec_anchor": SPEC_ANCHOR_CARD, "ro_aci": RO_ACI_CARD}
 BOUNCE_ARMS = frozenset({"e1bounce"})
 # MCP tools an arm adds next to `computer` (mcp/server.py registers them only for that arm).
-ARM_TOOLS = {"code": ("run_command",), "code2": ("run_command",)}
+ARM_TOOLS = {"code": ("run_command",), "code2": ("run_command",), "ro_aci": ("inspect_guest",)}
 
 
 def bounces(name):

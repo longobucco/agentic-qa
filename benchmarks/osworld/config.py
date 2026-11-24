@@ -406,6 +406,10 @@ SUFFIX_IMAGES = {
     # and another renunciation, as pkgfix3c just did. Same guest digest, as everywhere here.
     "pkgfix3dsmoke": "ghcr.io/longobucco/osworld-ab@sha256:"
                      "5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e",
+    # Isolated suffix for the 3-arm pilot (A0-pkgfix3, Spec-Anchor, RO-ACI) on the exact same
+    # pkgfix3 digest; prevents any collision with archived pkgfix3/pkgfix3c/pkgfix3d trees.
+    "pkgfix3pilot": "ghcr.io/longobucco/osworld-ab@sha256:"
+                    "5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e",
 }
 
 

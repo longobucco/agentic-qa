@@ -35,6 +35,8 @@ OBSERVATION_SURFACES = {
     "screenshot": "1920x1080 screenshots only, returned by the computer tool",
     "screenshot+command_output": ("1920x1080 screenshots, plus the exit code, stdout and stderr of "
                                  "each run_command call, capped at 8000 characters each"),
+    "screenshot+ro_aci_inspect": ("1920x1080 screenshots, plus bounded read-only structured "
+                                  "inspection from inspect_guest (<=8192 chars, zero write access)"),
 }
 
 
@@ -45,10 +47,15 @@ def active_arm():
 
 
 def observation_surface(arm=None):
-    """`screenshot`, or `screenshot+command_output` when the arm adds a tool that returns text."""
+    """`screenshot`, `screenshot+command_output`, or `screenshot+ro_aci_inspect`."""
     from benchmarks.osworld import arms as _arms
     arm = active_arm() if arm is None else arm
-    return "screenshot+command_output" if _arms.tools(arm) else "screenshot"
+    added = _arms.tools(arm)
+    if "run_command" in added:
+        return "screenshot+command_output"
+    if "inspect_guest" in added:
+        return "screenshot+ro_aci_inspect"
+    return "screenshot"
 
 
 def _harness_revision(root=CHECKOUT_ROOT):
@@ -71,6 +78,8 @@ HARNESS_REVISION = _harness_revision()
 MCP_STATE_FILE = "mcp_state.json"
 # Written by the code arm's run_command (mcp/command_tool.py): one line per command.
 COMMAND_LOG_FILE = "commands.jsonl"
+# Written by the ro_aci arm's inspect_guest (mcp/ro_aci.py): one line per request (incl. rejections).
+RO_ACI_LOG_FILE = "ro_aci_audit.jsonl"
 
 
 def official_max_turns():
@@ -89,6 +98,7 @@ def mcp_child_env(out_dir=None):
     if out_dir is not None:
         env["OSW_MCP_STATE_FILE"] = str(Path(out_dir) / MCP_STATE_FILE)
         env["OSW_COMMAND_LOG"] = str(Path(out_dir) / COMMAND_LOG_FILE)
+        env["OSW_RO_ACI_LOG"] = str(Path(out_dir) / RO_ACI_LOG_FILE)
     return env
 
 

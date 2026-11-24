@@ -341,5 +341,9 @@ def test_the_observation_surface_is_recorded_per_arm():
     assert common.observation_surface("e1b2") == "screenshot"
     assert common.observation_surface("code") == "screenshot+command_output"
     assert common.observation_surface("code2") == "screenshot+command_output"
-    assert set(common.OBSERVATION_SURFACES) == {"screenshot", "screenshot+command_output"}
+    assert common.observation_surface("spec_anchor") == "screenshot"
+    assert common.observation_surface("ro_aci") == "screenshot+ro_aci_inspect"
+    assert set(common.OBSERVATION_SURFACES) == {
+        "screenshot", "screenshot+command_output", "screenshot+ro_aci_inspect"
+    }
     assert "8000" in common.OBSERVATION_SURFACES["screenshot+command_output"]

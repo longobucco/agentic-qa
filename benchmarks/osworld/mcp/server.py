@@ -10,7 +10,7 @@ import os
 from mcp.server.fastmcp import FastMCP, Image
 
 from benchmarks.osworld.env.controller import Controller
-from benchmarks.osworld.mcp import command_tool
+from benchmarks.osworld.mcp import command_tool, ro_aci
 from benchmarks.osworld.mcp.official_computer import ComputerSession, write_state
 
 mcp = FastMCP("osworld")
@@ -79,9 +79,11 @@ def computer(action: str = "", coordinate: list[int] | None = None,
 
 
 _COMMAND_LOG = os.environ.get("OSW_COMMAND_LOG", "")
+_RO_ACI_LOG = os.environ.get("OSW_RO_ACI_LOG", "")
+_ENABLED_ARM_TOOLS = set(os.environ.get("OSW_ARM_TOOLS", "").split(","))
 
 # Only under an arm that declares it (OSW_ARM_TOOLS, set by the runner from arms.tools).
-if "run_command" in os.environ.get("OSW_ARM_TOOLS", "").split(","):
+if "run_command" in _ENABLED_ARM_TOOLS:
     @mcp.tool()
     def run_command(command: str, timeout: int = command_tool.DEFAULT_TIMEOUT_S) -> str:
         """Run one bash command inside the Ubuntu desktop and return its exit code, stdout and
@@ -90,6 +92,33 @@ if "run_command" in os.environ.get("OSW_ARM_TOOLS", "").split(","):
         try:
             return command_tool.run_command(_session, _ctrl, command, timeout,
                                             log_path=_COMMAND_LOG)
+        finally:
+            write_state(_STATE_FILE, steps_used=_session.steps_used,
+                        max_steps=_session.max_steps)
+
+
+if "inspect_guest" in _ENABLED_ARM_TOOLS:
+    @mcp.tool()
+    def inspect_guest(
+        op: str,
+        path: str | None = None,
+        schema: str | None = None,
+        key: str | None = None,
+        max_depth: int = 2,
+        max_bytes: int = ro_aci.MAX_OUTPUT_CHARS,
+        timeout: int = ro_aci.DEFAULT_TIMEOUT_S,
+    ) -> str:
+        """Strictly read-only inspection inside the Ubuntu desktop.
+        op is one of: list_dir (path, max_depth), read_text (path, max_bytes),
+        inspect_office (path for .xlsx/.ods/.docx/.pptx/.csv/.json/.yaml),
+        list_windows (), gsettings_get (schema, key).
+        Each call counts as one step of the 100-step budget."""
+        try:
+            return ro_aci.inspect_guest(
+                _session, _ctrl, op, path=path, schema=schema, key=key,
+                max_depth=max_depth, max_bytes=max_bytes, timeout=timeout,
+                log_path=_RO_ACI_LOG,
+            )
         finally:
             write_state(_STATE_FILE, steps_used=_session.steps_used,
                         max_steps=_session.max_steps)
