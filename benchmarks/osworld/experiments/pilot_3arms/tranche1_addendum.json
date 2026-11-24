@@ -1,0 +1,119 @@
+{
+  "addendum_id": "pilot_3arms_pkgfix3_tranche1_addendum_v1",
+  "parent_protocol": "benchmarks/osworld/experiments/pilot_3arms/protocol_frozen.json",
+  "parent_protocol_id": "pilot_3arms_pkgfix3_v1",
+  "status": "FROZEN_BEFORE_LAUNCH",
+  "frozen_at": "2026-11-24T23:10:00Z",
+  "branch": "exp/pilot-3arms-prep",
+  "scope": {
+    "tranche": 1,
+    "repetitions_per_task_per_arm": 1,
+    "tasks_count": 8,
+    "target_tasks_count": 6,
+    "sentinel_tasks_count": 2,
+    "arms_count": 3,
+    "max_authorized_llm_attempts": 24,
+    "auto_retry_policy": "DISABLED (0 retries; any invalid/inconclusive attempt is recorded and never replaced without explicit authorization)",
+    "second_repetition_authorized": false,
+    "confirmation_set_excluded": {
+      "file": "benchmarks/osworld/campaign_analysis/dossier_neon_20261124/campioni/insieme_conferma.json",
+      "count": 55,
+      "overlap": 0
+    }
+  },
+  "frozen_tasks": [
+    {
+      "task_id": "347ef137-7eeb-4c80-a3bb-0951f26a8aff",
+      "app": "libreoffice_calc",
+      "group": "target",
+      "role": "target_O5_minimality"
+    },
+    {
+      "task_id": "a53f80cd-4a90-4490-8310-097b011433f6",
+      "app": "libreoffice_impress",
+      "group": "target",
+      "role": "target_O5_minimality"
+    },
+    {
+      "task_id": "6ed0a554-cbee-4b44-84ea-fd6c042f4fe1",
+      "app": "vscode",
+      "group": "target",
+      "role": "target_O5_order_and_spec"
+    },
+    {
+      "task_id": "aceb0368-56b8-4073-b70e-3dc9aee184e0",
+      "app": "libreoffice_calc",
+      "group": "target",
+      "role": "target_O7_execution_verify"
+    },
+    {
+      "task_id": "42f4d1c7-4521-4161-b646-0a8934e36081",
+      "app": "gimp",
+      "group": "target",
+      "role": "target_O7_deliverable_check"
+    },
+    {
+      "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+      "app": "libreoffice_calc",
+      "group": "target",
+      "role": "target_O7_path_and_verify"
+    },
+    {
+      "task_id": "3a7c8185-25c1-4941-bd7b-96e823c9f21f",
+      "app": "libreoffice_calc",
+      "group": "sentinel",
+      "role": "sentinel_no_harm_addition_required"
+    },
+    {
+      "task_id": "5ca86c6f-f317-49d8-b6a7-b527541caae8",
+      "app": "gimp",
+      "group": "sentinel",
+      "role": "sentinel_no_harm_infeasible"
+    }
+  ],
+  "step_vs_tool_call_convention": {
+    "summary": "agent_tool_calls is systematically agent_steps_used + 1 whenever the agent starts with an initial computer(action='screenshot') call at step 0.",
+    "mechanism": "In benchmarks/osworld/mcp/server.py, the very first computer(action='screenshot') at steps_used == 0 is free (does not increment steps_used) so the agent can observe the initial screen without spending step 1. Every subsequent computer call and EVERY inspect_guest call (both ok and rejected_guest) increments steps_used by 1 against the shared max_steps=100 budget.",
+    "smoke_verification": {
+      "A0-pkgfix3": "15 steps_used / 16 tool_calls (1 free initial screenshot + 15 billable computer calls)",
+      "Spec-Anchor": "11 steps_used / 12 tool_calls (1 free initial screenshot + 11 billable computer calls)",
+      "RO-ACI": "20 steps_used / 21 tool_calls (1 free initial screenshot + 17 billable computer calls + 3 billable inspect_guest calls; ro_aci_audit.jsonl confirms 1 step charged per inspect_guest call including rejected_guest)"
+    }
+  },
+  "execution_order": {
+    "schedule_file": "benchmarks/osworld/experiments/pilot_3arms/tranche1_schedule.json",
+    "policy": "Serial execution, fresh Daytona sandbox per episode, zero shared state across arms. Tasks are grouped so the 3 arms of each task run adjacently in time. Arm order within each task is balanced across the 8 tasks (seed=20261125): A0-pkgfix3 is 1st in 3 tasks, 2nd in 2, 3rd in 3; Spec-Anchor is 1st in 3, 2nd in 3, 3rd in 2; RO-ACI is 1st in 2, 2nd in 3, 3rd in 3."
+  },
+  "validity_and_invalids": {
+    "valid_attempt_definition": "An episode is valid iff (1) infra_validity.evidence_class == 'AGENT_EVIDENCE' under benchmarks/osworld/data/inconclusive_rule.py (sha256: 68667d90b89d1922f3f5f01b2cefa1c80385cd5a7b07ef0a61225df878e0a093), (2) contaminated == False, (3) provenance.harness_dirty == False and provenance.image matches pkgfix3 digest, and (4) eval.json contains a valid official verdict (SUCCESS or FAILURE).",
+    "invalid_handling": "Invalid or inconclusive attempts remain recorded in their run directory and in the tranche manifest. No automatic retry or replacement is performed within this 24-run authorization. Paired task comparisons involving an invalid attempt are classified as 'non confrontabile per invalidazione'."
+  },
+  "account_and_quota_policy": {
+    "account": "gpt1 (prolite) only, after fresh read-only wham/usage probe and exclusive reservation via reservation.py",
+    "gpt2_excluded": "gpt2 (week_used=97%) is strictly excluded.",
+    "week_used_none_note": "week_used=None on gpt1 prolite is NOT interpreted as unlimited weekly quota; quota is re-checked read-only before each task block (every 3 runs) and execution halts immediately if allowed==False, limit_reached==True, or 5h_used >= 90%."
+  },
+  "economic_admission_rules": {
+    "planned_api_eq_budget_usd": 45.0,
+    "max_new_daytona_spend_usd": 2.0,
+    "per_episode_api_reserve_usd": 2.5,
+    "per_episode_daytona_reserve_usd": 0.15,
+    "admission_condition": "Before launching episode i (serial, 1 worker), require: cumulative_api_eq_usd + 2.50 <= 45.00 AND cumulative_daytona_usd + 0.15 <= 2.00.",
+    "overshoot_disclosure": "API-equivalent cost is only known post-episode, so $45.00 is a planning threshold rather than a guaranteed hard cap mid-turn. With serial execution and a $2.50 reserve (admission ceiling $42.50), an already-admitted episode is never killed mid-flight and could exceed $2.50 (historical continuation p90 is $3.29; historical max $14.77 is an observed reference, not a future upper bound)."
+  },
+  "intermediate_checkpoint_criteria": {
+    "note": "Do NOT apply the +3/12 screening threshold to Tranche 1 (only 6 target episodes per arm). Do NOT declare a definitive winner on 1 repetition.",
+    "categories": {
+      "PROSEGUIBILE": "Valid execution and sufficiently observable mechanisms to justify authorizing Repetition 2.",
+      "INCONCLUSIVO": "Insufficient or mixed evidence across the 6 target tasks.",
+      "BLOCCO_TECNICO": "Comparison compromised by an operational or technical defect.",
+      "SEGNALE_NEGATIVO": "Documented regressions or waste requiring a decision before spending further quota."
+    },
+    "required_reporting": [
+      "Paired matrix on the 6 target tasks (A0 FAIL->cand PASS, A0 PASS->cand FAIL, both PASS, both FAIL, uncomparable due to invalidation)",
+      "2 sentinel tasks reported separately (never pooled into the 6-target denominator)",
+      "Spec-Anchor 4-level audit: markers present / contract faithful to instruction / verification actually executed / plausible prevention of target defect",
+      "RO-ACI 4-level audit: simple invocation / valid & pertinent call (security rejection is correct control, NOT useful adoption) / information used correctly / plausible contribution to verification or repair"
+    ]
+  }
+}

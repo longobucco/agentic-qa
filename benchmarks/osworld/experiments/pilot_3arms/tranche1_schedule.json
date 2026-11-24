@@ -1,0 +1,93 @@
+{
+  "schedule_id": "pilot_3arms_pkgfix3_tranche1_schedule_v1",
+  "seed": 20261125,
+  "total_runs": 24,
+  "arm_definitions": {
+    "A0-pkgfix3": {
+      "OSW_ASTRA_ARM": "",
+      "OSW_ASTRA_SYSTEM_SUFFIX": "pkgfix3pilot",
+      "system_name": "agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_official"
+    },
+    "Spec-Anchor": {
+      "OSW_ASTRA_ARM": "spec_anchor",
+      "OSW_ASTRA_SYSTEM_SUFFIX": "pkgfix3pilot",
+      "system_name": "agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_specanchor_official"
+    },
+    "RO-ACI": {
+      "OSW_ASTRA_ARM": "ro_aci",
+      "OSW_ASTRA_SYSTEM_SUFFIX": "pkgfix3pilot",
+      "system_name": "agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_roaci_official"
+    }
+  },
+  "position_balance": {
+    "A0-pkgfix3": {"1st": 3, "2nd": 2, "3rd": 3},
+    "Spec-Anchor": {"1st": 3, "2nd": 3, "3rd": 2},
+    "RO-ACI": {"1st": 2, "2nd": 3, "3rd": 3}
+  },
+  "blocks": [
+    {
+      "block_index": 1,
+      "task_id": "347ef137-7eeb-4c80-a3bb-0951f26a8aff",
+      "app": "libreoffice_calc",
+      "group": "target",
+      "role": "target_O5_minimality",
+      "arm_order": ["Spec-Anchor", "RO-ACI", "A0-pkgfix3"]
+    },
+    {
+      "block_index": 2,
+      "task_id": "a53f80cd-4a90-4490-8310-097b011433f6",
+      "app": "libreoffice_impress",
+      "group": "target",
+      "role": "target_O5_minimality",
+      "arm_order": ["RO-ACI", "A0-pkgfix3", "Spec-Anchor"]
+    },
+    {
+      "block_index": 3,
+      "task_id": "6ed0a554-cbee-4b44-84ea-fd6c042f4fe1",
+      "app": "vscode",
+      "group": "target",
+      "role": "target_O5_order_and_spec",
+      "arm_order": ["A0-pkgfix3", "Spec-Anchor", "RO-ACI"]
+    },
+    {
+      "block_index": 4,
+      "task_id": "aceb0368-56b8-4073-b70e-3dc9aee184e0",
+      "app": "libreoffice_calc",
+      "group": "target",
+      "role": "target_O7_execution_verify",
+      "arm_order": ["Spec-Anchor", "A0-pkgfix3", "RO-ACI"]
+    },
+    {
+      "block_index": 5,
+      "task_id": "42f4d1c7-4521-4161-b646-0a8934e36081",
+      "app": "gimp",
+      "group": "target",
+      "role": "target_O7_deliverable_check",
+      "arm_order": ["RO-ACI", "Spec-Anchor", "A0-pkgfix3"]
+    },
+    {
+      "block_index": 6,
+      "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+      "app": "libreoffice_calc",
+      "group": "target",
+      "role": "target_O7_path_and_verify",
+      "arm_order": ["A0-pkgfix3", "RO-ACI", "Spec-Anchor"]
+    },
+    {
+      "block_index": 7,
+      "task_id": "3a7c8185-25c1-4941-bd7b-96e823c9f21f",
+      "app": "libreoffice_calc",
+      "group": "sentinel",
+      "role": "sentinel_no_harm_addition_required",
+      "arm_order": ["Spec-Anchor", "RO-ACI", "A0-pkgfix3"]
+    },
+    {
+      "block_index": 8,
+      "task_id": "5ca86c6f-f317-49d8-b6a7-b527541caae8",
+      "app": "gimp",
+      "group": "sentinel",
+      "role": "sentinel_no_harm_infeasible",
+      "arm_order": ["A0-pkgfix3", "Spec-Anchor", "RO-ACI"]
+    }
+  ]
+}
