@@ -1,0 +1,36 @@
+{
+  "addendum_id": "screening_2arms_pkgfix3_block1_addendum_v1",
+  "parent_protocol": "benchmarks/osworld/experiments/pilot_3arms/protocol_screening_frozen.json",
+  "sample_file": "benchmarks/osworld/experiments/pilot_3arms/screening_sample_30.json",
+  "frozen_at": "2026-11-25T13:41:00Z",
+  "sampling_clarifications": {
+    "algorithm": "Uniform simple random sampling without replacement (random.Random(20261125).shuffle) over the 297 eligible tasks; exact inclusion probability pi_i = 30/297 = 0.101010.",
+    "app_coverage_note": "Per-app counts are purely descriptive of this random draw; no post-hoc adjustment was performed.",
+    "unbiasedness_caution": "Uniform sampling supports initial representativeness of the 297 eligible tasks, but excluding invalid pairs requires caution; invalidations are reported by arm/cause with a sensitivity analysis on missing outcomes (never imputing missing as official FAILURE)."
+  },
+  "metrics_and_bootstrap": {
+    "net_count": "recoveries - regressions",
+    "success_diff": "net_count / valid_pairs",
+    "threshold_vs_inference": "The +3 net threshold is an operational decision criterion; exact two-sided McNemar p-value and paired bootstrap CI quantify evidence and uncertainty separately (p < 0.05 is not automatically required, nor does passing +3 prove general improvement).",
+    "bootstrap_spec": {
+      "resamples": 10000,
+      "seed": 20261125,
+      "unit": "task (resampling each valid task with both A0 and Spec-Anchor outcomes together)"
+    }
+  },
+  "mutually_exclusive_decision_precedence": [
+    "1. valid_pairs < 24 -> INCONCLUSIVO (insufficient coverage)",
+    "2. else if STOP conditions hold (net_count <= 0 OR regressions >= 3 OR valid_pair_overhead > +0.35 without gain) -> STOP",
+    "3. else if all ELIGIBLE_TO_PLAN_CONFIRMATION conditions hold (net_count >= +3 AND regressions <= 1 AND valid_pair_overhead <= +0.25) -> ELIGIBLE_TO_PLAN_CONFIRMATION",
+    "4. else -> INCONCLUSIVO"
+  ],
+  "block1_scope_and_budget": {
+    "tasks": "First 15 tasks (block == 1) in screening_sample_30.json, 2 arms each = max 30 LLM attempts, serial execution, zero retries.",
+    "planned_api_eq_budget_usd": 70.0,
+    "max_new_daytona_spend_usd": 2.0,
+    "per_episode_api_reserve_usd": 2.5,
+    "per_episode_daytona_reserve_usd": 0.15,
+    "admission_ceiling_api_usd": 67.5,
+    "overshoot_disclosure": "API-eq cost is only known post-episode; $70.00 is a planning threshold, not a guaranteed hard cap mid-turn."
+  }
+}

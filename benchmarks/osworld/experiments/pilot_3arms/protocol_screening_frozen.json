@@ -1,0 +1,57 @@
+{
+  "protocol_id": "screening_2arms_pkgfix3_v1",
+  "status": "FROZEN_PENDING_LAUNCH_AUTHORIZATION",
+  "frozen_at": "2026-11-25T13:35:30Z",
+  "question": "Does the Spec-Anchor benefit transfer beyond the 8 pilot tasks without introducing regressions or disproportionate costs?",
+  "arms": [
+    "A0-pkgfix3 (unchanged)",
+    "Spec-Anchor (unchanged)"
+  ],
+  "eligible_population": {
+    "manifest_file": "benchmarks/osworld/experiments/pilot_3arms/eligible_population_297.json",
+    "total_osworld_verified": 361,
+    "exclusions": {
+      "E1_confirmation_set": 55,
+      "pilot_tasks": 8,
+      "smoke_task": 1
+    },
+    "eligible_count": 297,
+    "overlaps_verified_zero": true,
+    "reference_population_note": "Weighted/reweighted estimates refer strictly to the 297 eligible tasks, not automatically the entire 361-task benchmark."
+  },
+  "sampling_design": {
+    "setting": "Setting A (equal-probability sample: pi_i = 30/297 = 0.1010, design_weight = 9.900).",
+    "sample_file": "benchmarks/osworld/experiments/pilot_3arms/screening_sample_30.json",
+    "seed": 20261125,
+    "single_shot_extraction": true,
+    "sample_size_tasks": 30,
+    "repetitions_per_task_per_arm": 1,
+    "total_planned_runs": 60,
+    "blocks": "Two operational blocks of 15 tasks (30 runs each) with intermediate integrity/cost/quota checkpoint."
+  },
+  "metrics_and_uncertainty": {
+    "primary_metric": "Raw paired net gain on valid pairs (A0 FAIL->Spec PASS minus A0 PASS->Spec FAIL), justified by equal-probability design.",
+    "pair_classification": ["recovery", "regression", "both_pass", "both_fail", "uncomparable"],
+    "uncertainty_method": "Exact McNemar two-sided p-value + paired bootstrap 95% CI on net gain.",
+    "regression_reporting": "Report both absolute regression count and rate over A0=SUCCESS opportunities.",
+    "cost_overhead_metric": "sum(Spec-Anchor cost on valid pairs) / sum(A0 cost on valid pairs) - 1; also report all attempts, valid-only, per-task distribution, and Daytona spend."
+  },
+  "invalidation_and_decision_rules": {
+    "min_valid_pairs_to_decide": 24,
+    "single_valid_arm_handling": "Tasks with only 1 valid arm are excluded from paired metrics (marked uncomparable) and reported descriptively only; no selective retry without authorization.",
+    "inconclusive_invalidation_threshold": "> 6 uncomparable pairs (< 24/30 valid pairs) -> automatic INCONCLUSIVO.",
+    "decision_criteria": {
+      "ELIGIBLE_TO_PLAN_CONFIRMATION": "Valid pairs >= 24 AND net paired gain >= +3 AND regressions <= 1 on A0=SUCCESS AND valid-pair API-eq overhead <= +25%.",
+      "INCONCLUSIVO": "Valid pairs < 24 OR net gain +1 to +2 OR mixed regression/cost signal.",
+      "STOP": "Net gain <= 0 OR regressions >= 3 OR overhead > +35% without gain."
+    }
+  },
+  "cost_and_execution": {
+    "planned_api_eq_budget_usd": 135.0,
+    "updated_forecast_60_runs_usd": 129.15,
+    "forecast_basis": "30 * $2.05 (valid A0 pilot mean) + 30 * $2.255 (+10% margin); $135.00 is a planning threshold, not a guaranteed hard cap.",
+    "per_episode_api_reserve_usd": 2.5,
+    "planned_daytona_usd": 2.5,
+    "execution_policy": "Same pkgfix3 image, fresh Daytona sandbox per episode, adjacent execution per task with balanced randomized arm order, gpt1 only after quota check & reservation."
+  }
+}
