@@ -1,0 +1,44 @@
+{
+  "protocol_id": "focused_screening_2arms_pkgfix3_v1",
+  "status": "FROZEN_PENDING_LAUNCH_AUTHORIZATION",
+  "frozen_at": "2026-11-25T21:36:00Z",
+  "arms": ["A0-pkgfix3 (unchanged)", "Spec-Anchor (unchanged)"],
+  "population": {
+    "base_eligible_297": 297,
+    "excluded_executed_screening": 28,
+    "returned_unlaunched_screening_tasks": 2,
+    "focused_population_count": 269,
+    "excluded_E1_confirmation": 55,
+    "excluded_pilot": 8,
+    "excluded_smoke": 1
+  },
+  "sampling": {
+    "sample_file": "benchmarks/osworld/experiments/pilot_3arms/focused_screening_sample.json",
+    "seed": 20261125,
+    "sample_size_tasks": 24,
+    "total_planned_runs": 48,
+    "missing_slot_rule": "Missing historical slots are never counted as FAILURE; only valid AGENT_EVIDENCE verdicts are counted.",
+    "inference_scope": "Estimates the effect on the sampled/margin subpopulation, not the entire 361-task benchmark."
+  },
+  "invalidation_and_relaunch_rule": {
+    "min_valid_pairs": 20,
+    "single_relaunch_cap": "Max 1 relaunch per invalidated episode (independent of verdict, max +6 relaunch attempts overall) if and only if infra_validity.evidence_class != 'AGENT_EVIDENCE'.",
+    "evidence_class_none_cause": "In Block 2, evidence_class=None occurred on 4 completed runs (94d95f96 A0, 69acbb55 both, 6c4c23a1 Spec) where infra_validity was not populated in result.json despite eval.json existing."
+  },
+  "decision_and_uncertainty": {
+    "primary_metric": "Paired net gain on valid pairs (recoveries - regressions).",
+    "uncertainty_method": "Exact two-sided McNemar test + exact binomial/Clopper-Pearson 95% CI on discordant pairs (avoids degenerate [0,0] bootstrap CI when discordant pairs are 0 or very few).",
+    "precedence": [
+      "1. valid_pairs < 20 -> INCONCLUSIVO (insufficient coverage)",
+      "2. else if net <= 0 OR regressions >= 3 OR valid_pair_overhead > +0.35 -> STOP",
+      "3. else if net >= +3 AND regressions <= 1 AND valid_pair_overhead <= +0.25 -> ELIGIBLE_TO_PLAN_CONFIRMATION",
+      "4. else -> INCONCLUSIVO"
+    ]
+  },
+  "cost_and_quota": {
+    "planned_api_eq_budget_usd": 115.0,
+    "per_episode_api_reserve_usd": 2.5,
+    "planned_daytona_usd": 2.0,
+    "quota_policy": "Check both 5h_used and weekly quota (do not assume week_used=None means unlimited); reserve gpt1 via reservation.py before launch."
+  }
+}

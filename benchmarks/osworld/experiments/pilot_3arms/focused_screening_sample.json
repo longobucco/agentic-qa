@@ -1,0 +1,353 @@
+{
+  "seed": 20261125,
+  "population_size": 269,
+  "sample_size": 24,
+  "population_by_stratum": {
+    "other_passing": 188,
+    "persistent_fail": 65,
+    "mixed": 14,
+    "other_unrated": 2
+  },
+  "sample_by_stratum": {
+    "mixed": 14,
+    "persistent_fail": 10
+  },
+  "tasks": [
+    {
+      "sample_index": 1,
+      "task_id": "2b9493d7-49b8-493a-a71b-56cd1f4d6908",
+      "app": "libreoffice_writer",
+      "valid_slots": 5,
+      "success_count": 3,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 2,
+      "task_id": "44ee5668-ecd5-4366-a6ce-c1c9b8d4e938",
+      "app": "chrome",
+      "valid_slots": 5,
+      "success_count": 2,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 3,
+      "task_id": "9cf05d24-6bd9-4dae-8967-f67d88f5d38a",
+      "app": "libreoffice_impress",
+      "valid_slots": 5,
+      "success_count": 3,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 4,
+      "task_id": "f5d96daf-83a8-4c86-9686-bada31fc66ab",
+      "app": "chrome",
+      "valid_slots": 5,
+      "success_count": 3,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 5,
+      "task_id": "26660ad1-6ebb-4f59-8cba-a8432dfe8d38",
+      "app": "multiapps",
+      "valid_slots": 5,
+      "success_count": 3,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 6,
+      "task_id": "99146c54-4f37-4ab8-9327-5f3291665e1e",
+      "app": "chrome",
+      "valid_slots": 5,
+      "success_count": 2,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 7,
+      "task_id": "3680a5ee-6870-426a-a997-eba929a0d25c",
+      "app": "libreoffice_calc",
+      "valid_slots": 5,
+      "success_count": 3,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 8,
+      "task_id": "f723c744-e62c-4ae6-98d1-750d3cd7d79d",
+      "app": "gimp",
+      "valid_slots": 5,
+      "success_count": 2,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 9,
+      "task_id": "36037439-2044-4b50-b9d1-875b5a332143",
+      "app": "libreoffice_calc",
+      "valid_slots": 5,
+      "success_count": 3,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 10,
+      "task_id": "82bc8d6a-36eb-4d2d-8801-ef714fb1e55a",
+      "app": "chrome",
+      "valid_slots": 5,
+      "success_count": 3,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 11,
+      "task_id": "4783cc41-c03c-4e1b-89b4-50658f642bd5",
+      "app": "os",
+      "valid_slots": 5,
+      "success_count": 3,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 12,
+      "task_id": "3b27600c-3668-4abd-8f84-7bcdebbccbdb",
+      "app": "libreoffice_impress",
+      "valid_slots": 5,
+      "success_count": 2,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 13,
+      "task_id": "0d8b7de3-e8de-4d86-b9fd-dd2dce58a217",
+      "app": "chrome",
+      "valid_slots": 5,
+      "success_count": 2,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 14,
+      "task_id": "f8cfa149-d1c1-4215-8dac-4a0932bad3c2",
+      "app": "chrome",
+      "valid_slots": 5,
+      "success_count": 2,
+      "stratum": "mixed",
+      "inclusion_prob": 1.0,
+      "design_weight": 1.0,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 15,
+      "task_id": "b148e375-fe0b-4bec-90e7-38632b0d73c2",
+      "app": "gimp",
+      "valid_slots": 5,
+      "success_count": 0,
+      "stratum": "persistent_fail",
+      "inclusion_prob": 0.153846,
+      "design_weight": 6.5,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 16,
+      "task_id": "88fe4b2d-3040-4c70-9a70-546a47764b48",
+      "app": "libreoffice_writer",
+      "valid_slots": 5,
+      "success_count": 0,
+      "stratum": "persistent_fail",
+      "inclusion_prob": 0.153846,
+      "design_weight": 6.5,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 17,
+      "task_id": "08c73485-7c6d-4681-999d-919f5c32dcfa",
+      "app": "thunderbird",
+      "valid_slots": 5,
+      "success_count": 0,
+      "stratum": "persistent_fail",
+      "inclusion_prob": 0.153846,
+      "design_weight": 6.5,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 18,
+      "task_id": "8e116af7-7db7-4e35-a68b-b0939c066c78",
+      "app": "libreoffice_calc",
+      "valid_slots": 5,
+      "success_count": 0,
+      "stratum": "persistent_fail",
+      "inclusion_prob": 0.153846,
+      "design_weight": 6.5,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 19,
+      "task_id": "510f64c8-9bcc-4be1-8d30-638705850618",
+      "app": "vscode",
+      "valid_slots": 5,
+      "success_count": 0,
+      "stratum": "persistent_fail",
+      "inclusion_prob": 0.153846,
+      "design_weight": 6.5,
+      "arm_order": [
+        "Spec-Anchor",
+        "A0-pkgfix3"
+      ]
+    },
+    {
+      "sample_index": 20,
+      "task_id": "6f81754e-285d-4ce0-b59e-af7edb02d108",
+      "app": "libreoffice_writer",
+      "valid_slots": 5,
+      "success_count": 0,
+      "stratum": "persistent_fail",
+      "inclusion_prob": 0.153846,
+      "design_weight": 6.5,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 21,
+      "task_id": "7767eef2-56a3-4cea-8c9f-48c070c7d65b",
+      "app": "gimp",
+      "valid_slots": 5,
+      "success_count": 0,
+      "stratum": "persistent_fail",
+      "inclusion_prob": 0.153846,
+      "design_weight": 6.5,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 22,
+      "task_id": "da922383-bfa4-4cd3-bbad-6bebab3d7742",
+      "app": "multiapps",
+      "valid_slots": 5,
+      "success_count": 0,
+      "stratum": "persistent_fail",
+      "inclusion_prob": 0.153846,
+      "design_weight": 6.5,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 23,
+      "task_id": "bb83cab4-e5c7-42c7-a67b-e46068032b86",
+      "app": "libreoffice_impress",
+      "valid_slots": 5,
+      "success_count": 0,
+      "stratum": "persistent_fail",
+      "inclusion_prob": 0.153846,
+      "design_weight": 6.5,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    },
+    {
+      "sample_index": 24,
+      "task_id": "9f3f70fc-5afc-4958-a7b7-3bb4fcb01805",
+      "app": "chrome",
+      "valid_slots": 5,
+      "success_count": 0,
+      "stratum": "persistent_fail",
+      "inclusion_prob": 0.153846,
+      "design_weight": 6.5,
+      "arm_order": [
+        "A0-pkgfix3",
+        "Spec-Anchor"
+      ]
+    }
+  ]
+}
