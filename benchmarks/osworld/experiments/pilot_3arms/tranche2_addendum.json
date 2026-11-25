@@ -1,0 +1,42 @@
+{
+  "addendum_id": "pilot_3arms_pkgfix3_tranche2_addendum_v1",
+  "parent_protocol": "benchmarks/osworld/experiments/pilot_3arms/protocol_frozen.json",
+  "parent_protocol_id": "pilot_3arms_pkgfix3_v1",
+  "tranche1_addendum": "benchmarks/osworld/experiments/pilot_3arms/tranche1_addendum.json",
+  "status": "FROZEN_BEFORE_LAUNCH",
+  "frozen_at": "2026-11-25T09:44:00Z",
+  "branch": "exp/pilot-3arms-prep",
+  "scope": {
+    "tranche": 2,
+    "repetition_index": 2,
+    "tasks_count": 8,
+    "target_tasks_count": 6,
+    "sentinel_tasks_count": 2,
+    "arms_count": 3,
+    "max_authorized_llm_attempts": 24,
+    "auto_retry_policy": "DISABLED (0 retries; any invalid/inconclusive attempt is recorded and never replaced without explicit authorization)",
+    "preserves_smoke_and_tranche1": true,
+    "confirmation_set_excluded": {
+      "file": "benchmarks/osworld/campaign_analysis/dossier_neon_20261124/campioni/insieme_conferma.json",
+      "count": 55,
+      "overlap": 0
+    }
+  },
+  "execution_order": {
+    "schedule_file": "benchmarks/osworld/experiments/pilot_3arms/tranche2_schedule.json",
+    "policy": "Complementary balanced order relative to Tranche 1. Serial execution, fresh Daytona sandbox per episode, zero shared state across arms. Tasks are grouped so the 3 arms of each task run adjacently in time."
+  },
+  "account_and_quota_policy": {
+    "account": "gpt1 (prolite) only, after fresh read-only wham/usage probe, consumer check, and exclusive reservation via reservation.py",
+    "gpt2_excluded": "gpt2 is excluded.",
+    "week_used_none_note": "week_used=None on gpt1 prolite is NOT interpreted as unlimited weekly quota; quota is re-checked read-only before each task block (every 3 runs) and execution halts immediately if allowed==False, limit_reached==True, or 5h_used >= 90%."
+  },
+  "economic_admission_rules": {
+    "planned_api_eq_budget_usd": 50.0,
+    "max_new_daytona_spend_usd": 2.0,
+    "per_episode_api_reserve_usd": 2.5,
+    "per_episode_daytona_reserve_usd": 0.15,
+    "admission_condition": "Before launching episode i (serial, 1 worker), require: cumulative_api_eq_usd + 2.50 <= 50.00 AND cumulative_daytona_usd + 0.15 <= 2.00.",
+    "overshoot_disclosure": "API-equivalent cost is only known post-episode, so $50.00 is a planning threshold rather than a guaranteed hard cap mid-turn. With serial execution and a $2.50 reserve (admission ceiling $47.50), an already-admitted episode is never killed mid-flight and could exceed $2.50."
+  }
+}
