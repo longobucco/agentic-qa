@@ -1,0 +1,16 @@
+{
+  "addendum_id": "screening_2arms_pkgfix3_block1_resume_addendum_v1",
+  "parent_addendum": "benchmarks/osworld/experiments/pilot_3arms/screening_block1_addendum.json",
+  "frozen_at": "2026-11-25T14:10:00Z",
+  "stop_cause": "Run 7 (00fa164e-2612-4439-992e-157d019a8436, A0-pkgfix3) triggered contaminated=true with needles=['results'] due to opening guest task file /home/user/Documents/awesome-desktop/expe-results.xlsx and searching 'Main Results'.",
+  "gate_patch": "Added post-run classifier benchmarks/osworld/experiments/pilot_3arms/contamination_gate.py (rule contamination_gate_v1) without modifying result.json, candidates, prompts, or the original detector.",
+  "tests_executed": "PYTHONPATH=. .venv/bin/pytest benchmarks/osworld/experiments/pilot_3arms/test_contamination_gate.py -v -> 5 passed.",
+  "adjudication_00fa164e_a0": {
+    "original_contaminated": true,
+    "adjudication": "FALSE_POSITIVE",
+    "valid_for_comparison": true,
+    "rationale": "All 6 occurrences in contamination_evidence are lexical 'results' matches in guest task material (/home/user/Documents/awesome-desktop/expe-results.xlsx and UI search 'Main Results'); zero privileged access."
+  },
+  "protocol_impact": "None on sample, candidates, or budget ($70 API-eq / $2 Daytona total including the first 7 runs). Temporal gap between A0-pkgfix3 and Spec-Anchor on 00fa164e is increased due to the pause/resume.",
+  "resume_point": "Run 8/30 (00fa164e-2612-4439-992e-157d019a8436, Spec-Anchor), followed by the remaining 11 tasks (23 new LLM attempts max)."
+}

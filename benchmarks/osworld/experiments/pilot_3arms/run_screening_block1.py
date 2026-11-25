@@ -13,6 +13,8 @@ import sys
 import time
 import urllib.request
 
+from benchmarks.osworld.experiments.pilot_3arms.contamination_gate import classify_contamination
+
 REPO_ROOT = pathlib.Path("/Users/lucavisconti/Thesis/agentic-qa")
 SAMPLE_PATH = REPO_ROOT / "benchmarks/osworld/experiments/pilot_3arms/screening_sample_30.json"
 MANIFEST_PATH = REPO_ROOT / "benchmarks/osworld/experiments/pilot_3arms/screening_block1_manifest.jsonl"
@@ -93,21 +95,40 @@ def main() -> int:
     cum_daytona_usd = 0.0
     run_idx = 0
 
+    # Resume support: count already-completed episodes in manifest without re-running them
+    completed_keys = set()
+    if MANIFEST_PATH.exists():
+        for line in MANIFEST_PATH.read_text().splitlines():
+            if not line.strip():
+                continue
+            o = json.loads(line)
+            if o.get("event") == "episode_done":
+                completed_keys.add((o["task_id"], o["arm"]))
+                cum_api_usd = float(o.get("cum_api_usd") or cum_api_usd)
+                cum_daytona_usd = float(o.get("cum_daytona_usd") or cum_daytona_usd)
+                run_idx = int(o.get("run_idx") or run_idx)
+
     log_event({
-        "event": "screening_block1_start",
+        "event": "screening_block1_resume" if completed_keys else "screening_block1_start",
         "utc": utc_now(),
         "total_planned": 30,
+        "already_completed": len(completed_keys),
+        "cum_api_usd": round(cum_api_usd, 6),
+        "cum_daytona_usd": round(cum_daytona_usd, 6),
         "launcher_sha256": launcher_sha256,
     })
 
     for task in block1_tasks:
+        pending_arms = [a for a in task["arm_order"] if (task["task_id"], a) not in completed_keys]
+        if not pending_arms:
+            continue
         q = probe_gpt1_quota()
         log_event({"event": "task_quota_probe", "sample_index": task["sample_index"], "task_id": task["task_id"], **q})
         if (not q["allowed"]) or q["limit_reached"] or (q["5h_used"] is not None and q["5h_used"] >= QUOTA_5H_STOP_PCT):
             log_event({"event": "STOP_QUOTA_GATE", "utc": utc_now(), "sample_index": task["sample_index"], "quota": q})
             return 2
 
-        for arm_label in task["arm_order"]:
+        for arm_label in pending_arms:
             run_idx += 1
             if cum_api_usd + API_RESERVE_USD > API_BUDGET_USD or cum_daytona_usd + DAYTONA_RESERVE_USD > DAYTONA_BUDGET_USD:
                 log_event({
@@ -194,7 +215,9 @@ def main() -> int:
             }
             log_event(rec)
 
-            if prov.get("image") != EXPECTED_IMAGE or prov.get("harness_dirty") is True or r.get("contaminated") is True:
+            contam_adj = classify_contamination(bool(r.get("contaminated")), r.get("contamination_evidence"))
+            rec["contamination_adjudication"] = contam_adj
+            if prov.get("image") != EXPECTED_IMAGE or prov.get("harness_dirty") is True or contam_adj["should_block"]:
                 log_event({"event": "STOP_TECHNICAL_DEFECT", "reason": "provenance_or_contamination", "utc": utc_now(), "record": rec})
                 return 5
 
