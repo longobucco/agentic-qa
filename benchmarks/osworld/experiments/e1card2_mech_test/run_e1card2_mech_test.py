@@ -287,7 +287,7 @@ def run_phase0(n_runs: int) -> int:
     arms = ["A0-pkgfix3", "e1card2"] if n_runs == 2 else ["A0-pkgfix3", "e1card2", "e1card2"]
     for idx, arm in enumerate(arms, 1):
         att = 2 if (idx == 3 and arm == "e1card2") else 1
-        ok, _ = run_single_episode(PHASE0_MANIFEST, "phase0_smoke", 0, tid, arm, "e1c2smoke", attempt_num=att)
+        ok, _ = run_single_episode(PHASE0_MANIFEST, "phase0_smoke", 0, tid, arm, "pkgfix3dsmoke", attempt_num=att)
         if not ok:
             append_jsonl(PHASE0_MANIFEST, {"event": "PHASE0_DEFECT", "utc": utc_now(), "arm": arm})
             return 4
