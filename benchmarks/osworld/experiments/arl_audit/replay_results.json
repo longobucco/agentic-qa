@@ -1,0 +1,329 @@
+{
+  "calibration": {
+    "A_pointer_k3_w5": {
+      "fail_triggers": 0,
+      "succ_triggers": 0,
+      "hits": []
+    },
+    "B_pointer_k2_w4": {
+      "fail_triggers": 0,
+      "succ_triggers": 0,
+      "hits": []
+    },
+    "C_no_change_streak_k3": {
+      "fail_triggers": 1,
+      "succ_triggers": 1,
+      "hits": [
+        {
+          "task_id": "aceb0368-56b8-4073-b70e-3dc9aee184e0",
+          "app": "thunderbird",
+          "verdict": "SUCCESS",
+          "run_id": "run_5",
+          "exposure_source": "protocol361img3",
+          "pair_role": "paired_both_succ",
+          "rel_run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/aceb0368-56b8-4073-b70e-3dc9aee184e0/run_5",
+          "triggered": true,
+          "trigger_step": 4,
+          "total_steps": 42,
+          "matched_steps": [
+            2,
+            3,
+            4
+          ],
+          "g_chgs": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "matched_args": [
+            {
+              "actions": [
+                {
+                  "action": "key",
+                  "text": "win+e"
+                },
+                {
+                  "action": "wait",
+                  "duration": 1
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "action": "key",
+                  "text": "ctrl+alt+d"
+                },
+                {
+                  "action": "wait",
+                  "duration": 0.5
+                }
+              ]
+            },
+            {
+              "action": "key",
+              "text": "ctrl+o"
+            }
+          ]
+        },
+        {
+          "task_id": "d1acdb87-bb67-4f30-84aa-990e56a09c92",
+          "app": "os",
+          "verdict": "FAILURE",
+          "run_id": "run_2",
+          "exposure_source": "protocol361img3",
+          "pair_role": "unpaired_fail",
+          "rel_run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/d1acdb87-bb67-4f30-84aa-990e56a09c92/run_2",
+          "triggered": true,
+          "trigger_step": 9,
+          "total_steps": 49,
+          "matched_steps": [
+            7,
+            8,
+            9
+          ],
+          "g_chgs": [
+            4e-05,
+            0.0,
+            0.0
+          ],
+          "matched_args": [
+            {
+              "action": "right_click",
+              "coordinate": [
+                842,
+                381
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "action": "key",
+                  "text": "alt+Tab"
+                },
+                {
+                  "action": "wait",
+                  "duration": 0.5
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "action": "key",
+                  "text": "alt+F2"
+                },
+                {
+                  "action": "wait",
+                  "duration": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "verification": {
+    "A_pointer_k3_w5": {
+      "fail_triggers": 0,
+      "succ_triggers": 0,
+      "hits": []
+    },
+    "B_pointer_k2_w4": {
+      "fail_triggers": 0,
+      "succ_triggers": 0,
+      "hits": []
+    },
+    "C_no_change_streak_k3": {
+      "fail_triggers": 1,
+      "succ_triggers": 2,
+      "hits": [
+        {
+          "task_id": "36037439-2044-4b50-b9d1-875b5a332143",
+          "app": "os",
+          "verdict": "SUCCESS",
+          "run_id": "run_3",
+          "exposure_source": "protocol361img3",
+          "pair_role": "paired_both_succ",
+          "rel_run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/36037439-2044-4b50-b9d1-875b5a332143/run_3",
+          "triggered": true,
+          "trigger_step": 10,
+          "total_steps": 53,
+          "matched_steps": [
+            8,
+            9,
+            10
+          ],
+          "g_chgs": [
+            0.00028,
+            4e-05,
+            0.0
+          ],
+          "matched_args": [
+            {
+              "actions": [
+                {
+                  "action": "wait",
+                  "duration": 2
+                },
+                {
+                  "action": "key",
+                  "text": "Super_L"
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "action": "right_click",
+                  "coordinate": [
+                    337,
+                    402
+                  ]
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "action": "wait",
+                  "duration": 3
+                },
+                {
+                  "action": "key",
+                  "text": "Escape"
+                },
+                {
+                  "action": "key",
+                  "text": "ctrl+alt+d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "2fe4b718-3bd7-46ec-bdce-b184f5653624",
+          "app": "vlc",
+          "verdict": "FAILURE",
+          "run_id": "run_4",
+          "exposure_source": "protocol361img3",
+          "pair_role": "unpaired_fail",
+          "rel_run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/2fe4b718-3bd7-46ec-bdce-b184f5653624/run_4",
+          "triggered": true,
+          "trigger_step": 4,
+          "total_steps": 88,
+          "matched_steps": [
+            2,
+            3,
+            4
+          ],
+          "g_chgs": [
+            0.0,
+            0.0,
+            9e-05
+          ],
+          "matched_args": [
+            {
+              "actions": [
+                {
+                  "action": "key",
+                  "text": "alt+Tab"
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "action": "wait",
+                  "duration": 1
+                },
+                {
+                  "action": "key",
+                  "text": "alt+Tab"
+                },
+                {
+                  "action": "wait",
+                  "duration": 1
+                }
+              ]
+            },
+            {
+              "actions": [
+                {
+                  "action": "key",
+                  "text": "Escape"
+                },
+                {
+                  "action": "mouse_move",
+                  "coordinate": [
+                    550,
+                    400
+                  ]
+                },
+                {
+                  "action": "left_click",
+                  "coordinate": [
+                    550,
+                    400
+                  ]
+                },
+                {
+                  "action": "wait",
+                  "duration": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "6f4073b8-d8ea-4ade-8a18-c5d1d5d5aa9a",
+          "app": "calc",
+          "verdict": "SUCCESS",
+          "run_id": "run_5",
+          "exposure_source": "protocol361img3",
+          "pair_role": "unpaired_succ",
+          "rel_run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/6f4073b8-d8ea-4ade-8a18-c5d1d5d5aa9a/run_5",
+          "triggered": true,
+          "trigger_step": 8,
+          "total_steps": 40,
+          "matched_steps": [
+            6,
+            7,
+            8
+          ],
+          "g_chgs": [
+            4e-05,
+            0.0,
+            0.0
+          ],
+          "matched_args": [
+            {
+              "action": "right_click",
+              "coordinate": [
+                810,
+                430
+              ]
+            },
+            {
+              "action": "key",
+              "text": "alt+Tab"
+            },
+            {
+              "actions": [
+                {
+                  "action": "key",
+                  "text": "Alt_L+Tab"
+                },
+                {
+                  "action": "wait",
+                  "duration": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
