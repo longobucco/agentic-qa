@@ -1,0 +1,41 @@
+{
+  "protocol_id": "screening_2arms_pkgfix3_v1_DRAFT",
+  "status": "DRAFT_FOR_APPROVAL",
+  "question": "Does the Spec-Anchor benefit transfer beyond the 8 pilot tasks without introducing regressions or disproportionate costs?",
+  "arms": [
+    "A0-pkgfix3 (unchanged)",
+    "Spec-Anchor (unchanged)"
+  ],
+  "eligible_population": {
+    "total_osworld_verified": 361,
+    "exclusions": {
+      "E1_confirmation_set": 55,
+      "pilot_tasks": 8,
+      "smoke_task": 1
+    },
+    "eligible_count": 297,
+    "note": "No trajectories opened to select tasks; sampling uses only metadata (app/bucket, historical pkgfix2 outcome)."
+  },
+  "sampling_design": {
+    "method": "Stratified random sample (fixed seed) across app buckets and historical pkgfix2 strata (historically passing >=4/5, mixed 2-3/5, failing <=1/5) so regressions on passing tasks AND recoveries on mixed/failing tasks are both observable.",
+    "sample_size_tasks": 30,
+    "repetitions_per_task_per_arm": 1,
+    "total_planned_runs": 60,
+    "generalization_rule": "If any stratum is oversampled, report both sample-level paired results and post-stratified population-weighted estimates; never present an oversampled mean as overall benchmark gain."
+  },
+  "metrics": {
+    "primary": "Paired target-free difference on valid pairs (A0 FAIL->Spec PASS minus A0 PASS->Spec FAIL), regression count on A0=SUCCESS opportunities",
+    "secondary": "Mean API-eq cost per valid episode and per comparable pair, step count, explicit contract/check adherence"
+  },
+  "decision_criteria": {
+    "PROCEED_TO_E1_CONFIRMATION": "Net paired gain >= +3/30 valid pairs AND <= 1 regression on A0=SUCCESS AND mean valid API-eq overhead <= +25%",
+    "INCONCLUSIVO": "Net gain +1 to +2/30 OR mixed regression/cost signal",
+    "STOP": "Net gain <= 0/30 OR >= 3 regressions OR overhead > +35% without gain"
+  },
+  "estimated_budget": {
+    "planned_api_eq_usd": 135.0,
+    "per_episode_avg_ref_usd": 2.15,
+    "planned_daytona_usd": 2.5,
+    "note": "60 serial or low-concurrency runs on gpt1; API-eq cost is a planning threshold, not a guaranteed hard cap."
+  }
+}

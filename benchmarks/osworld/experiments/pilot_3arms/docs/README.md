@@ -51,15 +51,18 @@ PYTHONPATH=. .venv/bin/pytest \
 
 ### Known Test Note (`test_pilot_3arms.py`)
 
-Running the full 6-file test suite yields **1 known failure** in frozen test `test_pilot_3arms.py:209` (`test_ro_aci_blocks_daytona_tmp_files_and_protocol_uuids_are_valid_and_disjoint_from_confirmation`), which references `benchmarks/osworld/campaign_analysis/dossier_neon_20261124/campioni/insieme_conferma.json` (relocated to `docs/campaign_analysis/dossier_neon_20261124/campioni/insieme_conferma.json`). Because `test_pilot_3arms.py` is frozen in `SHA256SUMS_TRACKED.txt`, it is intentionally left unmodified. All other tests pass.
+Running the full 6-file test suite yields **1 known failure** in frozen test `test_pilot_3arms.py:208-209` (`test_ro_aci_blocks_daytona_tmp_files_and_protocol_uuids_are_valid_and_disjoint_from_confirmation`). That test reads two untracked local dataset files: `benchmarks/osworld/data/osworld_verified.jsonl` (line 208, absent on a clean clone) and `benchmarks/osworld/campaign_analysis/dossier_neon_20261124/campioni/insieme_conferma.json` (line 209, relocated locally to `docs/campaign_analysis/dossier_neon_20261124/campioni/insieme_conferma.json` and untracked in Git). Consequently, the test raises `FileNotFoundError` at line 209 on the local workspace and at line 208 on a clean clone. Because `test_pilot_3arms.py` is frozen in `SHA256SUMS_TRACKED.txt`, it is intentionally left unmodified. All other tests (`23/24`) pass.
 
 ## Raw Results Location and Offline Backup
 
-Raw per-episode trajectories, screenshots, rollout JSONLs, and Daytona logs reside locally outside Git under `benchmarks/osworld/results/` (~1.93 GB for the three `pkgfix3pilot` arm directories; ~14 GB total including historical runs):
+Raw per-episode trajectories, screenshots, rollout JSONLs, and Daytona logs reside locally outside Git under `benchmarks/osworld/results/`. Total directory size is ~14 GB because it also includes prior campaign archives (`protocol361img3_official` ~12 GB and `_baseline_astra_new` ~427 MB, archived separately).
+
+For **this study** (smoke, 3-arm pilot, general screening, and focused screening), all episodes referenced in the execution manifests reside in the three `pkgfix3pilot` directories (~1.93 GB total):
 - `benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_official/` (~778 MB)
 - `benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_specanchor_official/` (~900 MB)
 - `benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_roaci_official/` (~254 MB)
-- Historical `pkgfix2` snapshot: `benchmarks/osworld/results/_baseline_astra_new/snapshot_finale_20261124T200719Z/` (~427 MB)
+
+The model-free Daytona probe outputs (`daytona_probe_out/`, ~156 KB) are already committed in Git (`2255dd3`). The backup script `backup_raw_results.py` covers all three `pkgfix3pilot` directories above (~1.93 GB):
 
 To generate a file-size/SHA256 inventory or create a compressed backup archive once a destination directory is confirmed:
 
