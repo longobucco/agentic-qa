@@ -1,0 +1,16 @@
+\begin{table}[ht]
+\centering
+\caption{Summary of experimental phases on OSWorld-Verified (pkgfix3).}
+\label{tab:phases_summary}
+\begin{tabular}{lcccccc}
+\hline
+Phase & Attempts (Valid) & Valid Pairs & Recoveries & Regressions & Recorded API Cost (USD) & Decision \\
+\hline
+Smoke (3 arms) & 3 (3) & N/A & N/A & N/A & 2.34 & Technical OK \\
+Pilot: Spec-Anchor vs A0 & 48 (47) & 11/12 target & 3 & 0 & 87.90 & EXTEND\_TO\_SCREENING \\
+Pilot: RO-ACI vs A0 & 48 (47) & 11/12 target & 3 & 2 & 87.90 & STOP \\
+General Screening & 56 (46) & 21/30 & 0 & 0 & 43.58 & INCONCLUSIVE \\
+Focused Screening & 48 (48) & 24/24 & 4 & 5 & 39.80 & STOP \\
+\hline
+\end{tabular}
+\end{table}
