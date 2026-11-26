@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Reproducible aggregation of all experimental phases from frozen manifests.
+
+Reads only archived/frozen JSONL manifests and sample/protocol JSON files
+(no raw trajectories, no E1 confirmation tasks) and writes a structured
+JSON summary for the final English closure report.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import pathlib
+from collections import defaultdict
+
+EXP_DIR = pathlib.Path(__file__).resolve().parent
+DOCS_DIR = EXP_DIR / "docs"
+
+
+def load_episodes(manifest_path: pathlib.Path) -> list[dict]:
+    """Load all 'episode_done' records from a JSONL manifest."""
+    out = []
+    for line in manifest_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        obj = json.loads(line)
+        if obj.get("event") == "episode_done":
+            out.append(obj)
+    return out
+
+
+def exact_mcnemar_p(recoveries: int, regressions: int) -> float:
+    """Two-sided exact McNemar p-value on discordant pairs."""
+    n_disc = recoveries + regressions
+    if n_disc == 0:
+        return 1.0
+    k = min(recoveries, regressions)
+    p = 2.0 * sum(math.comb(n_disc, i) * (0.5 ** n_disc) for i in range(0, k + 1))
+    return min(1.0, p)
+
+
+def clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
+    """Exact two-sided Clopper-Pearson binomial confidence interval via bisection."""
+    if n == 0:
+        return (0.0, 1.0)
+
+    def binom_cdf_upper(p: float, k_val: int) -> float:
+        return sum(math.comb(n, i) * (p ** i) * ((1.0 - p) ** (n - i)) for i in range(k_val, n + 1))
+
+    def binom_cdf_lower(p: float, k_val: int) -> float:
+        return sum(math.comb(n, i) * (p ** i) * ((1.0 - p) ** (n - i)) for i in range(0, k_val + 1))
+
+    if k == 0:
+        lo = 0.0
+    else:
+        a, b = 0.0, 1.0
+        for _ in range(80):
+            m = 0.5 * (a + b)
+            if binom_cdf_upper(m, k) > alpha / 2.0:
+                b = m
+            else:
+                a = m
+        lo = 0.5 * (a + b)
+
+    if k == n:
+        hi = 1.0
+    else:
+        a, b = 0.0, 1.0
+        for _ in range(80):
+            m = 0.5 * (a + b)
+            if binom_cdf_lower(m, k) > alpha / 2.0:
+                a = m
+            else:
+                b = m
+        hi = 0.5 * (a + b)
+
+    return (round(lo, 4), round(hi, 4))
+
+
+def summarize_pilot() -> dict:
+    """Aggregate the 48-run 3-arm pilot (Tranche 1 + Tranche 2)."""
+    t1 = load_episodes(EXP_DIR / "archive/tranche1_live_manifest.jsonl")
+    t2 = load_episodes(EXP_DIR / "archive/tranche2_live_manifest.jsonl")
+    for e in t1:
+        e["rep"] = 1
+    for e in t2:
+        e["rep"] = 2
+    eps = t1 + t2
+
+    def is_valid(e: dict) -> bool:
+        return (
+            e.get("evidence_class") == "AGENT_EVIDENCE"
+            and not e.get("contaminated")
+            and e.get("verdict") in ("SUCCESS", "FAILURE")
+        )
+
+    by_pair = defaultdict(dict)
+    for e in eps:
+        if e.get("group") == "target":
+            by_pair[(e["task_id"], e["rep"])][e["arm"]] = e
+
+    paired = {}
+    for cand in ("Spec-Anchor", "RO-ACI"):
+        c = defaultdict(int)
+        for (_, _), arms in by_pair.items():
+            a0, ca = arms["A0-pkgfix3"], arms[cand]
+            if not (is_valid(a0) and is_valid(ca)):
+                c["uncomparable"] += 1
+            elif a0["verdict"] == "FAILURE" and ca["verdict"] == "SUCCESS":
+                c["recovery"] += 1
+            elif a0["verdict"] == "SUCCESS" and ca["verdict"] == "FAILURE":
+                c["regression"] += 1
+            elif a0["verdict"] == "SUCCESS" and ca["verdict"] == "SUCCESS":
+                c["both_pass"] += 1
+            else:
+                c["both_fail"] += 1
+        paired[cand] = dict(c)
+
+    costs_all = {
+        arm: round(sum(float(e.get("api_cost_usd") or 0.0) for e in eps if e["arm"] == arm), 6)
+        for arm in ("A0-pkgfix3", "Spec-Anchor", "RO-ACI")
+    }
+    return {
+        "attempts": len(eps),
+        "valid_episodes": sum(is_valid(e) for e in eps),
+        "invalid_episodes": sum(not is_valid(e) for e in eps),
+        "paired_target": paired,
+        "total_api_cost_usd": round(sum(costs_all.values()), 6),
+        "api_cost_by_arm_usd": costs_all,
+        "total_daytona_est_usd": round(sum(float(e.get("daytona_est_usd") or 0.0) for e in eps), 6),
+    }
+
+
+def summarize_general_screening() -> dict:
+    """Aggregate the general screening (Block 1 + Block 2, 56 executed attempts)."""
+    b1 = load_episodes(EXP_DIR / "screening_block1_manifest.jsonl")
+    b2 = load_episodes(EXP_DIR / "screening_block2_manifest.jsonl")
+    eps = b1 + b2
+
+    def is_valid(e: dict) -> bool:
+        return e.get("evidence_class") == "AGENT_EVIDENCE" and e.get("verdict") in ("SUCCESS", "FAILURE")
+
+    by_task = defaultdict(dict)
+    for e in eps:
+        by_task[e["sample_index"]][e["arm"]] = e
+
+    c = defaultdict(int)
+    opp_reg = 0
+    ca0 = csp = 0.0
+    for idx in sorted(by_task):
+        arms = by_task[idx]
+        a0, sp = arms["A0-pkgfix3"], arms["Spec-Anchor"]
+        if is_valid(a0) and is_valid(sp):
+            if a0["verdict"] == "SUCCESS":
+                opp_reg += 1
+            ca0 += float(a0.get("api_cost_usd") or 0.0)
+            csp += float(sp.get("api_cost_usd") or 0.0)
+            if a0["verdict"] == "FAILURE" and sp["verdict"] == "SUCCESS":
+                c["recovery"] += 1
+            elif a0["verdict"] == "SUCCESS" and sp["verdict"] == "FAILURE":
+                c["regression"] += 1
+            elif a0["verdict"] == "SUCCESS" and sp["verdict"] == "SUCCESS":
+                c["both_pass"] += 1
+            else:
+                c["both_fail"] += 1
+        else:
+            c["uncomparable"] += 1
+
+    return {
+        "planned_attempts": 60,
+        "executed_attempts": len(eps),
+        "unlaunched_attempts": 60 - len(eps),
+        "valid_episodes": sum(is_valid(e) for e in eps),
+        "invalid_episodes": sum(not is_valid(e) for e in eps),
+        "paired": dict(c),
+        "valid_pairs": c["recovery"] + c["regression"] + c["both_pass"] + c["both_fail"],
+        "regression_opportunities": opp_reg,
+        "comparable_api_cost_a0_usd": round(ca0, 6),
+        "comparable_api_cost_spec_usd": round(csp, 6),
+        "comparable_overhead_pct": round((csp / ca0 - 1.0) * 100.0, 2) if ca0 else None,
+        "total_api_cost_usd": round(sum(float(e.get("api_cost_usd") or 0.0) for e in eps), 6),
+        "total_daytona_est_usd": round(sum(float(e.get("daytona_est_usd") or 0.0) for e in eps), 6),
+        "decision": "INCONCLUSIVO_INSUFFICIENT_COVERAGE",
+    }
+
+
+def summarize_focused_screening() -> dict:
+    """Aggregate the 24-task focused screening with missing-cost exclusion and post-hoc sensitivity."""
+    eps = load_episodes(EXP_DIR / "focused_screening_manifest.jsonl")
+    sample = json.loads((EXP_DIR / "focused_screening_sample.json").read_text(encoding="utf-8"))
+
+    by_task = defaultdict(dict)
+    for e in eps:
+        by_task[e["sample_index"]][e["arm"]] = e
+
+    c = defaultdict(int)
+    opp_rec = opp_reg = 0
+    ca0_23 = csp_23 = 0.0
+    ca0_22 = csp_22 = 0.0
+    missing_cost_tasks = []
+    discordant = []
+
+    for idx in sorted(by_task):
+        a0, sp = by_task[idx]["A0-pkgfix3"], by_task[idx]["Spec-Anchor"]
+        if a0["is_valid"] and sp["is_valid"]:
+            if a0["verdict"] == "FAILURE":
+                opp_rec += 1
+            if a0["verdict"] == "SUCCESS":
+                opp_reg += 1
+            if a0["verdict"] == "FAILURE" and sp["verdict"] == "SUCCESS":
+                c["recovery"] += 1
+                discordant.append({"sample_index": idx, "task_id": a0["task_id"], "app": a0["app"], "stratum": a0["stratum"], "type": "recovery", "trajectory_read": False, "classification": "undetermined"})
+            elif a0["verdict"] == "SUCCESS" and sp["verdict"] == "FAILURE":
+                c["regression"] += 1
+                note = "tool_surface_violation_in_spec_anchor" if a0["task_id"].startswith("82bc8d6a") else ("false_DONE_on_infeasible_in_spec_anchor" if a0["task_id"].startswith("4783cc41") else None)
+                discordant.append({"sample_index": idx, "task_id": a0["task_id"], "app": a0["app"], "stratum": a0["stratum"], "type": "regression", "trajectory_read": False, "classification": "undetermined", "note": note})
+            elif a0["verdict"] == "SUCCESS" and sp["verdict"] == "SUCCESS":
+                c["both_pass"] += 1
+            else:
+                c["both_fail"] += 1
+
+            c0_raw, cs_raw = a0.get("api_cost_usd"), sp.get("api_cost_usd")
+            if c0_raw is None or cs_raw is None:
+                missing_cost_tasks.append({"sample_index": idx, "task_id": a0["task_id"], "a0_cost": c0_raw, "spec_cost": cs_raw})
+            else:
+                ca0_23 += float(c0_raw)
+                csp_23 += float(cs_raw)
+                if not a0["task_id"].startswith("bb83cab4"):
+                    ca0_22 += float(c0_raw)
+                    csp_22 += float(cs_raw)
+        else:
+            c["uncomparable"] += 1
+
+    b, r = c["recovery"], c["regression"]
+    ci_lo, ci_hi = clopper_pearson_ci(b, b + r)
+    return {
+        "population_reconciliation": {
+            "eligible_297": 297,
+            "excluded_executed_general_screening": 28,
+            "returned_unlaunched_general_screening": 2,
+            "post_general_population_269": sample["population_size"],
+            "population_by_stratum": sample["population_by_stratum"],
+            "margin_subpopulation_79": sample["population_by_stratum"]["mixed"] + sample["population_by_stratum"]["persistent_fail"],
+            "sample_by_stratum": sample["sample_by_stratum"],
+        },
+        "attempts": len(eps),
+        "valid_episodes": sum(1 for e in eps if e["is_valid"]),
+        "valid_pairs": c["recovery"] + c["regression"] + c["both_pass"] + c["both_fail"],
+        "paired": dict(c),
+        "net_count": b - r,
+        "recovery_opportunities": opp_rec,
+        "regression_opportunities": opp_reg,
+        "mcnemar_exact_p": round(exact_mcnemar_p(b, r), 4),
+        "clopper_pearson_95ci_recovery_share": [ci_lo, ci_hi],
+        "discordant_pairs": discordant,
+        "cost_complete_pairs_23": {
+            "excluded_missing_cost": missing_cost_tasks,
+            "a0_usd": round(ca0_23, 6),
+            "spec_usd": round(csp_23, 6),
+            "overhead_pct": round((csp_23 / ca0_23 - 1.0) * 100.0, 2),
+        },
+        "cost_posthoc_without_bb83cab4_22": {
+            "a0_usd": round(ca0_22, 6),
+            "spec_usd": round(csp_22, 6),
+            "overhead_pct": round((csp_22 / ca0_22 - 1.0) * 100.0, 2),
+            "post_hoc_note": "Post-hoc sensitivity excluding single outlier bb83cab4 (+$5.64).",
+        },
+        "total_api_cost_recorded_usd": round(sum(float(e.get("api_cost_usd") or 0.0) for e in eps), 6),
+        "total_daytona_est_usd": round(sum(float(e.get("daytona_est_usd") or 0.0) for e in eps), 6),
+        "decision": "STOP",
+    }
+
+
+def main() -> None:
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    summary = {
+        "pilot_48": summarize_pilot(),
+        "general_screening_56": summarize_general_screening(),
+        "focused_screening_48": summarize_focused_screening(),
+    }
+    out_path = DOCS_DIR / "summary_metrics.json"
+    out_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()
