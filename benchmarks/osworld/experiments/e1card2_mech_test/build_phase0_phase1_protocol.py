@@ -30,7 +30,7 @@ EXPECTED_IMAGE = (
 )
 
 # Phase 0 smoke task: from classF (used_for_design), NOT in Phase 1 (n=34) and NOT in E1 (55)
-SMOKE_TASK_ID = "bedcedc4-68a7-46c2-a702-710c2d5c4e24"
+SMOKE_TASK_ID = "bedcedc4-4d72-425e-ad62-21960b11fe0d"
 
 
 def main() -> None:

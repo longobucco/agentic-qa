@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "seed": 20261127,
   "phase0_smoke": {
-    "task_id": "bedcedc4-68a7-46c2-a702-710c2d5c4e24",
+    "task_id": "bedcedc4-4d72-425e-ad62-21960b11fe0d",
     "note": "Unanalyzed technical smoke (2-3 runs: 1 A0-pkgfix3 + 1 e1card2, optional 1 extra); excluded from all outcome statistics; from classF used_for_design so zero overlap with Phase 1 or E1.",
     "planned_runs": 2,
     "max_runs": 3
