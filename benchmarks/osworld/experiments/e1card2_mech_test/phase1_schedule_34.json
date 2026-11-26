@@ -1,0 +1,563 @@
+{
+  "schema_version": "1.0",
+  "seed": 20261127,
+  "phase0_smoke": {
+    "task_id": "bedcedc4-68a7-46c2-a702-710c2d5c4e24",
+    "note": "Unanalyzed technical smoke (2-3 runs: 1 A0-pkgfix3 + 1 e1card2, optional 1 extra); excluded from all outcome statistics; from classF used_for_design so zero overlap with Phase 1 or E1.",
+    "planned_runs": 2,
+    "max_runs": 3
+  },
+  "phase1_pairs_total": 34,
+  "balance_counts": {
+    "AB": 17,
+    "BA": 17
+  },
+  "block_size_pairs": 6,
+  "checkpoint_after_pair": 17,
+  "pairs": [
+    {
+      "pair_index": 1,
+      "block_id": 1,
+      "task_id": "5c1075ca-bb34-46a3-a7a0-029bd7463e79",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 2,
+      "block_id": 1,
+      "task_id": "4d117223-a354-47fb-8b45-62ab1390a95f",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 3,
+      "block_id": 1,
+      "task_id": "5812b315-e7bd-4265-b51f-863c02174c28",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 4,
+      "block_id": 1,
+      "task_id": "13584542-872b-42d8-b299-866967b5c3ef",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 5,
+      "block_id": 1,
+      "task_id": "6f56bf42-85b8-4fbb-8e06-6c44960184ba",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 6,
+      "block_id": 1,
+      "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 7,
+      "block_id": 2,
+      "task_id": "37887e8c-da15-4192-923c-08fa390a176d",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 8,
+      "block_id": 2,
+      "task_id": "acb0f96b-e27c-44d8-b55f-7cb76609dfcd",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 9,
+      "block_id": 2,
+      "task_id": "fe41f596-a71b-4c2f-9b2f-9dcd40b568c3",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 1,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 10,
+      "block_id": 2,
+      "task_id": "2c9fc0de-3ee7-45e1-a5df-c86206ad78b5",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 11,
+      "block_id": 2,
+      "task_id": "5ced85fc-fa1a-4217-95fd-0fb530545ce2",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 12,
+      "block_id": 2,
+      "task_id": "b3d4a89c-53f2-4d6b-8b6a-541fb5d205fa",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 1,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 13,
+      "block_id": 3,
+      "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 14,
+      "block_id": 3,
+      "task_id": "5ea617a3-0e86-4ba6-aab2-dac9aa2e8d57",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 15,
+      "block_id": 3,
+      "task_id": "48d05431-6cd5-4e76-82eb-12b60d823f7d",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 16,
+      "block_id": 3,
+      "task_id": "69acbb55-d945-4927-a87b-8480e1a5bb7e",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 17,
+      "block_id": 3,
+      "task_id": "b337d106-053f-4d37-8da0-7f9c4043a66b",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 18,
+      "block_id": 3,
+      "task_id": "a503b07f-9119-456b-b75d-f5146737d24f",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 19,
+      "block_id": 4,
+      "task_id": "4783cc41-c03c-4e1b-89b4-50658f642bd5",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 1,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 20,
+      "block_id": 4,
+      "task_id": "3f05f3b9-29ba-4b6b-95aa-2204697ffc06",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 21,
+      "block_id": 4,
+      "task_id": "b6781586-6346-41cd-935a-a6b1487918fc",
+      "app": "os",
+      "sub_bucket": "os_primary",
+      "analysis_role": "primary",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": false,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 22,
+      "block_id": 4,
+      "task_id": "aa4b5023-aef6-4ed9-bdc9-705f59ab9ad6",
+      "app": "base_setup",
+      "sub_bucket": "vlc_base_setup_secondary",
+      "analysis_role": "secondary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 23,
+      "block_id": 4,
+      "task_id": "fba2c100-79e8-42df-ae74-b592418d54f4",
+      "app": "base_setup",
+      "sub_bucket": "vlc_base_setup_secondary",
+      "analysis_role": "secondary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 24,
+      "block_id": 4,
+      "task_id": "efcf0d81-0835-4880-b2fd-d866e8bc2294",
+      "app": "base_setup",
+      "sub_bucket": "vlc_base_setup_secondary",
+      "analysis_role": "secondary",
+      "exposure_status": "unexposed",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 25,
+      "block_id": 5,
+      "task_id": "5ac2891a-eacd-4954-b339-98abba077adb",
+      "app": "base_setup",
+      "sub_bucket": "vlc_base_setup_secondary",
+      "analysis_role": "secondary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 26,
+      "block_id": 5,
+      "task_id": "8f080098-ddb1-424c-b438-4e96e5e4786e",
+      "app": "base_setup",
+      "sub_bucket": "vlc_base_setup_secondary",
+      "analysis_role": "secondary",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 27,
+      "block_id": 5,
+      "task_id": "59f21cfb-0120-4326-b255-a5b827b38967",
+      "app": "base_setup",
+      "sub_bucket": "vlc_base_setup_secondary",
+      "analysis_role": "secondary",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 28,
+      "block_id": 5,
+      "task_id": "bba3381f-b5eb-4439-bd9e-80c22218d5a7",
+      "app": "base_setup",
+      "sub_bucket": "vlc_base_setup_secondary",
+      "analysis_role": "secondary",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 29,
+      "block_id": 5,
+      "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+      "app": "base_setup",
+      "sub_bucket": "vlc_base_setup_secondary",
+      "analysis_role": "secondary",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": false,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 30,
+      "block_id": 5,
+      "task_id": "59155008-fe71-45ec-8a8f-dc35497b6aa8",
+      "app": "chrome",
+      "sub_bucket": "active_tab_negative_control",
+      "analysis_role": "negative_control",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 31,
+      "block_id": 6,
+      "task_id": "0d8b7de3-e8de-4d86-b9fd-dd2dce58a217",
+      "app": "chrome",
+      "sub_bucket": "active_tab_negative_control",
+      "analysis_role": "negative_control",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 32,
+      "block_id": 6,
+      "task_id": "a96b564e-dbe9-42c3-9ccf-b4498073438a",
+      "app": "chrome",
+      "sub_bucket": "active_tab_negative_control",
+      "analysis_role": "negative_control",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": true,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 33,
+      "block_id": 6,
+      "task_id": "e135df7c-7687-4ac0-a5f0-76b74438b53e",
+      "app": "libreoffice_calc",
+      "sub_bucket": "active_tab_negative_control",
+      "analysis_role": "negative_control",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": false,
+      "arm_order": [
+        "e1card2",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 34,
+      "block_id": 6,
+      "task_id": "12086550-11c0-466b-b367-1d9e75b3910e",
+      "app": "chrome",
+      "sub_bucket": "active_tab_negative_control",
+      "analysis_role": "negative_control",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "counts_as_independent_confirmation": false,
+      "arm_order": [
+        "A0-pkgfix3",
+        "e1card2"
+      ],
+      "order_code": "AB"
+    }
+  ]
+}

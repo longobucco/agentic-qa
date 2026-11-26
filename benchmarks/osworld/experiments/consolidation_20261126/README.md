@@ -4,6 +4,8 @@ This tracked directory contains the offline synthesis, 361-task exposure registr
 
 All analyses were conducted strictly offline with zero LLM calls, zero sandbox executions, zero edits to frozen baselines or candidates, and zero trajectory inspection of the 55 E1 confirmation tasks.
 
+> **Pre-registered expectation & authorized scope**: For the authorized Phase 0 (`2–3` unanalyzed smoke runs) and Phase 1 (`34` `mechanism_applicable` tasks on `gpt1` weekly quota, primary analysis = `21` `os` tasks, secondary = `8` VLC `base_setup`, negative control = `5` `active-tab`), **the most likely frequentist outcome is `INCONCLUSIVE` (`p >= 0.05`)**, which will never be reported as negative; in that case, the report delivers exact paired counts/CIs, hierarchical Bayesian posteriors under a skeptical prior (`X10` + Phase 1), process measures (`gsettings`/`dconf`, probe before `[INFEASIBLE]`), `gpt1` weekly quota consumption, and calibrated false-`DONE` excess. See `benchmarks/osworld/experiments/e1card2_mech_test/PROTOCOL_PHASE0_PHASE1.md`. `E1`, `A0-clean-H1`, and `no_harm` remain unauthorized until new approval.
+
 ## Contents
 
 - `EXPOSURE_AND_FAILURE_MODEL.md` — 361-task exposure registry with static-property verification of `mechanism_applicable` (zero dependence on `A0` outcomes), literal `E1C2_CARD` clause mapping for each sub-bucket (`os`, `base_setup` VLC, `active-tab`), separate reporting of the `20` fresh/unexposed and `14` evaluation-used tasks (flagging the `4` prior `e1card2`/`e1b2`-exposed tasks), `partially_exposed_E1` marking, and consolidated failure taxonomy over the `521` frozen baseline failures.

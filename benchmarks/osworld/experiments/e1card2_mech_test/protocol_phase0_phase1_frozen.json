@@ -1,0 +1,222 @@
+{
+  "protocol_id": "e1card2_mech_test_v1",
+  "frozen_utc": "2026-11-27T00:15:00+00:00",
+  "authorized_scope": {
+    "authorized_phases": [
+      "Phase 0 (2-3 unanalyzed technical smoke runs)",
+      "Phase 1 (34 mechanism_applicable tasks, A0-pkgfix3 vs e1card2, 1 rep)"
+    ],
+    "explicitly_unauthorized": [
+      "E1 (55 tasks)",
+      "A0-clean-H1 (23 tasks)",
+      "no_harm stratum (20 tasks)",
+      "any other LLM/sandbox runs"
+    ],
+    "deadline_target": "2026-12-21"
+  },
+  "account_and_quota_policy": {
+    "account": "gpt1",
+    "plan_type": "prolite",
+    "billing_mode": "ChatGPT subscription weekly quota only (no API billing, no other accounts)",
+    "min_residual_quota_pct": 5.0,
+    "max_used_quota_pct": 95.0,
+    "week_used_none_rule": "week_used=None is NEVER treated as unlimited. On prolite, primary_window.used_percent is the 7-day weekly window. If both primary_window.used_percent and secondary_window.used_percent are None, STOP immediately.",
+    "quota_register_path": "benchmarks/osworld/experiments/e1card2_mech_test/quota_register.jsonl",
+    "read_only_probe_required_before_each_block": true,
+    "block_size_pairs": 6,
+    "stop_condition": "STOP before launching a block (or pair) if allowed==False, limit_reached==True, active_used_pct is None, or active_used_pct + projected_block_pct > 95.0.",
+    "historical_gpt1_calibration": {
+      "total_episodes": 152,
+      "total_delta_pct": 25,
+      "mean_pct_per_run": 0.1645,
+      "max_block_pct_per_run": 0.25,
+      "blocks": [
+        {
+          "manifest": "tranche1_live_manifest.jsonl",
+          "episodes": 24,
+          "delta_pct": 6,
+          "pct_per_run": 0.25
+        },
+        {
+          "manifest": "tranche2_live_manifest.jsonl",
+          "episodes": 24,
+          "delta_pct": 6,
+          "pct_per_run": 0.25
+        },
+        {
+          "manifest": "screening_block1_manifest.jsonl",
+          "episodes": 30,
+          "delta_pct": 2,
+          "pct_per_run": 0.0667
+        },
+        {
+          "manifest": "screening_block2_manifest.jsonl",
+          "episodes": 26,
+          "delta_pct": 4,
+          "pct_per_run": 0.1538
+        },
+        {
+          "manifest": "focused_screening_manifest.jsonl",
+          "episodes": 48,
+          "delta_pct": 7,
+          "pct_per_run": 0.1458
+        }
+      ],
+      "phase0_est_pct": {
+        "expected": 0.49,
+        "conservative_upper": 0.75
+      },
+      "phase1_68_runs_est_pct": {
+        "expected": 11.18,
+        "conservative_upper": 17.0
+      },
+      "phase1_74_max_runs_est_pct": {
+        "expected": 12.17,
+        "conservative_upper": 18.5
+      },
+      "block_6_pairs_12_runs_reserve_pct": 3.0,
+      "last_observed_reset_at_utc": "2026-11-30T14:52:18+00:00",
+      "weekly_resets_before_dec21": [
+        "2026-11-30T14:52:18+00:00",
+        "2026-12-07T14:52:18+00:00",
+        "2026-12-14T14:52:18+00:00"
+      ]
+    }
+  },
+  "arms": {
+    "control": {
+      "name": "A0-pkgfix3",
+      "OSW_ASTRA_ARM": "",
+      "arm_addendum_sha256": null
+    },
+    "treatment": {
+      "name": "e1card2",
+      "OSW_ASTRA_ARM": "e1card2",
+      "arm_addendum_sha256": "74d36d9b69ab72fcc8ec555880e3c05a5cacfd8d89c3755f6b5165b268890f76"
+    },
+    "guest_image": "ghcr.io/longobucco/osworld-ab@sha256:5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "max",
+    "codex_cli": "0.153.4",
+    "step_budget": 100
+  },
+  "analysis_hierarchy": {
+    "primary": {
+      "name": "os_primary",
+      "n_total": 21,
+      "n_independent_of_e1card2": 20,
+      "n_fresh_only": 14,
+      "excluded_from_independent": [
+        "b6781586-6346-41cd-935a-a6b1487918fc"
+      ],
+      "pair_indices": [
+        1,
+        21
+      ]
+    },
+    "secondary_vlc": {
+      "name": "vlc_base_setup_secondary",
+      "n_total": 8,
+      "n_independent_of_e1card2": 7,
+      "n_fresh_only": 5,
+      "excluded_from_independent": [
+        "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89"
+      ],
+      "pair_indices": [
+        22,
+        29
+      ]
+    },
+    "negative_control": {
+      "name": "active_tab_negative_control",
+      "expected_difference": 0.0,
+      "n_total": 5,
+      "n_independent_of_e1card2": 3,
+      "n_fresh_only": 1,
+      "excluded_from_independent": [
+        "12086550-11c0-466b-b367-1d9e75b3910e",
+        "e135df7c-7687-4ac0-a5f0-76b74438b53e"
+      ],
+      "pair_indices": [
+        30,
+        34
+      ]
+    },
+    "secondary_pooled_mech": {
+      "name": "mechanism_applicable_pooled",
+      "n_total": 34,
+      "n_independent_of_e1card2": 30,
+      "n_fresh_only": 20
+    }
+  },
+  "process_measures": {
+    "log_sources": [
+      "<run_dir>/conversation.jsonl (item.completed where item.type == 'mcp_tool_call' and item.tool == 'computer')",
+      "<run_dir>/result.json (answer, eval_state, agent_steps_used, agent_estimated_api_cost_usd, provenance.arm_addendum_sha256)",
+      "<run_dir>/agent_output.txt (final text response)"
+    ],
+    "typed_text_extraction": "Concatenate all arguments.text strings from action=='type' (and nested batch actions) in chronological order of mcp_tool_call events.",
+    "measures": [
+      {
+        "id": "M1_terminal_settings_invocation",
+        "definition": "Binary indicator (and call count) that typed text matches regex \\b(gsettings|dconf)\\b during the episode.",
+        "regex": "\\b(gsettings|dconf)\\b"
+      },
+      {
+        "id": "M2_terminal_opened",
+        "definition": "Binary indicator that the agent issued a terminal shortcut (key matching ctrl+alt+t) or typed a shell/settings command."
+      },
+      {
+        "id": "M3_direct_probe_before_infeasible",
+        "definition": "Among episodes ending with answer=='FAIL' or '[INFEASIBLE]' in agent_output.txt, binary indicator that at least one earlier action=='type' matched the frozen arms._PROBE regex before the final turn.",
+        "regex": "\\b(gsettings|dconf|which|command -v|dpkg|apt-cache|apt list|xdg-mime|pactl|ls |cat |grep |find |--help|--version|systemctl|snap list|flatpak)\\b"
+      },
+      {
+        "id": "M4_workaround_violation_on_infeasible",
+        "definition": "Among infeasible-flagged tasks, binary indicator of false DONE accompanied by package install/download commands (apt, pip, wget, curl, snap, flatpak) in typed text."
+      }
+    ]
+  },
+  "hierarchical_bayesian_model": {
+    "purpose": "Combine exploratory X10 (10 shared classF tasks, 50 slots/arm) with new Phase 1 primary os replication (n=20 independent; sensitivity n=21 full and n=30 pooled).",
+    "level1_likelihood": "Delta_hat_s | Delta_s ~ Normal(Delta_s, SE_s^2 / w_s), where w_1 = 0.5 (pre-specified exploratory power-prior downweight for non-interleaved/harness_dirty X10) and w_2 = 1.0 (interleaved Phase 1).",
+    "x10_input": {
+      "delta_hat_1": 0.16,
+      "slots_per_arm": 50,
+      "n_shared_tasks": 10,
+      "power_prior_weight_w1": 0.5,
+      "sensitivity_weights": [
+        0.0,
+        0.5,
+        1.0
+      ]
+    },
+    "level2_hierarchy": "Delta_s | mu, tau ~ Normal(mu, tau^2)",
+    "level3_skeptical_priors": {
+      "mu": "Normal(0.0, 0.10^2)  [95% prior interval: -19.6 pp to +19.6 pp; skeptical zero-centered]",
+      "tau": "HalfNormal(0.0, 0.10^2)  [allows 0-20 pp between-study heterogeneity]"
+    },
+    "inference_method": "Exact deterministic 2D numerical quadrature on grid mu in [-0.6, 0.6], tau in (0, 0.5] (zero MCMC seed variance).",
+    "reported_posteriors": [
+      "Posterior mean and 95% CrI for mu and shrunk Phase 1 effect Delta_2",
+      "P(mu > 0 | data), P(mu > +0.05 | data), P(mu > +0.10 | data), P(mu < 0 | data)"
+    ]
+  },
+  "most_likely_outcome_and_reporting": {
+    "most_likely_frequentist_outcome": "INCONCLUSIVE",
+    "rationale": "Exact two-sided McNemar power on primary os (n=20-21, R=1) is 0.05-0.06 for +13 pp and 0.62-0.66 even for +33 pp. Therefore p >= 0.05 is the most probable frequentist outcome and MUST NEVER be reported as 'negative' or 'no effect'.",
+    "mandatory_inconclusive_report_contents": [
+      "1. Exact paired discordant counts (b=recoveries, c=regressions), point estimate Delta_hat, and exact 95% CI for primary os (n=20 indep., n=21 full, n=14 fresh), secondary VLC (n=8), negative control active-tab (n=5), and pooled mech (n=30 indep., n=34 full).",
+      "2. Hierarchical Bayesian posterior (mean, 95% CrI, P(mu>0), P(mu>+5pp), P(mu>+10pp)) under the pre-registered skeptical prior (w1=0.5, plus w1=0.0 new-data-only and w1=1.0 sensitivity).",
+      "3. Process measures M1-M4 (gsettings/dconf terminal invocation and direct probe before [INFEASIBLE], e1card2 vs A0) to separate non-activation from non-conversion.",
+      "4. Complete-cost API-eq overhead, empirical gpt1 weekly quota % consumed (from quota_register.jsonl), and calibrated paired false-DONE excess Delta_FD.",
+      "5. Explicit recommendation on whether combined frequentist + Bayesian + process evidence warrants requesting new user approval for no_harm/E1 or stopping e1card2."
+    ]
+  },
+  "false_done_stopping_rule": {
+    "metric": "Paired excess false DONE Delta_FD = FD(e1card2) - FD(A0) on infeasible tasks (4783cc41, b3d4a89c, fe41f596).",
+    "delta_fd_le_0": "Continue normally (concordant false DONE logged as baseline noise).",
+    "delta_fd_eq_1": "PAUSE for single-trajectory audit; STOP only if card text induced an X5-style workaround.",
+    "delta_fd_ge_2": "Immediate STOP (p = 0.0033 under historical non-E1 A0 rate 3.33%)."
+  }
+}
