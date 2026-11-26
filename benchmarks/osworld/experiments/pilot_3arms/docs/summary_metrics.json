@@ -1,0 +1,194 @@
+{
+  "pilot_48": {
+    "attempts": 48,
+    "valid_episodes": 47,
+    "invalid_episodes": 1,
+    "paired_target": {
+      "Spec-Anchor": {
+        "recovery": 3,
+        "both_fail": 6,
+        "both_pass": 2,
+        "uncomparable": 1
+      },
+      "RO-ACI": {
+        "recovery": 3,
+        "both_fail": 6,
+        "regression": 2,
+        "uncomparable": 1
+      }
+    },
+    "total_api_cost_usd": 87.9036,
+    "api_cost_by_arm_usd": {
+      "A0-pkgfix3": 30.7538,
+      "Spec-Anchor": 35.5544,
+      "RO-ACI": 21.5954
+    },
+    "total_daytona_est_usd": 2.1239
+  },
+  "general_screening_56": {
+    "planned_attempts": 60,
+    "executed_attempts": 56,
+    "unlaunched_attempts": 4,
+    "valid_episodes": 46,
+    "invalid_episodes": 10,
+    "paired": {
+      "both_pass": 17,
+      "both_fail": 4,
+      "uncomparable": 7
+    },
+    "valid_pairs": 21,
+    "regression_opportunities": 17,
+    "comparable_api_cost_a0_usd": 14.261572,
+    "comparable_api_cost_spec_usd": 16.187018,
+    "comparable_overhead_pct": 13.5,
+    "total_api_cost_usd": 43.583036,
+    "total_daytona_est_usd": 1.547362,
+    "decision": "INCONCLUSIVO_INSUFFICIENT_COVERAGE"
+  },
+  "focused_screening_48": {
+    "population_reconciliation": {
+      "eligible_297": 297,
+      "excluded_executed_general_screening": 28,
+      "returned_unlaunched_general_screening": 2,
+      "post_general_population_269": 269,
+      "population_by_stratum": {
+        "other_passing": 188,
+        "persistent_fail": 65,
+        "mixed": 14,
+        "other_unrated": 2
+      },
+      "margin_subpopulation_79": 79,
+      "sample_by_stratum": {
+        "mixed": 14,
+        "persistent_fail": 10
+      }
+    },
+    "attempts": 48,
+    "valid_episodes": 48,
+    "valid_pairs": 24,
+    "paired": {
+      "recovery": 4,
+      "both_pass": 8,
+      "regression": 5,
+      "both_fail": 7
+    },
+    "net_count": -1,
+    "recovery_opportunities": 11,
+    "regression_opportunities": 13,
+    "mcnemar_exact_p": 1.0,
+    "clopper_pearson_95ci_recovery_share": [
+      0.137,
+      0.788
+    ],
+    "discordant_pairs": [
+      {
+        "sample_index": 1,
+        "task_id": "2b9493d7-49b8-493a-a71b-56cd1f4d6908",
+        "app": "libreoffice_writer",
+        "stratum": "mixed",
+        "type": "recovery",
+        "trajectory_read": false,
+        "classification": "undetermined"
+      },
+      {
+        "sample_index": 6,
+        "task_id": "99146c54-4f37-4ab8-9327-5f3291665e1e",
+        "app": "chrome",
+        "stratum": "mixed",
+        "type": "regression",
+        "trajectory_read": false,
+        "classification": "undetermined",
+        "note": null
+      },
+      {
+        "sample_index": 7,
+        "task_id": "3680a5ee-6870-426a-a997-eba929a0d25c",
+        "app": "libreoffice_calc",
+        "stratum": "mixed",
+        "type": "recovery",
+        "trajectory_read": false,
+        "classification": "undetermined"
+      },
+      {
+        "sample_index": 9,
+        "task_id": "36037439-2044-4b50-b9d1-875b5a332143",
+        "app": "libreoffice_calc",
+        "stratum": "mixed",
+        "type": "regression",
+        "trajectory_read": false,
+        "classification": "undetermined",
+        "note": null
+      },
+      {
+        "sample_index": 10,
+        "task_id": "82bc8d6a-36eb-4d2d-8801-ef714fb1e55a",
+        "app": "chrome",
+        "stratum": "mixed",
+        "type": "regression",
+        "trajectory_read": false,
+        "classification": "undetermined",
+        "note": "tool_surface_violation_in_spec_anchor"
+      },
+      {
+        "sample_index": 11,
+        "task_id": "4783cc41-c03c-4e1b-89b4-50658f642bd5",
+        "app": "os",
+        "stratum": "mixed",
+        "type": "regression",
+        "trajectory_read": false,
+        "classification": "undetermined",
+        "note": "false_DONE_on_infeasible_in_spec_anchor"
+      },
+      {
+        "sample_index": 12,
+        "task_id": "3b27600c-3668-4abd-8f84-7bcdebbccbdb",
+        "app": "libreoffice_impress",
+        "stratum": "mixed",
+        "type": "regression",
+        "trajectory_read": false,
+        "classification": "undetermined",
+        "note": null
+      },
+      {
+        "sample_index": 19,
+        "task_id": "510f64c8-9bcc-4be1-8d30-638705850618",
+        "app": "vscode",
+        "stratum": "persistent_fail",
+        "type": "recovery",
+        "trajectory_read": false,
+        "classification": "undetermined"
+      },
+      {
+        "sample_index": 20,
+        "task_id": "6f81754e-285d-4ce0-b59e-af7edb02d108",
+        "app": "libreoffice_writer",
+        "stratum": "persistent_fail",
+        "type": "recovery",
+        "trajectory_read": false,
+        "classification": "undetermined"
+      }
+    ],
+    "cost_complete_pairs_23": {
+      "excluded_missing_cost": [
+        {
+          "sample_index": 9,
+          "task_id": "36037439-2044-4b50-b9d1-875b5a332143",
+          "a0_cost": null,
+          "spec_cost": 1.903898
+        }
+      ],
+      "a0_usd": 15.425432,
+      "spec_usd": 22.468432,
+      "overhead_pct": 45.66
+    },
+    "cost_posthoc_without_bb83cab4_22": {
+      "a0_usd": 14.541052,
+      "spec_usd": 15.94511,
+      "overhead_pct": 9.66,
+      "post_hoc_note": "Post-hoc sensitivity excluding single outlier bb83cab4 (+$5.64)."
+    },
+    "total_api_cost_recorded_usd": 39.797762,
+    "total_daytona_est_usd": 1.229439,
+    "decision": "STOP"
+  }
+}
