@@ -17,6 +17,20 @@
         "uncomparable": 1
       }
     },
+    "sentinels": {
+      "Spec-Anchor": {
+        "success": 4,
+        "total": 4
+      },
+      "RO-ACI": {
+        "success": 4,
+        "total": 4
+      },
+      "A0-pkgfix3": {
+        "total": 4,
+        "success": 2
+      }
+    },
     "total_api_cost_usd": 87.9036,
     "api_cost_by_arm_usd": {
       "A0-pkgfix3": 30.7538,
@@ -34,18 +48,71 @@
     "paired": {
       "both_pass": 17,
       "both_fail": 4,
-      "uncomparable": 7
+      "uncomparable": 7,
+      "recovery": 0,
+      "regression": 0
     },
     "valid_pairs": 21,
     "regression_opportunities": 17,
+    "zero_discordance_exact_95ci_rate": [
+      0.0,
+      0.1611
+    ],
+    "historical_composition_pkgfix2": {
+      "sampled_30": {
+        "passing": 19,
+        "failing": 10,
+        "unrated": 1
+      },
+      "valid_21": {
+        "passing": 16,
+        "failing": 5
+      }
+    },
+    "block2_uncomparable_tasks": [
+      {
+        "sample_index": 16,
+        "task_id": "94d95f96-9699-4208-98ba-3c3119edf9c2",
+        "app": "os",
+        "a0_evidence_class": null,
+        "spec_evidence_class": "AGENT_EVIDENCE",
+        "cause": "tool_surface_violation_with_unpopulated_infra_validity"
+      },
+      {
+        "sample_index": 23,
+        "task_id": "69acbb55-d945-4927-a87b-8480e1a5bb7e",
+        "app": "os",
+        "a0_evidence_class": null,
+        "spec_evidence_class": null,
+        "cause": "tool_surface_violation_with_unpopulated_infra_validity"
+      },
+      {
+        "sample_index": 28,
+        "task_id": "6c4c23a1-42a4-43cc-9db1-2f86ff3738cc",
+        "app": "chrome",
+        "a0_evidence_class": "AGENT_EVIDENCE",
+        "spec_evidence_class": null,
+        "cause": "tool_surface_violation_with_unpopulated_infra_validity"
+      }
+    ],
+    "sensitivity_if_4_tool_surface_violations_counted_as_valid_failure": {
+      "valid_pairs_block2": 13,
+      "valid_pairs_total": 24,
+      "recoveries": 0,
+      "regressions": 0,
+      "both_pass": 17,
+      "both_fail": 7,
+      "formal_decision_unchanged": "INCONCLUSIVE"
+    },
     "comparable_api_cost_a0_usd": 14.261572,
     "comparable_api_cost_spec_usd": 16.187018,
     "comparable_overhead_pct": 13.5,
     "total_api_cost_usd": 43.583036,
     "total_daytona_est_usd": 1.547362,
-    "decision": "INCONCLUSIVO_INSUFFICIENT_COVERAGE"
+    "decision": "INCONCLUSIVE_INSUFFICIENT_COVERAGE"
   },
   "focused_screening_48": {
+    "primary_metric_in_frozen_protocol": "Unweighted paired net count on 24 valid pairs (recoveries - regressions); formal decision STOP unchanged.",
     "population_reconciliation": {
       "eligible_297": 297,
       "excluded_executed_general_screening": 28,
@@ -80,6 +147,47 @@
       0.137,
       0.788
     ],
+    "stratified_79_task_estimate": {
+      "by_stratum": {
+        "mixed": {
+          "N_h": 14,
+          "n_h": 14,
+          "weight": 1.0,
+          "fpc": 0.0,
+          "recoveries": 2,
+          "regressions": 5,
+          "net_count": -3,
+          "mean_diff": -0.2143,
+          "se_fpc": 0.0,
+          "ci95_t": [
+            -0.2143,
+            -0.2143
+          ]
+        },
+        "persistent_fail": {
+          "N_h": 65,
+          "n_h": 10,
+          "weight": 6.5,
+          "fpc": 0.8462,
+          "recoveries": 2,
+          "regressions": 0,
+          "net_count": 2,
+          "mean_diff": 0.2,
+          "se_fpc": 0.1226,
+          "ci95_t": [
+            -0.0775,
+            0.4775
+          ]
+        }
+      },
+      "reweighted_mean_diff": 0.1266,
+      "reweighted_se_fpc": 0.1009,
+      "reweighted_ci95_t_df9": [
+        -0.1017,
+        0.3549
+      ],
+      "low_power_risk_note": "persistent_fail has n=10 sampled from N=65 (weight 6.5 per task), yielding wide uncertainty and low statistical power."
+    },
     "discordant_pairs": [
       {
         "sample_index": 1,
@@ -168,6 +276,12 @@
         "classification": "undetermined"
       }
     ],
+    "cost_unadjusted_24_pairs_with_missing_zero": {
+      "a0_usd": 15.425432,
+      "spec_usd": 24.37233,
+      "overhead_pct": 58.0,
+      "note": "Unadjusted figure treating missing A0 cost on 36037439 as 0; superseded by 23 complete-cost pairs."
+    },
     "cost_complete_pairs_23": {
       "excluded_missing_cost": [
         {
