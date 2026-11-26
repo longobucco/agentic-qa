@@ -102,6 +102,7 @@
       "regressions": 0,
       "both_pass": 17,
       "both_fail": 7,
+      "rule_outcome_if_applied": "STOP (under screening_block1_addendum.json precedence rule 2: valid_pairs >= 24 and net_count <= 0)",
       "formal_decision_unchanged": "INCONCLUSIVE"
     },
     "comparable_api_cost_a0_usd": 14.261572,
@@ -162,7 +163,8 @@
           "ci95_t": [
             -0.2143,
             -0.2143
-          ]
+          ],
+          "single_run_note": "Census of all 14 mixed tasks, but 1 run per task; SE_fpc=0 does not capture run-to-run stochastic variance."
         },
         "persistent_fail": {
           "N_h": 65,
@@ -177,6 +179,18 @@
           "ci95_t": [
             -0.0775,
             0.4775
+          ],
+          "clopper_pearson_95ci_recovery_rate": [
+            0.0252,
+            0.5561
+          ],
+          "clopper_pearson_95ci_regression_rate": [
+            0.0,
+            0.3085
+          ],
+          "clopper_pearson_recombined_net_ci_approx": [
+            -0.2833,
+            0.5561
           ]
         }
       },
@@ -186,6 +200,11 @@
         -0.1017,
         0.3549
       ],
+      "reweighted_ci95_cp_recombined_approx": [
+        -0.2711,
+        0.4196
+      ],
+      "cp_approximation_note": "Conservative approximation obtained by recombining exact 95% Clopper-Pearson bounds on persistent_fail recovery rate (2/10) and regression rate (0/10) with the observed mixed stratum census (-3/14).",
       "low_power_risk_note": "persistent_fail has n=10 sampled from N=65 (weight 6.5 per task), yielding wide uncertainty and low statistical power."
     },
     "discordant_pairs": [
