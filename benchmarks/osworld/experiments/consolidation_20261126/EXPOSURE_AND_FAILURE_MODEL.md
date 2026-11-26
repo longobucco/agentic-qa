@@ -4,9 +4,17 @@
 
 Generated programmatically from frozen metadata, manifests, and `tentativi.csv` (`benchmarks/osworld/experiments/arl_audit/build_consolidation_tables.py` -> `exposure_registry_361.csv`, `exposure_summary.json`). No raw trajectories or `result.json` files of the 55 E1 tasks were opened.
 
-### Static-Property Verification of `mechanism_applicable`
-Each of the `361` tasks is assigned to one of two operational strata by `is_mech_applicable_static(app, evaluator_func)` using **only static OSWorld task specification fields** (`app` and `evaluator_func` from `task.csv`), with **zero dependence on `A0` outcomes** (`slot_validi`, `success`, `failure`, `profilo` are never read by the stratum function; verified in `exposure_summary.json -> mechanism_definition_verification`):
-- **`mechanism_applicable`** (`N = 47`, `13.0%` of benchmark): `31` tasks with `app == "os"`, `11` tasks with `app == "base_setup"` (OSWorld static bucket for VLC setup/configuration tasks), and `5` tasks (`4` `chrome`, `1` `libreoffice_calc`) matching the static evaluator keyword list (`is_expected_active_tab`). Because `base_setup` and `is_expected_active_tab` are included by static metadata rule, `os`-only subgroup results will also be reported descriptively alongside the pre-registered `mechanism_applicable` stratum.
+### Static-Property Verification of `mechanism_applicable` and Sub-Bucket Mapping to `E1C2_CARD`
+Each of the `361` tasks is assigned to one of two operational strata by `is_mech_applicable_static(app, evaluator_func)` using **only static OSWorld task specification fields** (`app` and `evaluator_func` from `task.csv`), with **zero dependence on `A0` outcomes** (`slot_validi`, `success`, `failure`, `profilo` are never read by the stratum function; verified in `exposure_summary.json -> mechanism_definition_verification`).
+
+Mapping each sub-bucket of `mechanism_applicable` (`N = 47` total; `n = 34` non-E1, non-design) strictly to the literal clauses of `E1C2_CARD` (`benchmarks/osworld/arms.py`, lines 15–24 and 62–66) — **without referencing `A0` outcomes**:
+
+| Sub-Bucket | Total (`N=47`) | In `n=34` Test (`fresh / eval`) | Literal `E1C2_CARD` Clause Applicability | Pre-Registered Role in `n=34` Analysis |
+| :--- | :---: | :---: | :--- | :--- |
+| **`os`** | `31` | `21` (`14` / `7`; `20` `e1card2`-indep., `3` infeasible) | **Direct (Primary target).** Directly addressed by all three core clauses: (1) minimal Openbox session (no GNOME Shell/panel/Settings app), (2) terminal fallback via `gsettings`/`dconf` and config files, (3) direct terminal probe before `[INFEASIBLE]` + no-workaround refusal. | Reported as the tightest mechanism-matched sub-bucket alongside full `n=34` / `n=30`. |
+| **`base_setup` (VLC)** | `11` | `8` (`5` / `3`; `7` `e1card2`-indep., `0` infeasible) | **Partial / Indirect.** OSWorld static bucket for VLC tasks (`related_apps=vlc`). VLC has its own GUI (`Prefer the graphical interface whenever it is available`), so the Openbox/no-GNOME and `gsettings`/`dconf` clauses do not directly apply. Only secondary clauses (*"applications through their own configuration files"*, e.g. `vlcrc`, and no-workaround `[INFEASIBLE]` rule) can apply. | Reported separately to quantify dilution vs. `os`. |
+| **`active-tab` (`chrome`, `libreoffice_calc`)** | `5` | `5` (`1` / `4`; `3` `e1card2`-indep., `0` infeasible) | **None / Incidental.** Included solely via static evaluator keyword `is_expected_active_tab`. None of `E1C2_CARD`'s clauses (Openbox, `gsettings`/`dconf`, config files, `[INFEASIBLE]` probe) address checking active browser tabs (`e135df7c` is also a broken checker). Expected treatment effect $\Delta \approx 0$. | Retained in `n=34` to avoid post-hoc editing; reported separately as a zero-expected-effect internal control. |
+
 - **`no_harm`** (`N = 314`, `87.0%` of benchmark): all remaining application tasks and infeasible tasks.
 
 ### Exposure Status by Stratum (`361` Tasks)

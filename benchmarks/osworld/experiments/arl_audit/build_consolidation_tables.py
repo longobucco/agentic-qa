@@ -117,6 +117,39 @@ def _norm_cdf(x: float) -> float:
     return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
 
 
+def compute_icc_binary(tasks_map: dict[str, dict], tids: list[str]) -> dict:
+    """One-way random-effects ANOVA ICC(1) for binary outcomes across baseline repetitions."""
+    grp = []
+    for t in tids:
+        n = int(tasks_map[t]["slot_validi"])
+        s = int(tasks_map[t]["success"])
+        if n >= 2:
+            grp.append((n, s))
+    k_tasks = len(grp)
+    n_tot = sum(n for n, _ in grp)
+    s_tot = sum(s for _, s in grp)
+    p_bar = s_tot / n_tot
+    ssb = sum(n * ((s / n) - p_bar) ** 2 for n, s in grp)
+    ssw = sum(s * (1.0 - s / n) for n, s in grp)
+    msb = ssb / (k_tasks - 1)
+    msw = ssw / (n_tot - k_tasks)
+    n0 = (n_tot - sum(n * n for n, _ in grp) / n_tot) / (k_tasks - 1)
+    icc = (msb - msw) / (msb + (n0 - 1.0) * msw)
+    return {
+        "k_tasks": k_tasks,
+        "n_slots": n_tot,
+        "mean_pass": round(p_bar, 4),
+        "n0": round(n0, 4),
+        "msb": round(msb, 5),
+        "msw": round(msw, 5),
+        "rho_icc": round(icc, 4),
+    }
+
+
+def binom_tail_ge(n: int, k_min: int, p: float) -> float:
+    return round(sum(math.comb(n, k) * (p ** k) * ((1.0 - p) ** (n - k)) for k in range(k_min, n + 1)), 4)
+
+
 def clustered_paired_power(
     n_tasks: int,
     reps: int,
@@ -368,28 +401,93 @@ def main() -> None:
             "iqr_usd": [round(vals[n // 4], 4), round(vals[(3 * n) // 4], 4)],
         }
 
-    # Exact two-sided McNemar power (R = 1)
+    # Empirical intra-task rho (ICC-1) from frozen pkgfix2 baseline (5 reps/task; metadata only)
+    all_tids_list = sorted(tasks_361.keys())
+    non_e1_list = [t for t in all_tids_list if t not in e1_ids]
+    mech_non_e1_list = [
+        t for t in non_e1_list
+        if is_mech_applicable_static(tasks_361[t]["app"], tasks_361[t].get("evaluator_func") or "")
+    ]
+    noharm_non_e1_list = [
+        t for t in non_e1_list
+        if not is_mech_applicable_static(tasks_361[t]["app"], tasks_361[t].get("evaluator_func") or "")
+    ]
+    os_non_e1_list = [t for t in non_e1_list if tasks_361[t]["app"] == "os"]
+    empirical_rho = {
+        "all_361_metadata": compute_icc_binary(tasks_361, all_tids_list),
+        "non_E1_306": compute_icc_binary(tasks_361, non_e1_list),
+        "mechanism_applicable_non_E1": compute_icc_binary(tasks_361, mech_non_e1_list),
+        "no_harm_non_E1": compute_icc_binary(tasks_361, noharm_non_e1_list),
+        "os_only_non_E1": compute_icc_binary(tasks_361, os_non_e1_list),
+    }
+    rho_mech_emp = empirical_rho["mechanism_applicable_non_E1"]["rho_icc"]
+    rho_non_e1_emp = empirical_rho["non_E1_306"]["rho_icc"]
+
+    # Historical false-DONE rates on infeasible tasks (pkgfix2 tentativi.csv + X4/X5/X10)
+    inf_tids = {t for t, r in tasks_361.items() if int(r["infattibile"]) == 1}
+    inf_all_valid, inf_all_fd, inf_non_e1_valid, inf_non_e1_fd = 0, 0, 0, 0
+    with (DOSSIER_DIR / "dati/tentativi.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["task_id"] in inf_tids and r["valido"] == "1":
+                inf_all_valid += 1
+                is_fd = r["verdetto"] == "FAILURE" and (r.get("risposta") or "").upper() == "DONE"
+                if is_fd:
+                    inf_all_fd += 1
+                if r["task_id"] not in e1_ids:
+                    inf_non_e1_valid += 1
+                    if is_fd:
+                        inf_non_e1_fd += 1
+    p_fd_non_e1 = inf_non_e1_fd / inf_non_e1_valid
+    p_fd_all = inf_all_fd / inf_all_valid
+    false_done_calibration = {
+        "pkgfix2_all_infeasible": {"valid_slots": inf_all_valid, "false_done": inf_all_fd, "rate": round(p_fd_all, 4)},
+        "pkgfix2_non_E1_infeasible": {"valid_slots": inf_non_e1_valid, "false_done": inf_non_e1_fd, "rate": round(p_fd_non_e1, 4)},
+        "x4_a0_pkgfix3": {"valid_slots": 30, "false_done": 1, "rate": 0.0333},
+        "x5_e1card_pkgfix3": {"valid_slots": 30, "false_done": 3, "rate": 0.1},
+        "x10_e1card2_pkgfix3": {"valid_slots": 30, "false_done": 0, "rate": 0.0},
+        "phase1_n3_infeasible_binom_probs": {
+            "p_ge_1_under_non_E1_rate": binom_tail_ge(3, 1, p_fd_non_e1),
+            "p_ge_2_under_non_E1_rate": binom_tail_ge(3, 2, p_fd_non_e1),
+            "p_ge_1_under_all_rate": binom_tail_ge(3, 1, p_fd_all),
+            "p_ge_2_under_all_rate": binom_tail_ge(3, 2, p_fd_all),
+        },
+    }
+
+    # Exact two-sided McNemar power (R = 1) including +8, +10, +13 pp
     power_table = [
-        {"stage": "Mech test full (n=34, 1 rep, strong)", "n": 34, "p10": 0.35, "p01": 0.02, "power": mcnemar_power(34, 0.35, 0.02)},
-        {"stage": "Mech test full (n=34, 1 rep, moderate)", "n": 34, "p10": 0.25, "p01": 0.03, "power": mcnemar_power(34, 0.25, 0.03)},
-        {"stage": "Mech test independent of e1card2 (n=30, 1 rep, strong)", "n": 30, "p10": 0.35, "p01": 0.02, "power": mcnemar_power(30, 0.35, 0.02)},
-        {"stage": "Mech test independent of e1card2 (n=30, 1 rep, moderate)", "n": 30, "p10": 0.25, "p01": 0.03, "power": mcnemar_power(30, 0.25, 0.03)},
-        {"stage": "Mech test fresh/unexposed only (n=20, 1 rep, strong)", "n": 20, "p10": 0.35, "p01": 0.02, "power": mcnemar_power(20, 0.35, 0.02)},
-        {"stage": "Mech test fresh/unexposed only (n=20, 1 rep, moderate)", "n": 20, "p10": 0.25, "p01": 0.03, "power": mcnemar_power(20, 0.25, 0.03)},
-        {"stage": "No-harm stratum (n=20, detect harm p01=0.20)", "n": 20, "p10": 0.02, "p01": 0.20, "power": mcnemar_power(20, 0.20, 0.02)},
-        {"stage": "E1 mech stratum only (n=5, 1 rep)", "n": 5, "p10": 0.40, "p01": 0.02, "power": mcnemar_power(5, 0.40, 0.02)},
-        {"stage": "E1 full (n=55, 1 rep, +4pp)", "n": 55, "p10": 0.05, "p01": 0.01, "power": mcnemar_power(55, 0.05, 0.01)},
-        {"stage": "E1 full (n=55, 1 rep, +8pp)", "n": 55, "p10": 0.10, "p01": 0.02, "power": mcnemar_power(55, 0.10, 0.02)},
+        {"stage": "Mech test full (n=34, 1 rep, +33pp)", "n": 34, "p10": 0.35, "p01": 0.02, "delta_pp": 33, "power": mcnemar_power(34, 0.35, 0.02)},
+        {"stage": "Mech test full (n=34, 1 rep, +22pp)", "n": 34, "p10": 0.25, "p01": 0.03, "delta_pp": 22, "power": mcnemar_power(34, 0.25, 0.03)},
+        {"stage": "Mech test full (n=34, 1 rep, +13pp)", "n": 34, "p10": 0.15, "p01": 0.02, "delta_pp": 13, "power": mcnemar_power(34, 0.15, 0.02)},
+        {"stage": "Mech test full (n=34, 1 rep, +10pp)", "n": 34, "p10": 0.12, "p01": 0.02, "delta_pp": 10, "power": mcnemar_power(34, 0.12, 0.02)},
+        {"stage": "Mech test full (n=34, 1 rep, +8pp)", "n": 34, "p10": 0.10, "p01": 0.02, "delta_pp": 8, "power": mcnemar_power(34, 0.10, 0.02)},
+        {"stage": "Mech independent of e1card2 (n=30, 1 rep, +33pp)", "n": 30, "p10": 0.35, "p01": 0.02, "delta_pp": 33, "power": mcnemar_power(30, 0.35, 0.02)},
+        {"stage": "Mech independent of e1card2 (n=30, 1 rep, +22pp)", "n": 30, "p10": 0.25, "p01": 0.03, "delta_pp": 22, "power": mcnemar_power(30, 0.25, 0.03)},
+        {"stage": "Mech independent of e1card2 (n=30, 1 rep, +13pp)", "n": 30, "p10": 0.15, "p01": 0.02, "delta_pp": 13, "power": mcnemar_power(30, 0.15, 0.02)},
+        {"stage": "Mech independent of e1card2 (n=30, 1 rep, +10pp)", "n": 30, "p10": 0.12, "p01": 0.02, "delta_pp": 10, "power": mcnemar_power(30, 0.12, 0.02)},
+        {"stage": "Mech independent of e1card2 (n=30, 1 rep, +8pp)", "n": 30, "p10": 0.10, "p01": 0.02, "delta_pp": 8, "power": mcnemar_power(30, 0.10, 0.02)},
+        {"stage": "OS-only sub-bucket (n=21, 1 rep, +33pp)", "n": 21, "p10": 0.35, "p01": 0.02, "delta_pp": 33, "power": mcnemar_power(21, 0.35, 0.02)},
+        {"stage": "OS-only sub-bucket (n=21, 1 rep, +13pp)", "n": 21, "p10": 0.15, "p01": 0.02, "delta_pp": 13, "power": mcnemar_power(21, 0.15, 0.02)},
+        {"stage": "Mech fresh/unexposed only (n=20, 1 rep, +33pp)", "n": 20, "p10": 0.35, "p01": 0.02, "delta_pp": 33, "power": mcnemar_power(20, 0.35, 0.02)},
+        {"stage": "Mech fresh/unexposed only (n=20, 1 rep, +13pp)", "n": 20, "p10": 0.15, "p01": 0.02, "delta_pp": 13, "power": mcnemar_power(20, 0.15, 0.02)},
+        {"stage": "No-harm stratum (n=20, detect harm p01=0.20)", "n": 20, "p10": 0.02, "p01": 0.20, "delta_pp": -18, "power": mcnemar_power(20, 0.20, 0.02)},
+        {"stage": "E1 mech stratum only (n=5, 1 rep, +38pp)", "n": 5, "p10": 0.40, "p01": 0.02, "delta_pp": 38, "power": mcnemar_power(5, 0.40, 0.02)},
+        {"stage": "E1 full (n=55, 1 rep, +13pp)", "n": 55, "p10": 0.15, "p01": 0.02, "delta_pp": 13, "power": mcnemar_power(55, 0.15, 0.02)},
+        {"stage": "E1 full (n=55, 1 rep, +10pp)", "n": 55, "p10": 0.12, "p01": 0.02, "delta_pp": 10, "power": mcnemar_power(55, 0.12, 0.02)},
+        {"stage": "E1 full (n=55, 1 rep, +8pp)", "n": 55, "p10": 0.10, "p01": 0.02, "delta_pp": 8, "power": mcnemar_power(55, 0.10, 0.02)},
+        {"stage": "E1 full (n=55, 1 rep, +4pp)", "n": 55, "p10": 0.05, "p01": 0.01, "delta_pp": 4, "power": mcnemar_power(55, 0.05, 0.01)},
     ]
 
-    # Clustered power with intra-task correlation rho for R=2 repetitions
-    clustered_power_r2 = [
-        clustered_paired_power(34, 2, 0.25, 0.03, rho) for rho in (0.0, 0.5, 0.8, 1.0)
-    ] + [
-        clustered_paired_power(55, 2, 0.10, 0.02, rho) for rho in (0.0, 0.5, 0.8, 1.0)
-    ] + [
-        clustered_paired_power(55, 2, 0.05, 0.01, rho) for rho in (0.0, 0.5, 0.8, 1.0)
-    ]
+    # Clustered power with empirical intra-task correlation rho for R=2 repetitions
+    clustered_power_r2 = (
+        [clustered_paired_power(34, 2, 0.25, 0.03, rho) for rho in (0.0, 0.5, rho_mech_emp, 1.0)]
+        + [clustered_paired_power(34, 2, 0.15, 0.02, rho) for rho in (0.0, 0.5, rho_mech_emp, 1.0)]
+        + [clustered_paired_power(34, 2, 0.12, 0.02, rho) for rho in (0.0, 0.5, rho_mech_emp, 1.0)]
+        + [clustered_paired_power(34, 2, 0.10, 0.02, rho) for rho in (0.0, 0.5, rho_mech_emp, 1.0)]
+        + [clustered_paired_power(55, 2, 0.15, 0.02, rho) for rho in (0.0, 0.5, rho_non_e1_emp, 1.0)]
+        + [clustered_paired_power(55, 2, 0.12, 0.02, rho) for rho in (0.0, 0.5, rho_non_e1_emp, 1.0)]
+        + [clustered_paired_power(55, 2, 0.10, 0.02, rho) for rho in (0.0, 0.5, rho_non_e1_emp, 1.0)]
+        + [clustered_paired_power(55, 2, 0.05, 0.01, rho) for rho in (0.0, 0.5, rho_non_e1_emp, 1.0)]
+    )
 
     # Violation 23-task summary for A0-clean-H1
     viol_by_status = Counter(
@@ -437,16 +535,20 @@ def main() -> None:
             "E1_task_ids": sorted(t for t in viol_tasks if t in e1_ids),
         },
         "historical_cost_non_E1_pkgfix3": cost_stats,
+        "empirical_baseline_icc_rho": empirical_rho,
+        "false_done_stopping_calibration": false_done_calibration,
         "stratum_power_table": power_table,
         "clustered_power_r2_table": clustered_power_r2,
     }
     (OUT_DIR / "exposure_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print("EMPIRICAL_RHO:", json.dumps(empirical_rho, indent=2))
+    print("FALSE_DONE_CALIB:", json.dumps(false_done_calibration, indent=2))
     print("POWER_TABLE:")
-    print(json.dumps(power_table, indent=2))
+    for row in power_table:
+        print(f"  {row['stage']}: {row['power']}")
     print("CLUSTERED_R2:")
-    print(json.dumps(clustered_power_r2, indent=2))
-    print("COST_STATS:")
-    print(json.dumps(cost_stats, indent=2))
+    for row in clustered_power_r2:
+        print(f"  N={row['n_tasks']} R={row['reps']} delta={row['delta']} rho={row['rho']} n_eff={row['n_eff']} pw={row['power_two_sided']}")
 
 
 if __name__ == "__main__":

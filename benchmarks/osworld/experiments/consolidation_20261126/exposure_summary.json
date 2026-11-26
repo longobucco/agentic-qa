@@ -386,8 +386,8 @@
     "non_E1_tasks": 19,
     "E1_tasks": 4,
     "by_exposure_status": {
-      "baseline_only": 9,
       "used_for_evaluation": 8,
+      "baseline_only": 9,
       "partially_exposed_E1": 4,
       "used_for_design": 2
     },
@@ -468,76 +468,246 @@
       ]
     }
   },
+  "empirical_baseline_icc_rho": {
+    "all_361_metadata": {
+      "k_tasks": 358,
+      "n_slots": 1788,
+      "mean_pass": 0.7086,
+      "n0": 4.9944,
+      "msb": 0.884,
+      "msw": 0.03748,
+      "rho_icc": 0.8189
+    },
+    "non_E1_306": {
+      "k_tasks": 303,
+      "n_slots": 1513,
+      "mean_pass": 0.7059,
+      "n0": 4.9934,
+      "msb": 0.88648,
+      "msw": 0.03835,
+      "rho_icc": 0.8158
+    },
+    "mechanism_applicable_non_E1": {
+      "k_tasks": 41,
+      "n_slots": 205,
+      "mean_pass": 0.5171,
+      "n0": 5.0,
+      "msb": 1.13976,
+      "msw": 0.03415,
+      "rho_icc": 0.8662
+    },
+    "no_harm_non_E1": {
+      "k_tasks": 262,
+      "n_slots": 1308,
+      "mean_pass": 0.7355,
+      "n0": 4.9924,
+      "msb": 0.81867,
+      "msw": 0.03901,
+      "rho_icc": 0.8002
+    },
+    "os_only_non_E1": {
+      "k_tasks": 29,
+      "n_slots": 145,
+      "mean_pass": 0.5448,
+      "n0": 5.0,
+      "msb": 1.12709,
+      "msw": 0.03793,
+      "rho_icc": 0.8517
+    }
+  },
+  "false_done_stopping_calibration": {
+    "pkgfix2_all_infeasible": {
+      "valid_slots": 135,
+      "false_done": 8,
+      "rate": 0.0593
+    },
+    "pkgfix2_non_E1_infeasible": {
+      "valid_slots": 90,
+      "false_done": 3,
+      "rate": 0.0333
+    },
+    "x4_a0_pkgfix3": {
+      "valid_slots": 30,
+      "false_done": 1,
+      "rate": 0.0333
+    },
+    "x5_e1card_pkgfix3": {
+      "valid_slots": 30,
+      "false_done": 3,
+      "rate": 0.1
+    },
+    "x10_e1card2_pkgfix3": {
+      "valid_slots": 30,
+      "false_done": 0,
+      "rate": 0.0
+    },
+    "phase1_n3_infeasible_binom_probs": {
+      "p_ge_1_under_non_E1_rate": 0.0967,
+      "p_ge_2_under_non_E1_rate": 0.0033,
+      "p_ge_1_under_all_rate": 0.1675,
+      "p_ge_2_under_all_rate": 0.0101
+    }
+  },
   "stratum_power_table": [
     {
-      "stage": "Mech test full (n=34, 1 rep, strong)",
+      "stage": "Mech test full (n=34, 1 rep, +33pp)",
       "n": 34,
       "p10": 0.35,
       "p01": 0.02,
+      "delta_pp": 33,
       "power": 0.9309
     },
     {
-      "stage": "Mech test full (n=34, 1 rep, moderate)",
+      "stage": "Mech test full (n=34, 1 rep, +22pp)",
       "n": 34,
       "p10": 0.25,
       "p01": 0.03,
+      "delta_pp": 22,
       "power": 0.6239
     },
     {
-      "stage": "Mech test independent of e1card2 (n=30, 1 rep, strong)",
+      "stage": "Mech test full (n=34, 1 rep, +13pp)",
+      "n": 34,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta_pp": 13,
+      "power": 0.2569
+    },
+    {
+      "stage": "Mech test full (n=34, 1 rep, +10pp)",
+      "n": 34,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta_pp": 10,
+      "power": 0.1316
+    },
+    {
+      "stage": "Mech test full (n=34, 1 rep, +8pp)",
+      "n": 34,
+      "p10": 0.1,
+      "p01": 0.02,
+      "delta_pp": 8,
+      "power": 0.0697
+    },
+    {
+      "stage": "Mech independent of e1card2 (n=30, 1 rep, +33pp)",
       "n": 30,
       "p10": 0.35,
       "p01": 0.02,
+      "delta_pp": 33,
       "power": 0.8855
     },
     {
-      "stage": "Mech test independent of e1card2 (n=30, 1 rep, moderate)",
+      "stage": "Mech independent of e1card2 (n=30, 1 rep, +22pp)",
       "n": 30,
       "p10": 0.25,
       "p01": 0.03,
+      "delta_pp": 22,
       "power": 0.5376
     },
     {
-      "stage": "Mech test fresh/unexposed only (n=20, 1 rep, strong)",
+      "stage": "Mech independent of e1card2 (n=30, 1 rep, +13pp)",
+      "n": 30,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta_pp": 13,
+      "power": 0.1893
+    },
+    {
+      "stage": "Mech independent of e1card2 (n=30, 1 rep, +10pp)",
+      "n": 30,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta_pp": 10,
+      "power": 0.0905
+    },
+    {
+      "stage": "Mech independent of e1card2 (n=30, 1 rep, +8pp)",
+      "n": 30,
+      "p10": 0.1,
+      "p01": 0.02,
+      "delta_pp": 8,
+      "power": 0.0455
+    },
+    {
+      "stage": "OS-only sub-bucket (n=21, 1 rep, +33pp)",
+      "n": 21,
+      "p10": 0.35,
+      "p01": 0.02,
+      "delta_pp": 33,
+      "power": 0.6599
+    },
+    {
+      "stage": "OS-only sub-bucket (n=21, 1 rep, +13pp)",
+      "n": 21,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta_pp": 13,
+      "power": 0.0605
+    },
+    {
+      "stage": "Mech fresh/unexposed only (n=20, 1 rep, +33pp)",
       "n": 20,
       "p10": 0.35,
       "p01": 0.02,
+      "delta_pp": 33,
       "power": 0.6189
     },
     {
-      "stage": "Mech test fresh/unexposed only (n=20, 1 rep, moderate)",
+      "stage": "Mech fresh/unexposed only (n=20, 1 rep, +13pp)",
       "n": 20,
-      "p10": 0.25,
-      "p01": 0.03,
-      "power": 0.2563
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta_pp": 13,
+      "power": 0.05
     },
     {
       "stage": "No-harm stratum (n=20, detect harm p01=0.20)",
       "n": 20,
       "p10": 0.02,
       "p01": 0.2,
+      "delta_pp": -18,
       "power": 0.1469
     },
     {
-      "stage": "E1 mech stratum only (n=5, 1 rep)",
+      "stage": "E1 mech stratum only (n=5, 1 rep, +38pp)",
       "n": 5,
       "p10": 0.4,
       "p01": 0.02,
+      "delta_pp": 38,
       "power": 0.0
     },
     {
-      "stage": "E1 full (n=55, 1 rep, +4pp)",
+      "stage": "E1 full (n=55, 1 rep, +13pp)",
       "n": 55,
-      "p10": 0.05,
-      "p01": 0.01,
-      "power": 0.0353
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta_pp": 13,
+      "power": 0.5718
+    },
+    {
+      "stage": "E1 full (n=55, 1 rep, +10pp)",
+      "n": 55,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta_pp": 10,
+      "power": 0.3729
     },
     {
       "stage": "E1 full (n=55, 1 rep, +8pp)",
       "n": 55,
       "p10": 0.1,
       "p01": 0.02,
+      "delta_pp": 8,
       "power": 0.2388
+    },
+    {
+      "stage": "E1 full (n=55, 1 rep, +4pp)",
+      "n": 55,
+      "p10": 0.05,
+      "p01": 0.01,
+      "delta_pp": 4,
+      "power": 0.0353
     }
   ],
   "clustered_power_r2_table": [
@@ -568,14 +738,14 @@
     {
       "n_tasks": 34,
       "reps": 2,
-      "rho": 0.8,
-      "design_effect": 1.8,
-      "n_eff": 37.78,
+      "rho": 0.8662,
+      "design_effect": 1.866,
+      "n_eff": 36.44,
       "p10": 0.25,
       "p01": 0.03,
       "delta": 0.22,
-      "se": 0.0783,
-      "power_two_sided": 0.8023
+      "se": 0.0797,
+      "power_two_sided": 0.788
     },
     {
       "n_tasks": 34,
@@ -588,6 +758,246 @@
       "delta": 0.22,
       "se": 0.0825,
       "power_two_sided": 0.7598
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.0,
+      "design_effect": 1.0,
+      "n_eff": 68.0,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta": 0.13,
+      "se": 0.0474,
+      "power_two_sided": 0.7822
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.5,
+      "design_effect": 1.5,
+      "n_eff": 45.33,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta": 0.13,
+      "se": 0.0581,
+      "power_two_sided": 0.6091
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.8662,
+      "design_effect": 1.866,
+      "n_eff": 36.44,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta": 0.13,
+      "se": 0.0648,
+      "power_two_sided": 0.5182
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 1.0,
+      "design_effect": 2.0,
+      "n_eff": 34.0,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta": 0.13,
+      "se": 0.0671,
+      "power_two_sided": 0.491
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.0,
+      "design_effect": 1.0,
+      "n_eff": 68.0,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta": 0.1,
+      "se": 0.0437,
+      "power_two_sided": 0.6282
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.5,
+      "design_effect": 1.5,
+      "n_eff": 45.33,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta": 0.1,
+      "se": 0.0536,
+      "power_two_sided": 0.4632
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.8662,
+      "design_effect": 1.866,
+      "n_eff": 36.44,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta": 0.1,
+      "se": 0.0597,
+      "power_two_sided": 0.3877
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 1.0,
+      "design_effect": 2.0,
+      "n_eff": 34.0,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta": 0.1,
+      "se": 0.0618,
+      "power_two_sided": 0.3661
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.0,
+      "design_effect": 1.0,
+      "n_eff": 68.0,
+      "p10": 0.1,
+      "p01": 0.02,
+      "delta": 0.08,
+      "se": 0.0409,
+      "power_two_sided": 0.499
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.5,
+      "design_effect": 1.5,
+      "n_eff": 45.33,
+      "p10": 0.1,
+      "p01": 0.02,
+      "delta": 0.08,
+      "se": 0.0501,
+      "power_two_sided": 0.3589
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.8662,
+      "design_effect": 1.866,
+      "n_eff": 36.44,
+      "p10": 0.1,
+      "p01": 0.02,
+      "delta": 0.08,
+      "se": 0.0558,
+      "power_two_sided": 0.2994
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 1.0,
+      "design_effect": 2.0,
+      "n_eff": 34.0,
+      "p10": 0.1,
+      "p01": 0.02,
+      "delta": 0.08,
+      "se": 0.0578,
+      "power_two_sided": 0.2827
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.0,
+      "design_effect": 1.0,
+      "n_eff": 110.0,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta": 0.13,
+      "se": 0.0373,
+      "power_two_sided": 0.9363
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.5,
+      "design_effect": 1.5,
+      "n_eff": 73.33,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta": 0.13,
+      "se": 0.0457,
+      "power_two_sided": 0.812
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.8158,
+      "design_effect": 1.816,
+      "n_eff": 60.58,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta": 0.13,
+      "se": 0.0503,
+      "power_two_sided": 0.7343
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 1.0,
+      "design_effect": 2.0,
+      "n_eff": 55.0,
+      "p10": 0.15,
+      "p01": 0.02,
+      "delta": 0.13,
+      "se": 0.0528,
+      "power_two_sided": 0.6929
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.0,
+      "design_effect": 1.0,
+      "n_eff": 110.0,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta": 0.1,
+      "se": 0.0344,
+      "power_two_sided": 0.8287
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.5,
+      "design_effect": 1.5,
+      "n_eff": 73.33,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta": 0.1,
+      "se": 0.0421,
+      "power_two_sided": 0.661
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.8158,
+      "design_effect": 1.816,
+      "n_eff": 60.58,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta": 0.1,
+      "se": 0.0463,
+      "power_two_sided": 0.5788
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 1.0,
+      "design_effect": 2.0,
+      "n_eff": 55.0,
+      "p10": 0.12,
+      "p01": 0.02,
+      "delta": 0.1,
+      "se": 0.0486,
+      "power_two_sided": 0.5386
     },
     {
       "n_tasks": 55,
@@ -616,14 +1026,14 @@
     {
       "n_tasks": 55,
       "reps": 2,
-      "rho": 0.8,
-      "design_effect": 1.8,
-      "n_eff": 61.11,
+      "rho": 0.8158,
+      "design_effect": 1.816,
+      "n_eff": 60.58,
       "p10": 0.1,
       "p01": 0.02,
       "delta": 0.08,
-      "se": 0.0431,
-      "power_two_sided": 0.4585
+      "se": 0.0433,
+      "power_two_sided": 0.4553
     },
     {
       "n_tasks": 55,
@@ -664,14 +1074,14 @@
     {
       "n_tasks": 55,
       "reps": 2,
-      "rho": 0.8,
-      "design_effect": 1.8,
-      "n_eff": 61.11,
+      "rho": 0.8158,
+      "design_effect": 1.816,
+      "n_eff": 60.58,
       "p10": 0.05,
       "p01": 0.01,
       "delta": 0.04,
-      "se": 0.0309,
-      "power_two_sided": 0.2533
+      "se": 0.031,
+      "power_two_sided": 0.2515
     },
     {
       "n_tasks": 55,

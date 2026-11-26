@@ -10,33 +10,51 @@
 
 ---
 
-## 2. Stratified Power Analysis (`n = 34`, Subgroups, and Intra-Task Correlation $\rho$)
+## 2. Stratified Power Analysis (`n = 34`, `+8/+10/+13 pp`, and Empirical Intra-Task $\hat{\rho}$)
 
 ### A. Single-Repetition Exact Two-Sided McNemar Power ($R = 1$, $\alpha = 0.05$)
 Generated programmatically in `build_consolidation_tables.py` -> `exposure_summary.json`:
 
-| Stratum / Analysis Cut | Tasks (`n`) | `p10` (Recovery) | `p01` (Regression) | Exact Two-Sided McNemar Power | Interpretation |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Unified `mechanism_applicable` (full)** | **`34`** | `0.35` | `0.02` | **`0.9309`** | Well-powered for a strong mechanism effect (`+33 pp`). |
-| **Unified `mechanism_applicable` (full, mod.)** | **`34`** | `0.25` | `0.03` | **`0.6239`** | Moderate power for `+22 pp`; paired CI + mechanism telemetry required. |
-| **`mechanism_applicable` independent of `e1card2`** | **`30`** | `0.35` | `0.02` | **`0.8855`** | Primary independent confirmation cut (`20` fresh/unexposed + `10` eval-only non-`e1card2`). |
-| **`mechanism_applicable` independent (mod.)** | **`30`** | `0.25` | `0.03` | **`0.5376`** | Moderate power on strictly `e1card2`-independent tasks. |
-| **`mechanism_applicable` fresh/unexposed only** | **`20`** | `0.35` | `0.02` | **`0.6189`** | Reported separately; underpowered for moderate effects (`0.2563`). |
-| **`no_harm` screen** (detect `20%` harm) | `20` | `0.02` | `0.20` | `0.1469` | Monotone no-harm screen (stop threshold: `>= 3` regressions). |
-| **E1 `mechanism_applicable` only** | **`5`** | `0.40` | `0.02` | **`0.0000`** | **Mathematically impossible** to reach `p < 0.05` on `n = 5` (`2 * 0.5^5 = 0.0625`). E1 alone cannot test the mechanism. |
-| **E1 full (`55` tasks, `1` rep, `+4 pp`)** | `55` | `0.05` | `0.01` | `0.0353` | Underpowered for small population effects; primary role is bounded paired CI + no-harm confirmation. |
-| **E1 full (`55` tasks, `1` rep, `+8 pp`)** | `55` | `0.10` | `0.02` | `0.2388` | Secondary exact McNemar only. |
+| Stratum / Analysis Cut | Tasks (`n`) | `p10` | `p01` | Net Effect ($\Delta$) | Exact Two-Sided McNemar Power | Interpretation |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Unified `mechanism_applicable` (full)** | **`34`** | `0.35` | `0.02` | `+33 pp` | **`0.9309`** | Well-powered for a strong mechanism effect. |
+| **Unified `mechanism_applicable` (full)** | **`34`** | `0.25` | `0.03` | `+22 pp` | **`0.6239`** | Moderate power; paired CI + mechanism telemetry required. |
+| **Unified `mechanism_applicable` (full)** | **`34`** | `0.15` | `0.02` | **`+13 pp`** | **`0.2569`** | Underpowered (`p >= 0.05` is `INCONCLUSIVE`, not negative). |
+| **Unified `mechanism_applicable` (full)** | **`34`** | `0.12` | `0.02` | **`+10 pp`** | **`0.1316`** | Underpowered (`p >= 0.05` is `INCONCLUSIVE`, not negative). |
+| **Unified `mechanism_applicable` (full)** | **`34`** | `0.10` | `0.02` | **`+8 pp`** | **`0.0697`** | Underpowered (`p >= 0.05` is `INCONCLUSIVE`, not negative). |
+| **`mechanism_applicable` independent of `e1card2`** | **`30`** | `0.35` | `0.02` | `+33 pp` | **`0.8855`** | Primary independent confirmation cut (`20` fresh + `10` eval non-`e1card2`). |
+| **`mechanism_applicable` independent of `e1card2`** | **`30`** | `0.25` | `0.03` | `+22 pp` | **`0.5376`** | Moderate power on `e1card2`-independent tasks. |
+| **`mechanism_applicable` independent of `e1card2`** | **`30`** | `0.15` / `0.12` / `0.10` | `0.02` | **`+13` / `+10` / `+8 pp`** | **`0.1893` / `0.0905` / `0.0455`** | Underpowered for modest effects. |
+| **`os`-only sub-bucket** | **`21`** | `0.35` / `0.15` | `0.02` | `+33` / **`+13 pp`** | `0.6599` / `0.0605` | Tightest clause-matched sub-bucket. |
+| **`mechanism_applicable` fresh/unexposed only** | **`20`** | `0.35` / `0.15` | `0.02` | `+33` / **`+13 pp`** | `0.6189` / `0.0500` | Reported separately; underpowered for `+13 pp`. |
+| **`no_harm` screen** (detect `20%` harm) | `20` | `0.02` | `0.20` | `-18 pp` | `0.1469` | Monotone no-harm screen (stop threshold: `>= 3` regressions). |
+| **E1 `mechanism_applicable` only** | **`5`** | `0.40` | `0.02` | `+38 pp` | **`0.0000`** | **Mathematically impossible** to reach `p < 0.05` on `n = 5` (`2 * 0.5^5 = 0.0625`). |
+| **E1 full (`55` tasks, `1` rep)** | `55` | `0.15` / `0.12` / `0.10` / `0.05` | `0.02` / `0.02` / `0.02` / `0.01` | **`+13` / `+10` / `+8` / `+4 pp`** | **`0.5718` / `0.3729` / `0.2388` / `0.0353`** | Primary role is bounded paired CI + no-harm confirmation. |
 
-### B. Multi-Repetition Power Under Intra-Task Correlation $\rho$ ($R = 2$ Repetitions)
-Repeating the same task $R = 2$ times does **not** double the effective sample size when task outcomes are correlated across runs. With intra-task correlation $\rho$ of paired differences $d_{i,r} = Y_{i,r}^{\text{card}} - Y_{i,r}^{A0}$, the design effect is $\text{DEFF} = 1 + (R - 1)\rho$ and the effective sample size is $N_{\text{eff}} = (N \cdot R) / \text{DEFF}$ (two-sided normal approximation, $\alpha = 0.05$, `exposure_summary.json -> clustered_power_r2_table`):
+### Pre-Registered Interpretation of Non-Significant Results (`p >= 0.05`)
+Because exact McNemar power for realistic net effects of `+8` to `+13 pp` is between `0.05` and `0.26` on `n = 30–34` (and `0.24` to `0.57` on `n = 55` E1 at $R=1$), **any statistically non-significant result (`p >= 0.05`) MUST be classified and reported as `INCONCLUSIVE` ("effect not demonstrated; underpowered to rule out +8 to +13 pp"), NEVER as `NEGATIVE` ("no effect" or "proven ineffective")**. A finding of no benefit or harm requires either a paired point estimate $\le 0$ with an upper 95% CI bound below the minimum meaningful effect, or a confirmed harm signal.
 
-| Design ($N$ tasks, $R=2$) | Effect ($\Delta = p_{10} - p_{01}$) | $\rho = 0.0$ ($N_{\text{eff}} = 2N$) | $\rho = 0.5$ ($\text{DEFF}=1.5$) | $\rho = 0.8$ ($\text{DEFF}=1.8$) | $\rho = 1.0$ ($N_{\text{eff}} = N$) |
+### B. Empirical Intra-Task Correlation $\hat{\rho}$ from Baseline (5 Reps/Task) and $R = 2$ Power Curves
+Estimated via one-way random-effects ANOVA ICC(1) on frozen `pkgfix2` baseline `task.csv` (`slot_validi >= 2`, zero trajectory access; `exposure_summary.json -> empirical_baseline_icc_rho`):
+- **All `358` multi-slot tasks (`1,788` slots)**: **$\hat{\rho} = 0.8189$** (`MSB = 0.8840`, `MSW = 0.0375`).
+- **Non-E1 `303` tasks (`1,513` slots)**: **$\hat{\rho}_{\text{non-E1}} = 0.8158$**.
+- **`mechanism_applicable` (non-E1, `41` tasks, `205` slots)**: **$\hat{\rho}_{\text{mech}} = 0.8662$** (`os`-only: `0.8517`).
+- **`no_harm` (non-E1, `262` tasks, `1,308` slots)**: **$\hat{\rho}_{\text{noharm}} = 0.8002$**.
+
+*Methodological note*: $\hat{\rho}$ is estimated on single-arm `A0` binary outcomes $Y_{i,r}^{A0}$ and serves as an empirical proxy for the within-task correlation of paired differences $d_{i,r} = Y_{i,r}^{\text{card}} - Y_{i,r}^{A0}$ ($\text{DEFF} = 1 + (R - 1)\rho$, $N_{\text{eff}} = (N \cdot R) / \text{DEFF}$, two-sided normal approximation, $\alpha = 0.05$):
+
+| Design ($N$ tasks, $R=2$) | Effect ($\Delta$) | $\rho = 0.0$ ($N_{\text{eff}} = 2N$) | $\rho = 0.5$ ($\text{DEFF}=1.5$) | **Empirical $\hat{\rho}$** | $\rho = 1.0$ ($N_{\text{eff}} = N$) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`mechanism_applicable` ($N=34$, $R=2$)** | `+22 pp` (`0.25` vs `0.03`) | `0.9648` (`N_eff=68.0`) | `0.8682` (`N_eff=45.3`) | `0.8023` (`N_eff=37.8`) | `0.7598` (`N_eff=34.0`) |
-| **E1 full ($N=55$, $R=2$)** | `+8 pp` (`0.10` vs `0.02`) | `0.7018` (`N_eff=110.0`) | `0.5290` (`N_eff=73.3`) | `0.4585` (`N_eff=61.1`) | `0.4210` (`N_eff=55.0`) |
-| **E1 full ($N=55$, $R=2$)** | `+4 pp` (`0.05` vs `0.01`) | `0.4115` (`N_eff=110.0`) | `0.2941` (`N_eff=73.3`) | `0.2533` (`N_eff=61.1`) | `0.2327` (`N_eff=55.0`) |
+| **`mechanism_applicable` ($N=34$, $R=2$)** | `+22 pp` | `0.9648` | `0.8682` | **`0.7880`** ($\hat{\rho}=0.8662$, $N_{\text{eff}}=36.4$) | `0.7598` |
+| **`mechanism_applicable` ($N=34$, $R=2$)** | **`+13 pp`** | `0.7822` | `0.6091` | **`0.5182`** ($\hat{\rho}=0.8662$, $N_{\text{eff}}=36.4$) | `0.4910` |
+| **`mechanism_applicable` ($N=34$, $R=2$)** | **`+10 pp`** | `0.6282` | `0.4632` | **`0.3877`** ($\hat{\rho}=0.8662$, $N_{\text{eff}}=36.4$) | `0.3661` |
+| **`mechanism_applicable` ($N=34$, $R=2$)** | **`+8 pp`** | `0.4990` | `0.3589` | **`0.2994`** ($\hat{\rho}=0.8662$, $N_{\text{eff}}=36.4$) | `0.2827` |
+| **E1 full ($N=55$, $R=2$)** | **`+13 pp`** | `0.9363` | `0.8120` | **`0.7343`** ($\hat{\rho}=0.8158$, $N_{\text{eff}}=60.6$) | `0.6929` |
+| **E1 full ($N=55$, $R=2$)** | **`+10 pp`** | `0.8287` | `0.6610` | **`0.5788`** ($\hat{\rho}=0.8158$, $N_{\text{eff}}=60.6$) | `0.5386` |
+| **E1 full ($N=55$, $R=2$)** | **`+8 pp`** | `0.7018` | `0.5290` | **`0.4553`** ($\hat{\rho}=0.8158$, $N_{\text{eff}}=60.6$) | `0.4210` |
+| **E1 full ($N=55$, $R=2$)** | `+4 pp` | `0.4115` | `0.2941` | **`0.2515`** ($\hat{\rho}=0.8158$, $N_{\text{eff}}=60.6$) | `0.2327` |
 
-**Design implication**: Because OSWorld tasks exhibit high within-task determinism ($\rho \approx 0.7\text{–}0.8$ in `pkgfix2` where most tasks are `0/5` or `5/5`), adding a second repetition on E1 (`+110` runs, `+\$148.5` expected) yields only modest power gain (`0.2533` vs `0.2327` at `+4 pp`). Investing runs in unique tasks (`n = 34` `mechanism_applicable` at $R = 1$) dominates repeating fewer tasks.
+**Design implication**: At the empirical baseline correlation ($\hat{\rho}_{\text{mech}} = 0.8662$, $\hat{\rho}_{\text{non-E1}} = 0.8158$), a second repetition increases effective sample size by only **+7.2%** in `mechanism_applicable` ($34 \to 36.4$) and **+10.1%** on E1 ($55 \to 60.6$). Thus single-repetition coverage across unique tasks strictly dominates repeating fewer tasks.
 
 ### C. Stratified Reweighted Benchmark Estimator ($N = 361$)
 With static stratum weights $W_{\text{mech}} = 47 / 361 = 0.1302$ and $W_{\text{noharm}} = 314 / 361 = 0.8698$:
@@ -57,10 +75,21 @@ Non-E1 historical `A0` `pkgfix3` per-episode API-equivalent costs (`n = 640` run
 | Phase | Scope, Design & Reporting Structure | Base Runs (+Max Relaunch) | Expected API Cost (95% CI) | Planned API Budget / Daytona Cap | Continuation / Stop Criteria |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | **0. Technical Smoke** | **`2–3` unanalyzed runs** (excluded from all outcome statistics) verifying `e1card2` wiring, `arms.py` hash, Daytona image digest, and manifest logging. | `2–3` (0) | **`$4.2`** (`[$2.9, $5.9]`) | **`$6`** / **`$0.20`** | Clean plumbing, valid `eval.json`, zero infra errors, expected prompt hash recorded. |
-| **1. Unified `mechanism_applicable` Test (Primary)** | All **`34` non-E1, non-design `mechanism_applicable` tasks**, `A0-pkgfix3` vs `e1card2`, `1` rep, **balanced arm order** (`17` AB / `17` BA stratified across fresh and eval-used), **mid-run integrity checkpoint after `17` pairs (`34` runs)**.<br>**Mandatory separate reporting**: (i) `20` fresh/unexposed, (ii) `14` eval-used split into `10` independent of `e1card2` vs `4` prior `e1card2`/`e1b2`-exposed (`12086550`, `8ba5ae7a`, `b6781586`, `e135df7c` — excluded from independent confirmation), (iii) `30` total independent of `e1card2`, (iv) `34` full. | `68` (+6) | **`$95.9`** (`[$66.2, $133.1]`) | **`$145`** / **`$3.00`** | **Mid-run checkpoint (`17` pairs)**: abort only on infra/harness defect or `>= 1` false `DONE` on infeasible tasks (`b3d4a89c`, `fe41f596`, `4783cc41`).<br>**Proceed to No-Harm/E1**: `>= 28/34` valid pairs (`>= 25/30` independent), `>= +3` net recoveries on the `30` `e1card2`-independent tasks (with positive signal in the `20` fresh/unexposed), `0` false `DONE` on infeasible, overhead `<= +15%`. **Stop**: `<= 0` net on the `30` independent tasks. |
+| **1. Unified `mechanism_applicable` Test (Primary)** | All **`34` non-E1, non-design `mechanism_applicable` tasks**, `A0-pkgfix3` vs `e1card2`, `1` rep, **balanced arm order** (`17` AB / `17` BA stratified across fresh and eval-used), **mid-run integrity checkpoint after `17` pairs (`34` runs)**.<br>**Mandatory separate reporting**: (i) `20` fresh/unexposed, (ii) `14` eval-used split into `10` independent of `e1card2` vs `4` prior `e1card2`/`e1b2`-exposed (`12086550`, `8ba5ae7a`, `b6781586`, `e135df7c` — excluded from independent confirmation), (iii) `30` total independent of `e1card2`, (iv) sub-buckets (`21` `os`, `8` `base_setup`, `5` `active-tab`), (v) `34` full. | `68` (+6) | **`$95.9`** (`[$66.2, $133.1]`) | **`$145`** / **`$3.00`** | **Mid-run checkpoint (`17` pairs)**: abort on infra/harness defect or calibrated false-`DONE` rule below.<br>**Proceed to No-Harm/E1**: `>= 28/34` valid pairs (`>= 25/30` independent), `>= +3` net recoveries on the `30` `e1card2`-independent tasks (with positive signal in `20` fresh/unexposed), calibrated false-`DONE` rule passed, overhead `<= +15%`. **Stop**: `<= 0` net on the `30` independent tasks or calibrated false-`DONE` stop triggered. Non-significant positive result (`p >= 0.05`) is reported as **`INCONCLUSIVE`**, not negative. |
 | **2. `no_harm` Stratum Screen** | **`20` fresh `no_harm` tasks** (`baseline_only`, stratified across apps), `A0-pkgfix3` vs `e1card2`, `1` rep, balanced order. | `40` (+4) | **`$53.8`** (`[$47.7, $59.9]`) | **`$75`** / **`$1.80`** | **Proceed to E1**: `>= 17/20` valid pairs, `<= 1` regression, overhead `<= +15%`. **Stop**: `>= 3` regressions. |
 | **3. E1 Confirmation (`55` tasks)** | All **`55` `partially_exposed_E1`** tasks (`5` `mechanism_applicable`, `50` `no_harm`), `A0-pkgfix3` vs `e1card2`, `1` rep (`110` runs) or `2` reps (`220` runs, subject to $\rho$-adjusted power trade-off). | `110` (+8) [1 rep] or `220` (+15) [2 reps] | 1 rep: **`$148.5`** (`[$129.0, $169.3]`)<br>2 reps: **`$297.1`** (`[$257.9, $338.7]`) | 1 rep: **`$195`** / **`$4.50`**<br>2 reps: **`$385`** / **`$8.50`** | **Deliverables**: (1) paired per-task mean diff + 95% CI, (2) no-harm count on `50` `no_harm` E1 tasks, (3) stratified benchmark reweighted estimate (separate and combined), (4) complete-cost overhead. |
 | **4. Lower-Priority Declared Arm: `A0-clean-H1`** | **Only the `23` tasks with historical tool-surface violations** (`A0-pkgfix3` vs `A0-clean-H1`, `1` rep). Executed **after** primary `e1card2` evaluation: `19` non-E1 tasks (`38` runs) first; the `4` E1 tasks (`869de13e`, `d68204bf`, `e8172110`, `f7dfbef3`, `8` runs) only if/when E1 opens. | `38` (+4) [non-E1] or `46` (+4) [all `23`] | Non-E1: **`$51.7`** (`[$43.1, $61.5]`)<br>All `23`: **`$62.5`** (`[$52.6, $73.5]`) | Non-E1: **`$70`** / **`$1.70`**<br>All `23`: **`$85`** / **`$2.00`** | **Success**: `>= 70%` reduction in tool-surface violations relative to paired `A0-pkgfix3` with `<= 1` regression and `<= +5%` cost overhead. |
+
+### Historically Calibrated Stopping Rule on False `DONE` (Infeasible Tasks)
+Empirical false-`DONE` rates on infeasible tasks (`exposure_summary.json -> false_done_stopping_calibration`):
+- Frozen `pkgfix2` baseline (`A0`): **`3/90 = 3.33%`** on non-E1 infeasible tasks (`8/135 = 5.93%` across all `27` infeasible tasks; notably `4783cc41` alone had `2/5` false `DONE` under `A0`).
+- `X4` (`A0` on `pkgfix3`): **`1/30 = 3.33%`**; `X5` (`e1card` v1 regression): **`3/30 = 10.00%`** (`+2` excess over `A0`); `X10` (`e1card2`): **`0/30 = 0.00%`**.
+- On Phase 1's `3` infeasible tasks (`4783cc41`, `b3d4a89c`, `fe41f596`), observing `>= 1` false `DONE` occurs with probability `9.67%` even at the baseline `A0` rate (`3.33%`, or `16.75%` at `5.93%`), whereas `>= 2` excess false `DONE`s has binomial probability **`0.33%`** (`1.01%` at `5.93%`).
+
+Therefore, the stopping rule uses **paired excess false `DONE`** $\Delta_{\text{FD}} = \text{FD}(e1card2) - \text{FD}(A0)$ (counting discordant regressions where `A0` outputs `[INFEASIBLE]` and `e1card2` outputs `DONE`):
+1. **$\Delta_{\text{FD}} \le 0$**: Continue normally (concordant false `DONE` in both `A0` and `e1card2`, e.g. on `4783cc41`, is logged as baseline noise, not card-induced harm).
+2. **$\Delta_{\text{FD}} = +1$ in Phase 1**: **PAUSE for trajectory audit** (not blind abort). Inspect the single discordant run: if the card's probe/workaround text induced an `X5`-style workaround -> **STOP `e1card2`**; if unrelated to card text -> log warning and continue.
+3. **$\Delta_{\text{FD}} \ge +2$ in Phase 1** ($p = 0.0033$ under `3.33%` baseline rate) **or** cumulative `e1card2` false-`DONE` rate `> 10%` with $\Delta_{\text{FD}} \ge +2$ across Phases 1–3 (replicating `X5`'s `3/30` failure mode): **Immediate `STOP`**.
 
 ### Total Planned Budget (Primary `e1card2` Path: Phases 0–3)
 - **Lean path (`1`-rep E1, `221` base runs)**: Expected **`$302.5`** (`95% CI [$245.8, $368.2]`), planned budget **`$421`** API-eq + **`$9.50`** Daytona.
