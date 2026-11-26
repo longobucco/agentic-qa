@@ -16,6 +16,9 @@ from collections import defaultdict
 EXP_DIR = pathlib.Path(__file__).resolve().parent
 DOCS_DIR = EXP_DIR / "docs"
 
+# Student-t critical value (two-sided alpha=0.05, df=9 for persistent_fail n=10)
+T_CRIT_DF9_95 = 2.262157
+
 
 def load_episodes(manifest_path: pathlib.Path) -> list[dict]:
     """Load all 'episode_done' records from a JSONL manifest."""
@@ -95,9 +98,14 @@ def summarize_pilot() -> dict:
         )
 
     by_pair = defaultdict(dict)
+    sentinels = defaultdict(lambda: defaultdict(int))
     for e in eps:
         if e.get("group") == "target":
             by_pair[(e["task_id"], e["rep"])][e["arm"]] = e
+        elif e.get("group") == "sentinel":
+            if e.get("verdict") == "SUCCESS":
+                sentinels[e["arm"]]["success"] += 1
+            sentinels[e["arm"]]["total"] += 1
 
     paired = {}
     for cand in ("Spec-Anchor", "RO-ACI"):
@@ -125,6 +133,7 @@ def summarize_pilot() -> dict:
         "valid_episodes": sum(is_valid(e) for e in eps),
         "invalid_episodes": sum(not is_valid(e) for e in eps),
         "paired_target": paired,
+        "sentinels": {k: dict(v) for k, v in sentinels.items()},
         "total_api_cost_usd": round(sum(costs_all.values()), 6),
         "api_cost_by_arm_usd": costs_all,
         "total_daytona_est_usd": round(sum(float(e.get("daytona_est_usd") or 0.0) for e in eps), 6),
@@ -147,6 +156,7 @@ def summarize_general_screening() -> dict:
     c = defaultdict(int)
     opp_reg = 0
     ca0 = csp = 0.0
+    block2_uncomparable = []
     for idx in sorted(by_task):
         arms = by_task[idx]
         a0, sp = arms["A0-pkgfix3"], arms["Spec-Anchor"]
@@ -165,7 +175,18 @@ def summarize_general_screening() -> dict:
                 c["both_fail"] += 1
         else:
             c["uncomparable"] += 1
+            if idx >= 16:
+                block2_uncomparable.append({
+                    "sample_index": idx,
+                    "task_id": a0["task_id"],
+                    "app": a0["app"],
+                    "a0_evidence_class": a0.get("evidence_class"),
+                    "spec_evidence_class": sp.get("evidence_class"),
+                    "cause": "tool_surface_violation_with_unpopulated_infra_validity",
+                })
 
+    n_valid = c["recovery"] + c["regression"] + c["both_pass"] + c["both_fail"]
+    disc_ci = clopper_pearson_ci(0, n_valid)
     return {
         "planned_attempts": 60,
         "executed_attempts": len(eps),
@@ -173,19 +194,34 @@ def summarize_general_screening() -> dict:
         "valid_episodes": sum(is_valid(e) for e in eps),
         "invalid_episodes": sum(not is_valid(e) for e in eps),
         "paired": dict(c),
-        "valid_pairs": c["recovery"] + c["regression"] + c["both_pass"] + c["both_fail"],
+        "valid_pairs": n_valid,
         "regression_opportunities": opp_reg,
+        "zero_discordance_exact_95ci_rate": list(disc_ci),
+        "historical_composition_pkgfix2": {
+            "sampled_30": {"passing": 19, "failing": 10, "unrated": 1},
+            "valid_21": {"passing": 16, "failing": 5},
+        },
+        "block2_uncomparable_tasks": block2_uncomparable,
+        "sensitivity_if_4_tool_surface_violations_counted_as_valid_failure": {
+            "valid_pairs_block2": 13,
+            "valid_pairs_total": 24,
+            "recoveries": 0,
+            "regressions": 0,
+            "both_pass": 17,
+            "both_fail": 7,
+            "formal_decision_unchanged": "INCONCLUSIVE",
+        },
         "comparable_api_cost_a0_usd": round(ca0, 6),
         "comparable_api_cost_spec_usd": round(csp, 6),
         "comparable_overhead_pct": round((csp / ca0 - 1.0) * 100.0, 2) if ca0 else None,
         "total_api_cost_usd": round(sum(float(e.get("api_cost_usd") or 0.0) for e in eps), 6),
         "total_daytona_est_usd": round(sum(float(e.get("daytona_est_usd") or 0.0) for e in eps), 6),
-        "decision": "INCONCLUSIVO_INSUFFICIENT_COVERAGE",
+        "decision": "INCONCLUSIVE_INSUFFICIENT_COVERAGE",
     }
 
 
 def summarize_focused_screening() -> dict:
-    """Aggregate the 24-task focused screening with missing-cost exclusion and post-hoc sensitivity."""
+    """Aggregate the 24-task focused screening with stratified 79-task reweighted estimate."""
     eps = load_episodes(EXP_DIR / "focused_screening_manifest.jsonl")
     sample = json.loads((EXP_DIR / "focused_screening_sample.json").read_text(encoding="utf-8"))
 
@@ -194,14 +230,17 @@ def summarize_focused_screening() -> dict:
         by_task[e["sample_index"]][e["arm"]] = e
 
     c = defaultdict(int)
+    stratum_diffs: dict[str, list[int]] = defaultdict(list)
     opp_rec = opp_reg = 0
     ca0_23 = csp_23 = 0.0
     ca0_22 = csp_22 = 0.0
+    ca0_24_raw = csp_24_raw = 0.0
     missing_cost_tasks = []
     discordant = []
 
     for idx in sorted(by_task):
         a0, sp = by_task[idx]["A0-pkgfix3"], by_task[idx]["Spec-Anchor"]
+        st = a0["stratum"]
         if a0["is_valid"] and sp["is_valid"]:
             if a0["verdict"] == "FAILURE":
                 opp_rec += 1
@@ -209,17 +248,23 @@ def summarize_focused_screening() -> dict:
                 opp_reg += 1
             if a0["verdict"] == "FAILURE" and sp["verdict"] == "SUCCESS":
                 c["recovery"] += 1
-                discordant.append({"sample_index": idx, "task_id": a0["task_id"], "app": a0["app"], "stratum": a0["stratum"], "type": "recovery", "trajectory_read": False, "classification": "undetermined"})
+                stratum_diffs[st].append(1)
+                discordant.append({"sample_index": idx, "task_id": a0["task_id"], "app": a0["app"], "stratum": st, "type": "recovery", "trajectory_read": False, "classification": "undetermined"})
             elif a0["verdict"] == "SUCCESS" and sp["verdict"] == "FAILURE":
                 c["regression"] += 1
+                stratum_diffs[st].append(-1)
                 note = "tool_surface_violation_in_spec_anchor" if a0["task_id"].startswith("82bc8d6a") else ("false_DONE_on_infeasible_in_spec_anchor" if a0["task_id"].startswith("4783cc41") else None)
-                discordant.append({"sample_index": idx, "task_id": a0["task_id"], "app": a0["app"], "stratum": a0["stratum"], "type": "regression", "trajectory_read": False, "classification": "undetermined", "note": note})
+                discordant.append({"sample_index": idx, "task_id": a0["task_id"], "app": a0["app"], "stratum": st, "type": "regression", "trajectory_read": False, "classification": "undetermined", "note": note})
             elif a0["verdict"] == "SUCCESS" and sp["verdict"] == "SUCCESS":
                 c["both_pass"] += 1
+                stratum_diffs[st].append(0)
             else:
                 c["both_fail"] += 1
+                stratum_diffs[st].append(0)
 
             c0_raw, cs_raw = a0.get("api_cost_usd"), sp.get("api_cost_usd")
+            ca0_24_raw += float(c0_raw or 0.0)
+            csp_24_raw += float(cs_raw or 0.0)
             if c0_raw is None or cs_raw is None:
                 missing_cost_tasks.append({"sample_index": idx, "task_id": a0["task_id"], "a0_cost": c0_raw, "spec_cost": cs_raw})
             else:
@@ -231,16 +276,50 @@ def summarize_focused_screening() -> dict:
         else:
             c["uncomparable"] += 1
 
+    # Stratified finite-population estimate over N=79 margin tasks
+    pop_strata = {"mixed": sample["population_by_stratum"]["mixed"], "persistent_fail": sample["population_by_stratum"]["persistent_fail"]}
+    n_pop = sum(pop_strata.values())
+    stratum_stats = {}
+    weighted_sum = 0.0
+    var_weighted_sum = 0.0
+    for st, n_h in pop_strata.items():
+        vals = stratum_diffs[st]
+        m_h = len(vals)
+        mean_h = sum(vals) / m_h
+        s2_h = sum((x - mean_h) ** 2 for x in vals) / (m_h - 1) if m_h > 1 else 0.0
+        fpc = 1.0 - (m_h / n_h)
+        se_h = math.sqrt(fpc * s2_h / m_h)
+        ci_h = [round(mean_h - T_CRIT_DF9_95 * se_h, 4), round(mean_h + T_CRIT_DF9_95 * se_h, 4)] if fpc > 0 else [round(mean_h, 4), round(mean_h, 4)]
+        stratum_stats[st] = {
+            "N_h": n_h,
+            "n_h": m_h,
+            "weight": round(n_h / m_h, 4),
+            "fpc": round(fpc, 4),
+            "recoveries": sum(1 for x in vals if x == 1),
+            "regressions": sum(1 for x in vals if x == -1),
+            "net_count": sum(vals),
+            "mean_diff": round(mean_h, 4),
+            "se_fpc": round(se_h, 4),
+            "ci95_t": ci_h,
+        }
+        weighted_sum += n_h * mean_h
+        var_weighted_sum += (n_h ** 2) * (fpc * s2_h / m_h)
+
+    pop_mean = weighted_sum / n_pop
+    pop_se = math.sqrt(var_weighted_sum) / n_pop
+    pop_ci = [round(pop_mean - T_CRIT_DF9_95 * pop_se, 4), round(pop_mean + T_CRIT_DF9_95 * pop_se, 4)]
+
     b, r = c["recovery"], c["regression"]
     ci_lo, ci_hi = clopper_pearson_ci(b, b + r)
     return {
+        "primary_metric_in_frozen_protocol": "Unweighted paired net count on 24 valid pairs (recoveries - regressions); formal decision STOP unchanged.",
         "population_reconciliation": {
             "eligible_297": 297,
             "excluded_executed_general_screening": 28,
             "returned_unlaunched_general_screening": 2,
             "post_general_population_269": sample["population_size"],
             "population_by_stratum": sample["population_by_stratum"],
-            "margin_subpopulation_79": sample["population_by_stratum"]["mixed"] + sample["population_by_stratum"]["persistent_fail"],
+            "margin_subpopulation_79": n_pop,
             "sample_by_stratum": sample["sample_by_stratum"],
         },
         "attempts": len(eps),
@@ -252,7 +331,20 @@ def summarize_focused_screening() -> dict:
         "regression_opportunities": opp_reg,
         "mcnemar_exact_p": round(exact_mcnemar_p(b, r), 4),
         "clopper_pearson_95ci_recovery_share": [ci_lo, ci_hi],
+        "stratified_79_task_estimate": {
+            "by_stratum": stratum_stats,
+            "reweighted_mean_diff": round(pop_mean, 4),
+            "reweighted_se_fpc": round(pop_se, 4),
+            "reweighted_ci95_t_df9": pop_ci,
+            "low_power_risk_note": "persistent_fail has n=10 sampled from N=65 (weight 6.5 per task), yielding wide uncertainty and low statistical power.",
+        },
         "discordant_pairs": discordant,
+        "cost_unadjusted_24_pairs_with_missing_zero": {
+            "a0_usd": round(ca0_24_raw, 6),
+            "spec_usd": round(csp_24_raw, 6),
+            "overhead_pct": round((csp_24_raw / ca0_24_raw - 1.0) * 100.0, 2),
+            "note": "Unadjusted figure treating missing A0 cost on 36037439 as 0; superseded by 23 complete-cost pairs.",
+        },
         "cost_complete_pairs_23": {
             "excluded_missing_cost": missing_cost_tasks,
             "a0_usd": round(ca0_23, 6),

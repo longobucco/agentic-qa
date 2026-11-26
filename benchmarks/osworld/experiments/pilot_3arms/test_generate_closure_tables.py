@@ -35,7 +35,9 @@ def test_general_screening_reconciliation():
     assert g["valid_pairs"] == 21
     assert g["paired"].get("recovery", 0) == 0
     assert g["paired"].get("regression", 0) == 0
-    assert g["decision"] == "INCONCLUSIVO_INSUFFICIENT_COVERAGE"
+    assert g["decision"] == "INCONCLUSIVE_INSUFFICIENT_COVERAGE"
+    assert g["zero_discordance_exact_95ci_rate"] == [0.0, 0.1611]
+    assert g["sensitivity_if_4_tool_surface_violations_counted_as_valid_failure"]["valid_pairs_total"] == 24
 
 
 def test_focused_screening_reconciliation_and_costs():
@@ -46,6 +48,7 @@ def test_focused_screening_reconciliation_and_costs():
     assert f["net_count"] == -1
     assert f["population_reconciliation"]["post_general_population_269"] == 269
     assert f["population_reconciliation"]["margin_subpopulation_79"] == 79
+    assert f["stratified_79_task_estimate"]["reweighted_mean_diff"] == 0.1266
     assert len(f["cost_complete_pairs_23"]["excluded_missing_cost"]) == 1
     assert f["cost_complete_pairs_23"]["overhead_pct"] == 45.66
     assert f["cost_posthoc_without_bb83cab4_22"]["overhead_pct"] == 9.66
