@@ -137,15 +137,16 @@ def extract_process_measures(run_dir: pathlib.Path, answer: str | None) -> dict:
                 it = o.get("item") or {}
                 if it.get("type") == "mcp_tool_call" and it.get("tool") == "computer":
                     args = it.get("arguments") or {}
-                    actions = args.get("actions") if args.get("action") == "batch" else [args]
+                    actions = args.get("actions") if isinstance(args.get("actions"), list) else [args]
                     for act in actions or []:
                         if not isinstance(act, dict):
                             continue
                         a = act.get("action")
                         if a == "type" and isinstance(act.get("text"), str):
                             typed_chunks.append(act["text"])
-                        elif a == "key" and isinstance(act.get("key"), str):
-                            if "ctrl+alt+t" in act["key"].lower():
+                        elif a == "key":
+                            ktxt = (act.get("text") or act.get("key") or "").lower()
+                            if "ctrl+alt+t" in ktxt:
                                 terminal_opened = True
     full_typed = "\n".join(typed_chunks)
     gsettings_hits = len(GSETTINGS_RE.findall(full_typed))
