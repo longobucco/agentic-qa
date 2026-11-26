@@ -1,0 +1,231 @@
+{
+  "generated_at": "2026-11-24T22:23:25.551653+00:00",
+  "budget_preflight": {
+    "n_sandboxes": 2,
+    "max_seconds_per_sandbox": 600,
+    "cpu": 4,
+    "memory_gib": 8,
+    "disk_gib": 10,
+    "worst_case_per_sandbox_usd": 0.05529,
+    "worst_case_total_usd": 0.11058,
+    "authorized_cap_usd": 0.25,
+    "within_cap": true
+  },
+  "runs": {
+    "pkgfix2": {
+      "started_at": "2026-11-24T22:23:26.606627+00:00",
+      "max_seconds": 600,
+      "timed_out": false,
+      "error": null,
+      "tests": {
+        "test1_display": {
+          "env_and_sockets": "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus\nDISPLAY=:99\nGSETTINGS_BACKEND=keyfile\nHOME=/home/user\nXDG_CONFIG_HOME=/opt/osw_xdg_unused\n---X11---\ntotal 0\ndrwxrwxrwt 1 root root  25 Nov 24 22:24 .\ndrwxrwxrwt 1 root root 144 Nov 24 22:24 ..\nsrwxrwxrwx 1 root root   0 Nov 24 22:24 X99",
+          "xterm_launch": {
+            "inherited": {
+              "returncode": 0,
+              "output": "ALIVE=yes\nWM=0x00e0000c  0 xterm.XTerm           12aa0d62-728f-4aca-8967-cb83a0cec079 PROBE_INHERITED\nERR=xterm: cannot load font \"-misc-fixed-medium-r-semicondensed--13-120-75-75-c-60-iso10646-1\""
+            },
+            "display_0": {
+              "returncode": 0,
+              "output": "ALIVE=no\nWM=\nERR=Warning: This program is an suid-root program or is being run by the root user.\nThe full text of the error or warning message cannot be safely formatted\nin this environment. You may get a more descriptive message by running the\nprogram as a non-root user or by removing the suid bit on the executable.\nxterm: Xt error: Can't open display: %s"
+            },
+            "display_99": {
+              "returncode": 0,
+              "output": "ALIVE=yes\nWM=0x00e0000c  0 xterm.XTerm           12aa0d62-728f-4aca-8967-cb83a0cec079 PROBE_DISPLAY_99\nERR=xterm: cannot load font \"-misc-fixed-medium-r-semicondensed--13-120-75-75-c-60-iso10646-1\""
+            }
+          }
+        },
+        "test2_gsettings": {
+          "keys": {
+            "bedcedc4_idle_dim": {
+              "schema": "org.gnome.settings-daemon.plugins.power",
+              "key": "idle-dim",
+              "set_value": "false",
+              "before": "true",
+              "set_rc": 0,
+              "set_err": "",
+              "after_separate_proc": "false",
+              "after_rc": 0
+            },
+            "3ce045a0_text_scale": {
+              "schema": "org.gnome.desktop.interface",
+              "key": "text-scaling-factor",
+              "set_value": "1.5",
+              "before": "1.0",
+              "set_rc": 0,
+              "set_err": "",
+              "after_separate_proc": "1.5",
+              "after_rc": 0
+            },
+            "3ce045a0_magnifier": {
+              "schema": "org.gnome.desktop.a11y.applications",
+              "key": "screen-magnifier-enabled",
+              "set_value": "true",
+              "before": "false",
+              "set_rc": 0,
+              "set_err": "",
+              "after_separate_proc": "true",
+              "after_rc": 0
+            },
+            "f9be0997_color_scheme": {
+              "schema": "org.gnome.desktop.interface",
+              "key": "color-scheme",
+              "set_value": "'prefer-dark'",
+              "before": "'default'",
+              "set_rc": 0,
+              "set_err": "",
+              "after_separate_proc": "'prefer-dark'",
+              "after_rc": 0
+            },
+            "ec4e3f68_gnome_shell": {
+              "schema": "org.gnome.shell",
+              "key": "favorite-apps",
+              "set_value": "[]",
+              "before": "No such schema \u201corg.gnome.shell\u201d",
+              "set_rc": 1,
+              "set_err": "No such schema \u201corg.gnome.shell\u201d",
+              "after_separate_proc": "No such schema \u201corg.gnome.shell\u201d",
+              "after_rc": 1
+            }
+          },
+          "keyfile_paths": "=== /home/user/.config/glib-2.0/settings/keyfile ===\nABSENT\n=== /opt/osw_xdg_unused/glib-2.0/settings/keyfile ===\n[org/gnome/desktop/interface]\ntoolkit-accessibility=true\n\ntext-scaling-factor=1.5\n\ncolor-scheme='prefer-dark'\n\n[org/gnome/settings-daemon/plugins/power]\nidle-dim=false\n\n[org/gnome/desktop/a11y/applications]\nscreen-magnifier-enabled=true"
+        },
+        "test3_office_save": {
+          "setup_bytes": "922",
+          "window_wait": "0x01000003  0 soffice.Soffice       12aa0d62-728f-4aca-8967-cb83a0cec079 LibreOffice 7.3",
+          "edit_rc": 0,
+          "windows_after_ctrls": "0x010000e2  0 libreoffice.libreoffice-writer  12aa0d62-728f-4aca-8967-cb83a0cec079 probe_doc.docx - LibreOffice Writer\n0x01002a82  0 soffice.Soffice       12aa0d62-728f-4aca-8967-cb83a0cec079 Confirm File Format",
+          "screenshot_after_ctrls": "benchmarks/osworld/experiments/pilot_3arms/daytona_probe_out/pkgfix2_office_after_ctrls.png",
+          "sha256_before": "20a0de44493e59cffe944ca71066caefc235f8832d43aad9f33934fee5787ef9  /home/user/Desktop/probe_doc.docx",
+          "sha256_after": "20a0de44493e59cffe944ca71066caefc235f8832d43aad9f33934fee5787ef9  /home/user/Desktop/probe_doc.docx",
+          "xml_persistence_check": "HAS_INIT= True\nHAS_EDIT= False\nXML_SNIP= <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>INITIAL_SENTINEL_VALUE</w:t></w:r></w:p></w:body></w:document>",
+          "libreoffice_profile_exists": "ls: cannot access '/home/user/.config/libreoffice/4/user/registrymodifications.xcu': No such file or directory"
+        },
+        "test4_runtime_paths": "=== /home/user (maxdepth 3) ===\n/home/user\n/home/user/.cache\n/home/user/.cache/rosetta\n/home/user/.cache/openbox\n/home/user/.cache/openbox/openbox.log\n/home/user/.cache/openbox/sessions\n/home/user/.config\n/home/user/.config/vlc\n/home/user/.dbus\n/home/user/.dbus/session-bus\n/home/user/.dbus/session-bus/854304bb92624cf0ab94b1d56689ac76-99\n/home/user/.local\n/home/user/.local/share\n/home/user/.local/share/vlc\n/home/user/.local/share/recently-used.xbel\n/home/user/Desktop\n/home/user/Desktop/probe_doc.docx\n/home/user/Desktop/.~lock.probe_doc.docx#\n/home/user/Downloads\n=== /tmp (maxdepth 2) ===\n/tmp\n/tmp/daytona-daemon.log\n/tmp/daytona_repl_worker.py\n/tmp/plugin1171370258\n/tmp/.X11-unix\n/tmp/.X11-unix/X99\n/tmp/PROBE_INHERITED.log\n/tmp/PROBE_DISPLAY_0.log\n/tmp/PROBE_DISPLAY_99.log\n/tmp/lo_probe.log\n/tmp/OSL_PIPE_0_SingleOfficeIPC_1856a6d441f637dc18cf8b6a44be05f\n/tmp/lu552pu9sh0.tmp\n/tmp/lu552pu9sh0.tmp/lu552pu9sh2.tmp\n/tmp/lu552pu9sh0.tmp/lu552pu9sh6.tmp\n/tmp/runtime-vlcuser\n/tmp/runtime-vlcuser/dbus-1\n/tmp/runtime-vlcuser/pulse"
+      },
+      "sandbox_ids": [
+        "12aa0d62-728f-4aca-8967-cb83a0cec079"
+      ],
+      "teardown": [
+        {
+          "sandbox_id": "12aa0d62-728f-4aca-8967-cb83a0cec079",
+          "delete_error": null,
+          "still_active_or_billable": true,
+          "post_state": "SandboxState.STARTED"
+        }
+      ],
+      "elapsed_seconds": 96.54,
+      "estimated_infra_cost_usd": 0.008896,
+      "finished_at": "2026-11-24T22:25:03.148256+00:00",
+      "image_digest": "ghcr.io/longobucco/osworld-ab@sha256:d44d8858ae60adcc81db7d4c2241f0c8b2c910ee1a25479856b092169967c33b"
+    },
+    "pkgfix3": {
+      "started_at": "2026-11-24T22:25:03.154434+00:00",
+      "max_seconds": 600,
+      "timed_out": false,
+      "error": null,
+      "tests": {
+        "test1_display": {
+          "env_and_sockets": "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus\nDISPLAY=:99\nGSETTINGS_BACKEND=keyfile\nHOME=/home/user\nXDG_CONFIG_HOME=/home/user/.config\n---X11---\ntotal 0\ndrwxrwxrwt 1 root root  25 Nov 24 22:26 .\ndrwxrwxrwt 1 root root 144 Nov 24 22:26 ..\nsrwxrwxrwx 1 root root   0 Nov 24 22:26 X99",
+          "xterm_launch": {
+            "inherited": {
+              "returncode": 0,
+              "output": "ALIVE=yes\nWM=0x00e0000c  0 xterm.XTerm           bd9c791f-8e60-40ff-a009-a5ceaba64958 PROBE_INHERITED\nERR=xterm: cannot load font \"-misc-fixed-medium-r-semicondensed--13-120-75-75-c-60-iso10646-1\""
+            },
+            "display_0": {
+              "returncode": 0,
+              "output": "ALIVE=no\nWM=\nERR=Warning: This program is an suid-root program or is being run by the root user.\nThe full text of the error or warning message cannot be safely formatted\nin this environment. You may get a more descriptive message by running the\nprogram as a non-root user or by removing the suid bit on the executable.\nxterm: Xt error: Can't open display: %s"
+            },
+            "display_99": {
+              "returncode": 0,
+              "output": "ALIVE=yes\nWM=0x00e0000c  0 xterm.XTerm           bd9c791f-8e60-40ff-a009-a5ceaba64958 PROBE_DISPLAY_99\nERR=xterm: cannot load font \"-misc-fixed-medium-r-semicondensed--13-120-75-75-c-60-iso10646-1\""
+            }
+          }
+        },
+        "test2_gsettings": {
+          "keys": {
+            "bedcedc4_idle_dim": {
+              "schema": "org.gnome.settings-daemon.plugins.power",
+              "key": "idle-dim",
+              "set_value": "false",
+              "before": "true",
+              "set_rc": 0,
+              "set_err": "",
+              "after_separate_proc": "false",
+              "after_rc": 0
+            },
+            "3ce045a0_text_scale": {
+              "schema": "org.gnome.desktop.interface",
+              "key": "text-scaling-factor",
+              "set_value": "1.5",
+              "before": "1.0",
+              "set_rc": 0,
+              "set_err": "",
+              "after_separate_proc": "1.5",
+              "after_rc": 0
+            },
+            "3ce045a0_magnifier": {
+              "schema": "org.gnome.desktop.a11y.applications",
+              "key": "screen-magnifier-enabled",
+              "set_value": "true",
+              "before": "false",
+              "set_rc": 0,
+              "set_err": "",
+              "after_separate_proc": "true",
+              "after_rc": 0
+            },
+            "f9be0997_color_scheme": {
+              "schema": "org.gnome.desktop.interface",
+              "key": "color-scheme",
+              "set_value": "'prefer-dark'",
+              "before": "'default'",
+              "set_rc": 0,
+              "set_err": "",
+              "after_separate_proc": "'prefer-dark'",
+              "after_rc": 0
+            },
+            "ec4e3f68_gnome_shell": {
+              "schema": "org.gnome.shell",
+              "key": "favorite-apps",
+              "set_value": "[]",
+              "before": "No such schema \u201corg.gnome.shell\u201d",
+              "set_rc": 1,
+              "set_err": "No such schema \u201corg.gnome.shell\u201d",
+              "after_separate_proc": "No such schema \u201corg.gnome.shell\u201d",
+              "after_rc": 1
+            }
+          },
+          "keyfile_paths": "=== /home/user/.config/glib-2.0/settings/keyfile ===\n[org/gnome/desktop/interface]\ntoolkit-accessibility=true\n\ntext-scaling-factor=1.5\n\ncolor-scheme='prefer-dark'\n\n[org/gnome/settings-daemon/plugins/power]\nidle-dim=false\n\n[org/gnome/desktop/a11y/applications]\nscreen-magnifier-enabled=true\n=== /opt/osw_xdg_unused/glib-2.0/settings/keyfile ===\nABSENT"
+        },
+        "test3_office_save": {
+          "setup_bytes": "922",
+          "window_wait": "0x01000092  0 libreoffice.libreoffice-writer  bd9c791f-8e60-40ff-a009-a5ceaba64958 probe_doc.docx - LibreOffice Writer",
+          "edit_rc": 0,
+          "windows_after_ctrls": "0x01000092  0 libreoffice.libreoffice-writer  bd9c791f-8e60-40ff-a009-a5ceaba64958 probe_doc.docx - LibreOffice Writer",
+          "screenshot_after_ctrls": "benchmarks/osworld/experiments/pilot_3arms/daytona_probe_out/pkgfix3_office_after_ctrls.png",
+          "sha256_before": "48d8c1729bcb834448ebb19987f7dc29a50ef078b6f107500d89a2477cc966ce  /home/user/Desktop/probe_doc.docx",
+          "sha256_after": "c6b4a4e23a6137aae181e39fa64fd7fc1a2432ceff8d4374a4ec15f802db0db9  /home/user/Desktop/probe_doc.docx",
+          "xml_persistence_check": "HAS_INIT= True\nHAS_EDIT= True\nXML_SNIP= <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<w:document xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:wp=\"http://schemas.openxmlformats.org",
+          "libreoffice_profile_exists": "-rw------- 1 root root 20195 Nov 24 22:26 /home/user/.config/libreoffice/4/user/registrymodifications.xcu"
+        },
+        "test4_runtime_paths": "=== /home/user (maxdepth 3) ===\n/home/user\n/home/user/.cache\n/home/user/.cache/rosetta\n/home/user/.cache/openbox\n/home/user/.cache/openbox/openbox.log\n/home/user/.cache/openbox/sessions\n/home/user/.config\n/home/user/.config/vlc\n/home/user/.config/libreoffice\n/home/user/.config/libreoffice/4\n/home/user/.config/glib-2.0\n/home/user/.config/glib-2.0/settings\n/home/user/.dbus\n/home/user/.dbus/session-bus\n/home/user/.dbus/session-bus/854304bb92624cf0ab94b1d56689ac76-99\n/home/user/.local\n/home/user/.local/share\n/home/user/.local/share/vlc\n/home/user/.local/share/recently-used.xbel\n/home/user/Desktop\n/home/user/Desktop/probe_doc.docx\n/home/user/Desktop/.~lock.probe_doc.docx#\n/home/user/Downloads\n=== /tmp (maxdepth 2) ===\n/tmp\n/tmp/daytona-daemon.log\n/tmp/daytona_repl_worker.py\n/tmp/plugin2016390560\n/tmp/.X11-unix\n/tmp/.X11-unix/X99\n/tmp/PROBE_INHERITED.log\n/tmp/PROBE_DISPLAY_0.log\n/tmp/PROBE_DISPLAY_99.log\n/tmp/lo_probe.log\n/tmp/OSL_PIPE_0_SingleOfficeIPC_ebf4c14b10ff5047a7c52cb16b89cb45\n/tmp/lu533a2rt7.tmp\n/tmp/lu533a2rt7.tmp/lu533a2rt9.tmp\n/tmp/lu533a2rt7.tmp/lu533a2rtd.tmp\n/tmp/runtime-vlcuser\n/tmp/runtime-vlcuser/dbus-1\n/tmp/runtime-vlcuser/pulse"
+      },
+      "sandbox_ids": [
+        "bd9c791f-8e60-40ff-a009-a5ceaba64958"
+      ],
+      "teardown": [
+        {
+          "sandbox_id": "bd9c791f-8e60-40ff-a009-a5ceaba64958",
+          "delete_error": null,
+          "still_active_or_billable": true,
+          "post_state": "SandboxState.STARTED"
+        }
+      ],
+      "elapsed_seconds": 99.14,
+      "estimated_infra_cost_usd": 0.009136,
+      "finished_at": "2026-11-24T22:26:42.297614+00:00",
+      "image_digest": "ghcr.io/longobucco/osworld-ab@sha256:5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e"
+    }
+  },
+  "total_estimated_infra_cost_usd": 0.018032
+}
