@@ -1,0 +1,132 @@
+{
+  "total_tasks": 361,
+  "stratum_totals": {
+    "mechanism_applicable": 47,
+    "no_harm": 314
+  },
+  "counts_by_stratum_and_status": {
+    "mechanism_applicable__baseline_only": 19,
+    "mechanism_applicable__partially_exposed_E1": 5,
+    "mechanism_applicable__unexposed": 1,
+    "mechanism_applicable__used_for_design": 8,
+    "mechanism_applicable__used_for_evaluation": 14,
+    "no_harm__baseline_only": 96,
+    "no_harm__partially_exposed_E1": 50,
+    "no_harm__unexposed": 1,
+    "no_harm__used_for_design": 42,
+    "no_harm__used_for_evaluation": 125
+  },
+  "fresh_baseline_only_non_E1": {
+    "mechanism_applicable_total": 19,
+    "mechanism_applicable_by_app": {
+      "os": 14,
+      "chrome": 1,
+      "base_setup": 4
+    },
+    "no_harm_total": 96,
+    "no_harm_by_app": {
+      "libreoffice_impress": 9,
+      "libreoffice_writer": 12,
+      "libreoffice_calc": 14,
+      "vscode": 11,
+      "thunderbird": 4,
+      "chrome": 35,
+      "gimp": 10,
+      "multiapps": 1
+    }
+  },
+  "reusable_eval_only_mechanism_applicable": {
+    "total": 14,
+    "by_app": {
+      "chrome": 3,
+      "os": 7,
+      "base_setup": 3,
+      "libreoffice_calc": 1
+    }
+  },
+  "historical_cost_non_E1_pkgfix3": {
+    "mechanism_applicable": {
+      "n_runs": 112,
+      "mean_usd": 1.5157,
+      "ci95_mean_usd": [
+        1.2066,
+        1.8639
+      ],
+      "median_usd": 0.7167,
+      "iqr_usd": [
+        0.3087,
+        1.9329
+      ]
+    },
+    "no_harm": {
+      "n_runs": 528,
+      "mean_usd": 1.3217,
+      "ci95_mean_usd": [
+        1.1576,
+        1.4951
+      ],
+      "median_usd": 0.6418,
+      "iqr_usd": [
+        0.2947,
+        1.4937
+      ]
+    },
+    "all": {
+      "n_runs": 640,
+      "mean_usd": 1.3557,
+      "ci95_mean_usd": [
+        1.2083,
+        1.5138
+      ],
+      "median_usd": 0.645,
+      "iqr_usd": [
+        0.2947,
+        1.5327
+      ]
+    }
+  },
+  "stratum_power_table": [
+    {
+      "stage": "Stage 2 mech stratum (n=20, 1 rep)",
+      "n": 20,
+      "p10": 0.35,
+      "p01": 0.02,
+      "power": 0.6189
+    },
+    {
+      "stage": "Stage 2 mech stratum (n=20, 1 rep, moderate)",
+      "n": 20,
+      "p10": 0.25,
+      "p01": 0.03,
+      "power": 0.2563
+    },
+    {
+      "stage": "Stage 2 no_harm stratum (n=20, detect harm p01=0.20)",
+      "n": 20,
+      "p10": 0.02,
+      "p01": 0.2,
+      "power": 0.1469
+    },
+    {
+      "stage": "Stage 3 E1 mech stratum only (n=5, 1 rep)",
+      "n": 5,
+      "p10": 0.4,
+      "p01": 0.02,
+      "power": 0.0
+    },
+    {
+      "stage": "Stage 3 E1 full (n=55, 1 rep, +4pp)",
+      "n": 55,
+      "p10": 0.05,
+      "p01": 0.01,
+      "power": 0.0353
+    },
+    {
+      "stage": "Stage 3 E1 full (n=55, 1 rep, +8pp)",
+      "n": 55,
+      "p10": 0.1,
+      "p01": 0.02,
+      "power": 0.2388
+    }
+  ]
+}
