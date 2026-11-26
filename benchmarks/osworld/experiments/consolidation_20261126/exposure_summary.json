@@ -1,5 +1,13 @@
 {
   "total_tasks": 361,
+  "mechanism_definition_verification": {
+    "uses_only_static_task_properties": true,
+    "fields_used": [
+      "app",
+      "evaluator_func"
+    ],
+    "uses_a0_outcomes": false
+  },
   "stratum_totals": {
     "mechanism_applicable": 47,
     "no_harm": 314
@@ -35,40 +43,415 @@
       "multiapps": 1
     }
   },
-  "reusable_eval_only_mechanism_applicable": {
-    "total": 14,
-    "by_app": {
-      "chrome": 3,
-      "os": 7,
-      "base_setup": 3,
-      "libreoffice_calc": 1
-    }
+  "mech_test_34_breakdown": {
+    "total": 34,
+    "fresh_or_unexposed": 20,
+    "used_for_evaluation": 14,
+    "used_for_evaluation_independent_of_e1card2": 10,
+    "used_for_evaluation_exposed_to_e1card2_text": 4,
+    "total_independent_of_e1card2": 30,
+    "eval14_audit": [
+      {
+        "task_id": "0d8b7de3-e8de-4d86-b9fd-dd2dce58a217",
+        "app": "chrome",
+        "evaluator_func": "[\"is_expected_active_tab\", \"is_expected_active_tab\"]",
+        "phase3_sets": [],
+        "experiments_and_arms": [
+          "focused_screening (A0-pkgfix3)",
+          "focused_screening (Spec-Anchor)"
+        ],
+        "exposed_to_e1card2_text": false,
+        "counts_as_independent_confirmation": true
+      },
+      {
+        "task_id": "12086550-11c0-466b-b367-1d9e75b3910e",
+        "app": "chrome",
+        "evaluator_func": "\"is_expected_active_tab_approximate\"",
+        "phase3_sets": [
+          "controls"
+        ],
+        "experiments_and_arms": [
+          "phase3:controls -> X4 (A0), X5 (e1card), X10 (e1card2), X12 (code=e1card2+run_command)"
+        ],
+        "exposed_to_e1card2_text": true,
+        "counts_as_independent_confirmation": false
+      },
+      {
+        "task_id": "3f05f3b9-29ba-4b6b-95aa-2204697ffc06",
+        "app": "os",
+        "evaluator_func": "[\"check_mp3_meta\", \"check_mp3_meta\", \"check_mp3_meta\", \"check_mp3_meta\", \"check_mp3_meta\"]",
+        "phase3_sets": [
+          "heldoutC"
+        ],
+        "experiments_and_arms": [
+          "phase3:heldoutC -> X22 pre-registered set (never executed; A0 baseline/replication only)",
+          "general_screening_b2 (A0-pkgfix3)",
+          "general_screening_b2 (Spec-Anchor)",
+          "arl_verify (offline A0 trajectory replay)"
+        ],
+        "exposed_to_e1card2_text": false,
+        "counts_as_independent_confirmation": true
+      },
+      {
+        "task_id": "4783cc41-c03c-4e1b-89b4-50658f642bd5",
+        "app": "os",
+        "evaluator_func": "\"infeasible\"",
+        "phase3_sets": [],
+        "experiments_and_arms": [
+          "focused_screening (A0-pkgfix3)",
+          "focused_screening (Spec-Anchor)",
+          "protocol361img3_A0 (A0)"
+        ],
+        "exposed_to_e1card2_text": false,
+        "counts_as_independent_confirmation": true
+      },
+      {
+        "task_id": "48d05431-6cd5-4e76-82eb-12b60d823f7d",
+        "app": "os",
+        "evaluator_func": "\"exact_match\"",
+        "phase3_sets": [
+          "heldoutC"
+        ],
+        "experiments_and_arms": [
+          "phase3:heldoutC -> X22 pre-registered set (never executed; A0 baseline/replication only)",
+          "protocol361img3_A0 (A0)"
+        ],
+        "exposed_to_e1card2_text": false,
+        "counts_as_independent_confirmation": true
+      },
+      {
+        "task_id": "59f21cfb-0120-4326-b255-a5b827b38967",
+        "app": "base_setup",
+        "evaluator_func": "\"is_vlc_playing\"",
+        "phase3_sets": [],
+        "experiments_and_arms": [
+          "general_screening_b1 (A0-pkgfix3)",
+          "general_screening_b1 (Spec-Anchor)",
+          "protocol361img3_A0 (A0)"
+        ],
+        "exposed_to_e1card2_text": false,
+        "counts_as_independent_confirmation": true
+      },
+      {
+        "task_id": "69acbb55-d945-4927-a87b-8480e1a5bb7e",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "phase3_sets": [],
+        "experiments_and_arms": [
+          "general_screening_b2 (A0-pkgfix3)",
+          "general_screening_b2 (Spec-Anchor)",
+          "protocol361img3_A0 (A0)"
+        ],
+        "exposed_to_e1card2_text": false,
+        "counts_as_independent_confirmation": true
+      },
+      {
+        "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+        "app": "base_setup",
+        "evaluator_func": "\"is_vlc_recordings_folder\"",
+        "phase3_sets": [
+          "controls"
+        ],
+        "experiments_and_arms": [
+          "phase3:controls -> X4 (A0), X5 (e1card), X10 (e1card2), X12 (code=e1card2+run_command)",
+          "general_screening_b1 (A0-pkgfix3)",
+          "general_screening_b1 (Spec-Anchor)"
+        ],
+        "exposed_to_e1card2_text": true,
+        "counts_as_independent_confirmation": false
+      },
+      {
+        "task_id": "a503b07f-9119-456b-b75d-f5146737d24f",
+        "app": "os",
+        "evaluator_func": "\"compare_pdf_images\"",
+        "phase3_sets": [
+          "heldoutCsat"
+        ],
+        "experiments_and_arms": [
+          "phase3:heldoutCsat -> X22 pre-registered set (never executed; A0 baseline/replication only)"
+        ],
+        "exposed_to_e1card2_text": false,
+        "counts_as_independent_confirmation": true
+      },
+      {
+        "task_id": "a96b564e-dbe9-42c3-9ccf-b4498073438a",
+        "app": "chrome",
+        "evaluator_func": "\"is_expected_active_tab\"",
+        "phase3_sets": [],
+        "experiments_and_arms": [
+          "general_screening_b1 (A0-pkgfix3)",
+          "general_screening_b1 (Spec-Anchor)"
+        ],
+        "exposed_to_e1card2_text": false,
+        "counts_as_independent_confirmation": true
+      },
+      {
+        "task_id": "b337d106-053f-4d37-8da0-7f9c4043a66b",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "phase3_sets": [
+          "heldoutCsat"
+        ],
+        "experiments_and_arms": [
+          "phase3:heldoutCsat -> X22 pre-registered set (never executed; A0 baseline/replication only)",
+          "protocol361img3_A0 (A0)"
+        ],
+        "exposed_to_e1card2_text": false,
+        "counts_as_independent_confirmation": true
+      },
+      {
+        "task_id": "b6781586-6346-41cd-935a-a6b1487918fc",
+        "app": "os",
+        "evaluator_func": "\"is_utc_0\"",
+        "phase3_sets": [
+          "controls"
+        ],
+        "experiments_and_arms": [
+          "phase3:controls -> X4 (A0), X5 (e1card), X10 (e1card2), X12 (code=e1card2+run_command)"
+        ],
+        "exposed_to_e1card2_text": true,
+        "counts_as_independent_confirmation": false
+      },
+      {
+        "task_id": "bba3381f-b5eb-4439-bd9e-80c22218d5a7",
+        "app": "base_setup",
+        "evaluator_func": "\"is_vlc_playing\"",
+        "phase3_sets": [],
+        "experiments_and_arms": [
+          "arl_verify (offline A0 trajectory replay)",
+          "protocol361img3_A0 (A0)"
+        ],
+        "exposed_to_e1card2_text": false,
+        "counts_as_independent_confirmation": true
+      },
+      {
+        "task_id": "e135df7c-7687-4ac0-a5f0-76b74438b53e",
+        "app": "libreoffice_calc",
+        "evaluator_func": "[\"is_expected_active_tab\", \"compare_htmls\"]",
+        "phase3_sets": [
+          "heldoutP"
+        ],
+        "experiments_and_arms": [
+          "phase3:heldoutP -> X16 (A0, e1b2=e1card2+evaluator_para); flagged broken checker in F1"
+        ],
+        "exposed_to_e1card2_text": true,
+        "counts_as_independent_confirmation": false
+      }
+    ],
+    "fresh20_tasks": [
+      {
+        "task_id": "13584542-872b-42d8-b299-866967b5c3ef",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "23393935-50c7-4a86-aeea-2b78fd089c5c",
+        "app": "os",
+        "evaluator_func": "\"check_moved_jpgs\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "2c9fc0de-3ee7-45e1-a5df-c86206ad78b5",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "37887e8c-da15-4192-923c-08fa390a176d",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "4127319a-8b79-4410-b58a-7a151e15f3d7",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "4d117223-a354-47fb-8b45-62ab1390a95f",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "5812b315-e7bd-4265-b51f-863c02174c28",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "59155008-fe71-45ec-8a8f-dc35497b6aa8",
+        "app": "chrome",
+        "evaluator_func": "\"is_expected_active_tab\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "5ac2891a-eacd-4954-b339-98abba077adb",
+        "app": "base_setup",
+        "evaluator_func": "\"check_play_and_exit\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "5c1075ca-bb34-46a3-a7a0-029bd7463e79",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "5ced85fc-fa1a-4217-95fd-0fb530545ce2",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "5ea617a3-0e86-4ba6-aab2-dac9aa2e8d57",
+        "app": "os",
+        "evaluator_func": "\"exact_match\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "6f56bf42-85b8-4fbb-8e06-6c44960184ba",
+        "app": "os",
+        "evaluator_func": "\"check_include_exclude\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "8f080098-ddb1-424c-b438-4e96e5e4786e",
+        "app": "base_setup",
+        "evaluator_func": "\"compare_audios\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "aa4b5023-aef6-4ed9-bdc9-705f59ab9ad6",
+        "app": "base_setup",
+        "evaluator_func": "[\"compare_videos\", \"compare_videos\"]",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "acb0f96b-e27c-44d8-b55f-7cb76609dfcd",
+        "app": "os",
+        "evaluator_func": "\"compare_text_file\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "b3d4a89c-53f2-4d6b-8b6a-541fb5d205fa",
+        "app": "os",
+        "evaluator_func": "\"infeasible\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 1
+      },
+      {
+        "task_id": "efcf0d81-0835-4880-b2fd-d866e8bc2294",
+        "app": "base_setup",
+        "evaluator_func": "\"compare_images\"",
+        "exposure_status": "unexposed",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "fba2c100-79e8-42df-ae74-b592418d54f4",
+        "app": "base_setup",
+        "evaluator_func": "\"compare_images\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 0
+      },
+      {
+        "task_id": "fe41f596-a71b-4c2f-9b2f-9dcd40b568c3",
+        "app": "os",
+        "evaluator_func": "\"infeasible\"",
+        "exposure_status": "baseline_only",
+        "infeasible_flag": 1
+      }
+    ]
+  },
+  "a0_clean_h1_23_violation_tasks": {
+    "total_tasks": 23,
+    "non_E1_tasks": 19,
+    "E1_tasks": 4,
+    "by_exposure_status": {
+      "baseline_only": 9,
+      "used_for_evaluation": 8,
+      "partially_exposed_E1": 4,
+      "used_for_design": 2
+    },
+    "by_stratum": {
+      "no_harm": 18,
+      "mechanism_applicable": 5
+    },
+    "task_ids": [
+      "1704f00f-79e6-43a7-961b-cedd3724d5fd",
+      "26660ad1-6ebb-4f59-8cba-a8432dfe8d38",
+      "337d318b-aa07-4f4f-b763-89d9a2dd013f",
+      "3680a5ee-6870-426a-a997-eba929a0d25c",
+      "368d9ba4-203c-40c1-9fa3-da2f1430ce63",
+      "37887e8c-da15-4192-923c-08fa390a176d",
+      "47543840-672a-467d-80df-8f7c3b9788c9",
+      "48d05431-6cd5-4e76-82eb-12b60d823f7d",
+      "69acbb55-d945-4927-a87b-8480e1a5bb7e",
+      "6c4c23a1-42a4-43cc-9db1-2f86ff3738cc",
+      "82bc8d6a-36eb-4d2d-8801-ef714fb1e55a",
+      "869de13e-bef9-4b91-ba51-f6708c40b096",
+      "9219480b-3aed-47fc-8bac-d2cffc5849f7",
+      "94d95f96-9699-4208-98ba-3c3119edf9c2",
+      "9f3bb592-209d-43bc-bb47-d77d9df56504",
+      "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+      "b7895e80-f4d1-4648-bee0-4eb45a6f1fa8",
+      "d68204bf-11c1-4b13-b48b-d303c73d4bf6",
+      "da46d875-6b82-4681-9284-653b0c7ae241",
+      "e8172110-ec08-421b-a6f5-842e6451911f",
+      "f79439ad-3ee8-4f99-a518-0eb60e5652b0",
+      "f7dfbef3-7697-431c-883a-db8583a4e4f9",
+      "fc6d8143-9452-4171-9459-7f515143419a"
+    ],
+    "E1_task_ids": [
+      "869de13e-bef9-4b91-ba51-f6708c40b096",
+      "d68204bf-11c1-4b13-b48b-d303c73d4bf6",
+      "e8172110-ec08-421b-a6f5-842e6451911f",
+      "f7dfbef3-7697-431c-883a-db8583a4e4f9"
+    ]
   },
   "historical_cost_non_E1_pkgfix3": {
     "mechanism_applicable": {
-      "n_runs": 112,
-      "mean_usd": 1.5157,
+      "n_runs": 110,
+      "mean_usd": 1.4105,
       "ci95_mean_usd": [
-        1.2066,
-        1.8639
+        0.9729,
+        1.9567
       ],
-      "median_usd": 0.7167,
+      "median_usd": 0.4978,
       "iqr_usd": [
-        0.3087,
-        1.9329
+        0.2769,
+        1.1744
       ]
     },
     "no_harm": {
-      "n_runs": 528,
-      "mean_usd": 1.3217,
+      "n_runs": 530,
+      "mean_usd": 1.3443,
       "ci95_mean_usd": [
-        1.1576,
-        1.4951
+        1.1922,
+        1.4976
       ],
-      "median_usd": 0.6418,
+      "median_usd": 0.7146,
       "iqr_usd": [
-        0.2947,
-        1.4937
+        0.2961,
+        1.5729
       ]
     },
     "all": {
@@ -87,46 +470,220 @@
   },
   "stratum_power_table": [
     {
-      "stage": "Stage 2 mech stratum (n=20, 1 rep)",
+      "stage": "Mech test full (n=34, 1 rep, strong)",
+      "n": 34,
+      "p10": 0.35,
+      "p01": 0.02,
+      "power": 0.9309
+    },
+    {
+      "stage": "Mech test full (n=34, 1 rep, moderate)",
+      "n": 34,
+      "p10": 0.25,
+      "p01": 0.03,
+      "power": 0.6239
+    },
+    {
+      "stage": "Mech test independent of e1card2 (n=30, 1 rep, strong)",
+      "n": 30,
+      "p10": 0.35,
+      "p01": 0.02,
+      "power": 0.8855
+    },
+    {
+      "stage": "Mech test independent of e1card2 (n=30, 1 rep, moderate)",
+      "n": 30,
+      "p10": 0.25,
+      "p01": 0.03,
+      "power": 0.5376
+    },
+    {
+      "stage": "Mech test fresh/unexposed only (n=20, 1 rep, strong)",
       "n": 20,
       "p10": 0.35,
       "p01": 0.02,
       "power": 0.6189
     },
     {
-      "stage": "Stage 2 mech stratum (n=20, 1 rep, moderate)",
+      "stage": "Mech test fresh/unexposed only (n=20, 1 rep, moderate)",
       "n": 20,
       "p10": 0.25,
       "p01": 0.03,
       "power": 0.2563
     },
     {
-      "stage": "Stage 2 no_harm stratum (n=20, detect harm p01=0.20)",
+      "stage": "No-harm stratum (n=20, detect harm p01=0.20)",
       "n": 20,
       "p10": 0.02,
       "p01": 0.2,
       "power": 0.1469
     },
     {
-      "stage": "Stage 3 E1 mech stratum only (n=5, 1 rep)",
+      "stage": "E1 mech stratum only (n=5, 1 rep)",
       "n": 5,
       "p10": 0.4,
       "p01": 0.02,
       "power": 0.0
     },
     {
-      "stage": "Stage 3 E1 full (n=55, 1 rep, +4pp)",
+      "stage": "E1 full (n=55, 1 rep, +4pp)",
       "n": 55,
       "p10": 0.05,
       "p01": 0.01,
       "power": 0.0353
     },
     {
-      "stage": "Stage 3 E1 full (n=55, 1 rep, +8pp)",
+      "stage": "E1 full (n=55, 1 rep, +8pp)",
       "n": 55,
       "p10": 0.1,
       "p01": 0.02,
       "power": 0.2388
+    }
+  ],
+  "clustered_power_r2_table": [
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.0,
+      "design_effect": 1.0,
+      "n_eff": 68.0,
+      "p10": 0.25,
+      "p01": 0.03,
+      "delta": 0.22,
+      "se": 0.0584,
+      "power_two_sided": 0.9648
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.5,
+      "design_effect": 1.5,
+      "n_eff": 45.33,
+      "p10": 0.25,
+      "p01": 0.03,
+      "delta": 0.22,
+      "se": 0.0715,
+      "power_two_sided": 0.8682
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 0.8,
+      "design_effect": 1.8,
+      "n_eff": 37.78,
+      "p10": 0.25,
+      "p01": 0.03,
+      "delta": 0.22,
+      "se": 0.0783,
+      "power_two_sided": 0.8023
+    },
+    {
+      "n_tasks": 34,
+      "reps": 2,
+      "rho": 1.0,
+      "design_effect": 2.0,
+      "n_eff": 34.0,
+      "p10": 0.25,
+      "p01": 0.03,
+      "delta": 0.22,
+      "se": 0.0825,
+      "power_two_sided": 0.7598
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.0,
+      "design_effect": 1.0,
+      "n_eff": 110.0,
+      "p10": 0.1,
+      "p01": 0.02,
+      "delta": 0.08,
+      "se": 0.0321,
+      "power_two_sided": 0.7018
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.5,
+      "design_effect": 1.5,
+      "n_eff": 73.33,
+      "p10": 0.1,
+      "p01": 0.02,
+      "delta": 0.08,
+      "se": 0.0394,
+      "power_two_sided": 0.529
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.8,
+      "design_effect": 1.8,
+      "n_eff": 61.11,
+      "p10": 0.1,
+      "p01": 0.02,
+      "delta": 0.08,
+      "se": 0.0431,
+      "power_two_sided": 0.4585
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 1.0,
+      "design_effect": 2.0,
+      "n_eff": 55.0,
+      "p10": 0.1,
+      "p01": 0.02,
+      "delta": 0.08,
+      "se": 0.0454,
+      "power_two_sided": 0.421
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.0,
+      "design_effect": 1.0,
+      "n_eff": 110.0,
+      "p10": 0.05,
+      "p01": 0.01,
+      "delta": 0.04,
+      "se": 0.023,
+      "power_two_sided": 0.4115
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.5,
+      "design_effect": 1.5,
+      "n_eff": 73.33,
+      "p10": 0.05,
+      "p01": 0.01,
+      "delta": 0.04,
+      "se": 0.0282,
+      "power_two_sided": 0.2941
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 0.8,
+      "design_effect": 1.8,
+      "n_eff": 61.11,
+      "p10": 0.05,
+      "p01": 0.01,
+      "delta": 0.04,
+      "se": 0.0309,
+      "power_two_sided": 0.2533
+    },
+    {
+      "n_tasks": 55,
+      "reps": 2,
+      "rho": 1.0,
+      "design_effect": 2.0,
+      "n_eff": 55.0,
+      "p10": 0.05,
+      "p01": 0.01,
+      "delta": 0.04,
+      "se": 0.0326,
+      "power_two_sided": 0.2327
     }
   ]
 }
