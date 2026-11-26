@@ -209,6 +209,7 @@ def summarize_general_screening() -> dict:
             "regressions": 0,
             "both_pass": 17,
             "both_fail": 7,
+            "rule_outcome_if_applied": "STOP (under screening_block1_addendum.json precedence rule 2: valid_pairs >= 24 and net_count <= 0)",
             "formal_decision_unchanged": "INCONCLUSIVE",
         },
         "comparable_api_cost_a0_usd": round(ca0, 6),
@@ -309,6 +310,23 @@ def summarize_focused_screening() -> dict:
     pop_se = math.sqrt(var_weighted_sum) / n_pop
     pop_ci = [round(pop_mean - T_CRIT_DF9_95 * pop_se, 4), round(pop_mean + T_CRIT_DF9_95 * pop_se, 4)]
 
+    # Exact Clopper-Pearson 95% CIs for persistent_fail recovery & regression rates (n=10)
+    pf_rec = stratum_stats["persistent_fail"]["recoveries"]
+    pf_reg = stratum_stats["persistent_fail"]["regressions"]
+    pf_n = stratum_stats["persistent_fail"]["n_h"]
+    pf_rec_ci = clopper_pearson_ci(pf_rec, pf_n)
+    pf_reg_ci = clopper_pearson_ci(pf_reg, pf_n)
+    pf_net_cp_approx = [round(pf_rec_ci[0] - pf_reg_ci[1], 4), round(pf_rec_ci[1] - pf_reg_ci[0], 4)]
+    mx_net = stratum_stats["mixed"]["net_count"]
+    pop_cp_recombined_approx = [
+        round((mx_net + pop_strata["persistent_fail"] * pf_net_cp_approx[0]) / n_pop, 4),
+        round((mx_net + pop_strata["persistent_fail"] * pf_net_cp_approx[1]) / n_pop, 4),
+    ]
+    stratum_stats["mixed"]["single_run_note"] = "Census of all 14 mixed tasks, but 1 run per task; SE_fpc=0 does not capture run-to-run stochastic variance."
+    stratum_stats["persistent_fail"]["clopper_pearson_95ci_recovery_rate"] = list(pf_rec_ci)
+    stratum_stats["persistent_fail"]["clopper_pearson_95ci_regression_rate"] = list(pf_reg_ci)
+    stratum_stats["persistent_fail"]["clopper_pearson_recombined_net_ci_approx"] = pf_net_cp_approx
+
     b, r = c["recovery"], c["regression"]
     ci_lo, ci_hi = clopper_pearson_ci(b, b + r)
     return {
@@ -336,6 +354,8 @@ def summarize_focused_screening() -> dict:
             "reweighted_mean_diff": round(pop_mean, 4),
             "reweighted_se_fpc": round(pop_se, 4),
             "reweighted_ci95_t_df9": pop_ci,
+            "reweighted_ci95_cp_recombined_approx": pop_cp_recombined_approx,
+            "cp_approximation_note": "Conservative approximation obtained by recombining exact 95% Clopper-Pearson bounds on persistent_fail recovery rate (2/10) and regression rate (0/10) with the observed mixed stratum census (-3/14).",
             "low_power_risk_note": "persistent_fail has n=10 sampled from N=65 (weight 6.5 per task), yielding wide uncertainty and low statistical power.",
         },
         "discordant_pairs": discordant,
