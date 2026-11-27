@@ -133,9 +133,20 @@ RO_ACI_CARD = (
     "any other tool (such as `apply_patch` or host shell/exec tools)."
 )
 
+# 3. a0_clean_h1: declared protocol-hygiene arm (same computer-only tool surface, same 100-step
+#    budget, zero evaluator/gold/environment hints). Explicitly prohibits Codex built-in/host-side
+#    tools (clock, apply_patch, file_change, exec) that trigger tool-surface violations.
+A0_CLEAN_H1_CARD = (
+    "Tool-surface contract: use only the `computer` tool and permitted MCP resource functions "
+    "to interact with the desktop. Do not call any built-in or host-side tool (such as `clock`, "
+    "`apply_patch`, `file_change`, or `exec`). Perform all file edits, time checks, and shell "
+    "commands inside the Ubuntu desktop through `computer`."
+)
+
 ADDENDA = {"e1card": E1_CARD, "e1bounce": E1_CARD, "e1b": E1B_CARD, "e1card2": E1C2_CARD,
            "code": CODE_CARD, "e1b2": E1B2_CARD, "code2": CODE2_CARD,
-           "spec_anchor": SPEC_ANCHOR_CARD, "ro_aci": RO_ACI_CARD}
+           "spec_anchor": SPEC_ANCHOR_CARD, "ro_aci": RO_ACI_CARD,
+           "a0_clean_h1": A0_CLEAN_H1_CARD}
 BOUNCE_ARMS = frozenset({"e1bounce"})
 # MCP tools an arm adds next to `computer` (mcp/server.py registers them only for that arm).
 ARM_TOOLS = {"code": ("run_command",), "code2": ("run_command",), "ro_aci": ("inspect_guest",)}

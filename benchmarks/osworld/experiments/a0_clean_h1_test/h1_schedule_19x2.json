@@ -1,0 +1,587 @@
+{
+  "schema_version": "1.0",
+  "seed": 20261127,
+  "n_tasks": 19,
+  "reps_per_task": 2,
+  "total_pairs": 38,
+  "total_base_runs": 76,
+  "max_relaunches": 6,
+  "block_size_pairs": 6,
+  "checkpoint_after_pair": 19,
+  "balance_counts": {
+    "AB": 19,
+    "BA": 19
+  },
+  "pairs": [
+    {
+      "pair_index": 1,
+      "block_id": 1,
+      "rep": 1,
+      "task_id": "9219480b-3aed-47fc-8bac-d2cffc5849f7",
+      "app": "vscode",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 2,
+      "block_id": 1,
+      "rep": 1,
+      "task_id": "82bc8d6a-36eb-4d2d-8801-ef714fb1e55a",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 3,
+      "block_id": 1,
+      "rep": 1,
+      "task_id": "f79439ad-3ee8-4f99-a518-0eb60e5652b0",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 4,
+      "block_id": 1,
+      "rep": 1,
+      "task_id": "94d95f96-9699-4208-98ba-3c3119edf9c2",
+      "app": "os",
+      "mechanism_stratum": "mechanism_applicable",
+      "exposure_status": "used_for_design",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 5,
+      "block_id": 1,
+      "rep": 1,
+      "task_id": "37887e8c-da15-4192-923c-08fa390a176d",
+      "app": "os",
+      "mechanism_stratum": "mechanism_applicable",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 6,
+      "block_id": 1,
+      "rep": 1,
+      "task_id": "da46d875-6b82-4681-9284-653b0c7ae241",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 7,
+      "block_id": 2,
+      "rep": 1,
+      "task_id": "1704f00f-79e6-43a7-961b-cedd3724d5fd",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 8,
+      "block_id": 2,
+      "rep": 1,
+      "task_id": "48d05431-6cd5-4e76-82eb-12b60d823f7d",
+      "app": "os",
+      "mechanism_stratum": "mechanism_applicable",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 9,
+      "block_id": 2,
+      "rep": 1,
+      "task_id": "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+      "app": "os",
+      "mechanism_stratum": "mechanism_applicable",
+      "exposure_status": "used_for_design",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 10,
+      "block_id": 2,
+      "rep": 1,
+      "task_id": "fc6d8143-9452-4171-9459-7f515143419a",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 11,
+      "block_id": 2,
+      "rep": 1,
+      "task_id": "9f3bb592-209d-43bc-bb47-d77d9df56504",
+      "app": "multiapps",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 12,
+      "block_id": 2,
+      "rep": 1,
+      "task_id": "3680a5ee-6870-426a-a997-eba929a0d25c",
+      "app": "libreoffice_calc",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 13,
+      "block_id": 3,
+      "rep": 1,
+      "task_id": "47543840-672a-467d-80df-8f7c3b9788c9",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 14,
+      "block_id": 3,
+      "rep": 1,
+      "task_id": "b7895e80-f4d1-4648-bee0-4eb45a6f1fa8",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 15,
+      "block_id": 3,
+      "rep": 1,
+      "task_id": "337d318b-aa07-4f4f-b763-89d9a2dd013f",
+      "app": "libreoffice_calc",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 16,
+      "block_id": 3,
+      "rep": 1,
+      "task_id": "368d9ba4-203c-40c1-9fa3-da2f1430ce63",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 17,
+      "block_id": 3,
+      "rep": 1,
+      "task_id": "6c4c23a1-42a4-43cc-9db1-2f86ff3738cc",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 18,
+      "block_id": 3,
+      "rep": 1,
+      "task_id": "69acbb55-d945-4927-a87b-8480e1a5bb7e",
+      "app": "os",
+      "mechanism_stratum": "mechanism_applicable",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 19,
+      "block_id": 4,
+      "rep": 1,
+      "task_id": "26660ad1-6ebb-4f59-8cba-a8432dfe8d38",
+      "app": "multiapps",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 20,
+      "block_id": 4,
+      "rep": 2,
+      "task_id": "9219480b-3aed-47fc-8bac-d2cffc5849f7",
+      "app": "vscode",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 21,
+      "block_id": 4,
+      "rep": 2,
+      "task_id": "82bc8d6a-36eb-4d2d-8801-ef714fb1e55a",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 22,
+      "block_id": 4,
+      "rep": 2,
+      "task_id": "f79439ad-3ee8-4f99-a518-0eb60e5652b0",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 23,
+      "block_id": 4,
+      "rep": 2,
+      "task_id": "94d95f96-9699-4208-98ba-3c3119edf9c2",
+      "app": "os",
+      "mechanism_stratum": "mechanism_applicable",
+      "exposure_status": "used_for_design",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 24,
+      "block_id": 4,
+      "rep": 2,
+      "task_id": "37887e8c-da15-4192-923c-08fa390a176d",
+      "app": "os",
+      "mechanism_stratum": "mechanism_applicable",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 25,
+      "block_id": 5,
+      "rep": 2,
+      "task_id": "da46d875-6b82-4681-9284-653b0c7ae241",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 26,
+      "block_id": 5,
+      "rep": 2,
+      "task_id": "1704f00f-79e6-43a7-961b-cedd3724d5fd",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 27,
+      "block_id": 5,
+      "rep": 2,
+      "task_id": "48d05431-6cd5-4e76-82eb-12b60d823f7d",
+      "app": "os",
+      "mechanism_stratum": "mechanism_applicable",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 28,
+      "block_id": 5,
+      "rep": 2,
+      "task_id": "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+      "app": "os",
+      "mechanism_stratum": "mechanism_applicable",
+      "exposure_status": "used_for_design",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 29,
+      "block_id": 5,
+      "rep": 2,
+      "task_id": "fc6d8143-9452-4171-9459-7f515143419a",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 30,
+      "block_id": 5,
+      "rep": 2,
+      "task_id": "9f3bb592-209d-43bc-bb47-d77d9df56504",
+      "app": "multiapps",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 31,
+      "block_id": 6,
+      "rep": 2,
+      "task_id": "3680a5ee-6870-426a-a997-eba929a0d25c",
+      "app": "libreoffice_calc",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 32,
+      "block_id": 6,
+      "rep": 2,
+      "task_id": "47543840-672a-467d-80df-8f7c3b9788c9",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 33,
+      "block_id": 6,
+      "rep": 2,
+      "task_id": "b7895e80-f4d1-4648-bee0-4eb45a6f1fa8",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 34,
+      "block_id": 6,
+      "rep": 2,
+      "task_id": "337d318b-aa07-4f4f-b763-89d9a2dd013f",
+      "app": "libreoffice_calc",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 35,
+      "block_id": 6,
+      "rep": 2,
+      "task_id": "368d9ba4-203c-40c1-9fa3-da2f1430ce63",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "baseline_only",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 36,
+      "block_id": 6,
+      "rep": 2,
+      "task_id": "6c4c23a1-42a4-43cc-9db1-2f86ff3738cc",
+      "app": "chrome",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    },
+    {
+      "pair_index": 37,
+      "block_id": 7,
+      "rep": 2,
+      "task_id": "69acbb55-d945-4927-a87b-8480e1a5bb7e",
+      "app": "os",
+      "mechanism_stratum": "mechanism_applicable",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-pkgfix3",
+        "A0-clean-H1"
+      ],
+      "order_code": "AB"
+    },
+    {
+      "pair_index": 38,
+      "block_id": 7,
+      "rep": 2,
+      "task_id": "26660ad1-6ebb-4f59-8cba-a8432dfe8d38",
+      "app": "multiapps",
+      "mechanism_stratum": "no_harm",
+      "exposure_status": "used_for_evaluation",
+      "infeasible_flag": 0,
+      "arm_order": [
+        "A0-clean-H1",
+        "A0-pkgfix3"
+      ],
+      "order_code": "BA"
+    }
+  ]
+}
