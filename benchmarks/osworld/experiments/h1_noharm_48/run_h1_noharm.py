@@ -24,6 +24,8 @@ import sys
 import time
 import urllib.request
 
+from collections import deque
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO_ROOT))
 
@@ -48,9 +50,11 @@ ARMS_PY_SHA256 = hashlib.sha256((REPO_ROOT / "benchmarks/osworld/arms.py").read_
 MAX_USED_PLUS_RESERVE_PCT = 77.0  # User rule: STOP if used_pct + block_reserve > 77%
 BLOCK_6_PAIRS_RESERVE_PCT = 3.0
 PAIR_RESERVE_PCT = 0.5
-MAX_RELAUNCHES = 6
+MAX_RELAUNCHES = 12  # Amendment 2: raised from 6 to 12 (infra-only)
+COOLDOWN_429_STEPS_S = (60, 120, 300)  # Amendment 2: stepped cooldown after 429
 TREE_SUFFIX = "pkgfix3c"
 _LAST_RESET_AT: int | None = None
+_RETRY_AFTER_RE = re.compile(r"retry-after\s*[:=]\s*([^\s,;]+)", re.IGNORECASE)
 
 # Protocol Amendment 1 (2026-11-30T13:15:00Z, pre-outcome):
 # A lexical hit in a `computer` `type` action is a non-blocking false positive iff it is
@@ -235,6 +239,12 @@ def run_single_episode(pair_index: int, task_id: str, arm_label: str, run_slot: 
     sb_cleanup = verify_sandbox_deleted(sb_id)
     api_err = r.get("agent_api_error_status")
     is_429 = (str(api_err) == "429") or ("429" in str(val_reason))
+    retry_after = None
+    stderr_p = run_dir / "codex_stderr.txt"
+    if is_429 and stderr_p.exists():
+        m_ra = _RETRY_AFTER_RE.search(stderr_p.read_text(encoding="utf-8", errors="ignore"))
+        if m_ra:
+            retry_after = m_ra.group(1)
     is_tsv = (val_reason == "tool_surface_violation_official_failure") or (int(r.get("agent_non_computer_tool_calls") or 0) > 0)
 
     rec = {
@@ -260,6 +270,7 @@ def run_single_episode(pair_index: int, task_id: str, arm_label: str, run_slot: 
         "is_tool_surface_violation": is_tsv,
         "api_error_status": api_err,
         "is_429": is_429,
+        "retry_after_header": retry_after,
         "contaminated": r.get("contaminated"),
         "contamination_should_block": contam_adj["should_block"],
         "contamination_adjudication": contam_adj["adjudication"],
@@ -304,9 +315,11 @@ def run_noharm(start_pair: int, end_pair: int) -> int:
 
     done_pairs: set[int] = set()
     done_arms: dict[tuple[int, str], dict] = {}
+    failed_slot1: set[tuple[int, str]] = set()
     relaunches = 0
     total_429 = 0
     consec_429 = 0
+    recent_429_win: deque[int] = deque(maxlen=10)
     cum_delta_fd = 0
     if MANIFEST_PATH.exists():
         for line in MANIFEST_PATH.read_text(encoding="utf-8").splitlines():
@@ -317,12 +330,18 @@ def run_noharm(start_pair: int, end_pair: int) -> int:
                 done_pairs.add(int(o["pair_index"]))
                 cum_delta_fd = int(o.get("cum_delta_fd", cum_delta_fd))
             elif o.get("event") == "episode_done":
+                key = (int(o["pair_index"]), o["arm"])
                 if o.get("is_valid"):
-                    done_arms[(int(o["pair_index"]), o["arm"])] = o
+                    done_arms[key] = o
+                elif int(o.get("run_slot", 1)) == 1:
+                    failed_slot1.add(key)
                 if o.get("is_relaunch"):
                     relaunches += 1
                 if o.get("is_429"):
                     total_429 += 1
+                    recent_429_win.append(1)
+                else:
+                    recent_429_win.append(0)
 
     append_jsonl(
         MANIFEST_PATH,
@@ -370,7 +389,8 @@ def run_noharm(start_pair: int, end_pair: int) -> int:
                 pair_recs[arm_label] = done_arms[(pidx, arm_label)]
                 continue
             arm_ok = False
-            for att in (1, 2):
+            att_list = (2,) if (pidx, arm_label) in failed_slot1 else (1, 2)
+            for att in att_list:
                 is_rel = att == 2
                 if is_rel and relaunches >= MAX_RELAUNCHES:
                     break
@@ -382,11 +402,17 @@ def run_noharm(start_pair: int, end_pair: int) -> int:
                 if rec.get("is_429"):
                     total_429 += 1
                     consec_429 += 1
-                    if consec_429 >= 2 or total_429 >= 3:
-                        append_jsonl(MANIFEST_PATH, {"event": "STOP_429_BURST", "utc": utc_now(), "pair_index": pidx, "total_429": total_429})
+                    recent_429_win.append(1)
+                    win_429 = sum(recent_429_win)
+                    if consec_429 >= 2 or win_429 >= 3:
+                        append_jsonl(MANIFEST_PATH, {"event": "STOP_429_BURST", "utc": utc_now(), "pair_index": pidx, "total_429": total_429, "consec_429": consec_429, "win10_429": win_429, "retry_after": rec.get("retry_after_header")})
                         return 9
+                    cd_s = COOLDOWN_429_STEPS_S[min(total_429 - 1, len(COOLDOWN_429_STEPS_S) - 1)]
+                    append_jsonl(MANIFEST_PATH, {"event": "cooldown_429", "utc": utc_now(), "pair_index": pidx, "cooldown_s": cd_s, "retry_after": rec.get("retry_after_header")})
+                    time.sleep(cd_s)
                 else:
                     consec_429 = 0
+                    recent_429_win.append(0)
 
                 if not infra_ok:
                     append_jsonl(MANIFEST_PATH, {"event": "STOP_INFRA_DEFECT", "utc": utc_now(), "pair_index": pidx, "arm": arm_label})

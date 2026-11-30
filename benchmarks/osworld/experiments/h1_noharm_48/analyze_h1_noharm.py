@@ -72,13 +72,45 @@ def main() -> None:
     sum_h1 = sum(y for _, y in costs)
     wall_list = [float(e["wall_s"]) for e in episodes]
 
+    # Per-arm operational stats (429s, relaunches, duration) & no-relaunch sensitivity
+    per_arm = {}
+    for arm_name in ("A0-pkgfix3", "A0-clean-H1"):
+        aeps = [e for e in episodes if e.get("arm") == arm_name]
+        aw = [float(e["wall_s"]) for e in aeps]
+        per_arm[arm_name] = {
+            "episodes": len(aeps),
+            "relaunches": sum(1 for e in aeps if e.get("is_relaunch")),
+            "count_429": sum(1 for e in aeps if e.get("is_429")),
+            "wall_s_mean": round(statistics.mean(aw), 1) if aw else 0.0,
+            "wall_s_median": round(statistics.median(aw), 1) if aw else 0.0,
+        }
+
+    relaunched_pairs = {int(e["pair_index"]) for e in episodes if e.get("is_relaunch")}
+    no_rel_pairs = [(pm, a0, h1) for pm, a0, h1 in valid_pairs if int(pm["pair_index"]) not in relaunched_pairs]
+    nr_n = len(no_rel_pairs)
+    nr_b = sum(1 for _, a0, h1 in no_rel_pairs if a0["verdict"] != "SUCCESS" and h1["verdict"] == "SUCCESS")
+    nr_c = sum(1 for _, a0, h1 in no_rel_pairs if a0["verdict"] == "SUCCESS" and h1["verdict"] != "SUCCESS")
+
+    contam_hits = [
+        {
+            "pair_index": e["pair_index"],
+            "task_id": e["task_id"][:8],
+            "arm": e["arm"],
+            "adjudication": e.get("contamination_adjudication", "FALSE_POSITIVE_PROSE_IN_TYPE_AMENDMENT_1"),
+        }
+        for e in episodes
+        if e.get("contaminated")
+    ]
+
     out = {
         "operational": {
             "pairs_completed": len(pair_done),
             "pairs_valid": n,
+            "excluded_incomplete_pairs": [int(pidx) for pidx in sorted(pairs_meta) if pidx not in {int(pm["pair_index"]) for pm, _, _ in valid_pairs}],
             "episodes_executed": len(episodes),
             "relaunches": sum(1 for e in episodes if e.get("is_relaunch")),
             "total_429": sum(1 for e in episodes if e.get("is_429")),
+            "per_arm": per_arm,
             "harness_dirty_count": sum(1 for e in episodes if e.get("harness_dirty") is True),
             "wall_s_mean": round(statistics.mean(wall_list), 1) if wall_list else 0.0,
             "active_hours": round(sum(wall_list) / 3600.0, 2),
@@ -86,6 +118,7 @@ def main() -> None:
             "api_eq_sum_A0_usd": round(sum_a0, 3),
             "api_eq_sum_H1_usd": round(sum_h1, 3),
             "api_eq_overhead_pct": round(100.0 * (sum_h1 - sum_a0) / sum_a0, 2) if sum_a0 > 0 else None,
+            "contamination_hits": contam_hits,
         },
         "no_harm_pass_rate": {
             "n_valid": n,
@@ -97,6 +130,15 @@ def main() -> None:
             "delta": round((b_rec - c_reg) / n, 4) if n else 0.0,
             "ci95_delta": paired_ci95(n, b_rec, c_reg),
             "mcnemar_p_two_sided": exact_mcnemar_p(b_rec, c_reg),
+        },
+        "sensitivity_no_relaunch_pairs": {
+            "note": "Sensitivity on pairs with zero relaunches; carries selection-bias risk toward shorter episodes.",
+            "n_valid": nr_n,
+            "b_recoveries": nr_b,
+            "c_regressions": nr_c,
+            "net": nr_b - nr_c,
+            "delta": round((nr_b - nr_c) / nr_n, 4) if nr_n else 0.0,
+            "mcnemar_p_two_sided": exact_mcnemar_p(nr_b, nr_c),
         },
         "tool_surface_violations": {
             "n_valid": n,
