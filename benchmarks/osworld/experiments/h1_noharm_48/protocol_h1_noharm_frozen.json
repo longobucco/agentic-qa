@@ -1,0 +1,41 @@
+{
+  "protocol_id": "a0_clean_h1_noharm_48_v1",
+  "frozen_utc": "2026-11-30T11:50:00+00:00",
+  "arm_definition": {
+    "control": {
+      "name": "A0-pkgfix3",
+      "OSW_ASTRA_ARM": "",
+      "arm_addendum_sha256": null
+    },
+    "treatment": {
+      "name": "A0-clean-H1",
+      "OSW_ASTRA_ARM": "a0_clean_h1",
+      "arm_addendum_sha256": "2258340013c26fc89d00fb546e34cd6680d0177e479a02f440a8864ef68257e2",
+      "arms_py_sha256": "5701ae430541bac91a46dbc95f709ff6eeb38972ce0d2c7bd5023ffed1488245"
+    },
+    "guest_image": "ghcr.io/longobucco/osworld-ab@sha256:5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e",
+    "suffix": "pkgfix3c"
+  },
+  "design": {
+    "n_tasks": 48,
+    "fresh_only": true,
+    "e1_overlap": 0,
+    "design_overlap": 0,
+    "h1_19_overlap": 0,
+    "stratification": "Proportional by application (Hamilton method, seed=20261130)",
+    "reps_per_task": 1,
+    "balance": "24 AB / 24 BA",
+    "checkpoint_after_pair": 24
+  },
+  "endpoints": {
+    "primary_no_harm": "Paired pass-rate difference (H1 - A0) and regression count c on 48 fresh tasks (no-harm screen; stop if >= 5 net regressions or Delta_FD >= +2).",
+    "secondary_violations": "Paired tool-surface violation rate per run (H1 - A0) on fresh non-violation-selected tasks.",
+    "secondary_cost": "Complete-cost API-eq overhead % (comparison unit only) and gpt1 weekly quota %."
+  },
+  "quota_policy": {
+    "account": "gpt1 (prolite weekly subscription quota only)",
+    "hard_stop_rule": "STOP if active_used_pct + block_reserve_pct > 77.0% (6-pair block reserve = 3.0%, per-pair reserve = 0.5%).",
+    "week_used_none_rule": "NEVER treated as unlimited; abort if active_used_pct is None.",
+    "reset_handling": "Detects reset_at change (15:52 CET weekly reset), logs quota_window_reset event to h1_noharm_quota_register.jsonl, and evaluates the new window reading against the same <= 77% rule."
+  }
+}
