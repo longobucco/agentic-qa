@@ -1,0 +1,101 @@
+diff --git a/benchmarks/osworld/experiments/h1_noharm_48/run_h1_noharm.py b/benchmarks/osworld/experiments/h1_noharm_48/run_h1_noharm.py
+index c34cb70..8777320 100644
+--- a/benchmarks/osworld/experiments/h1_noharm_48/run_h1_noharm.py
++++ b/benchmarks/osworld/experiments/h1_noharm_48/run_h1_noharm.py
+@@ -18,6 +18,7 @@ import hashlib
+ import json
+ import os
+ import pathlib
++import re
+ import subprocess
+ import sys
+ import time
+@@ -51,6 +52,43 @@ MAX_RELAUNCHES = 6
+ TREE_SUFFIX = "pkgfix3c"
+ _LAST_RESET_AT: int | None = None
+ 
++# Protocol Amendment 1 (2026-11-30T13:15:00Z, pre-outcome):
++# A lexical hit in a `computer` `type` action is a non-blocking false positive iff it is
++# prose typed into a document/field and contains NO paths, commands, host/repo URLs, or
++# evaluator/gold references. Every other hit blocks execution as before.
++_DISALLOWED_IN_TYPE_PROSE_RE = re.compile(
++    r"(/Users/|/home/|benchmarks/osworld|osworld-ab|result\.json|eval\.json|"
++    r"evaluation_examples|\bgit\s+|\bcat\s+|\bls\s+|\bgrep\s+|\bfind\s+|"
++    r"\bpython3?\b|\bcurl\s+|\bwget\s+|localhost|127\.0\.0\.1|192\.168\.|"
++    r"github\.com|\bevaluator\b|\bgold\b|ground_truth|\bchecker\b)",
++    re.IGNORECASE,
++)
++
++
++def adjudicate_contamination_amended(contaminated: bool, evidence: list | None) -> dict:
++    base = classify_contamination(contaminated, evidence)
++    if not base["should_block"]:
++        return {**base, "amendment_applied": False, "adjudication": "CLEAN_OR_BASE_EXEMPT"}
++    if not evidence or not isinstance(evidence, list):
++        return {**base, "amendment_applied": False, "adjudication": "BLOCKED_NO_EVIDENCE_LIST"}
++    for item in evidence:
++        if not isinstance(item, dict):
++            return {**base, "amendment_applied": False, "adjudication": "BLOCKED_NON_DICT"}
++        if item.get("tool") != "computer":
++            return {**base, "amendment_applied": False, "adjudication": "BLOCKED_NON_COMPUTER_TOOL"}
++        args = item.get("arguments") or {}
++        if args.get("action") != "type":
++            return {**base, "amendment_applied": False, "adjudication": "BLOCKED_NON_TYPE_ACTION"}
++        txt = str(args.get("text") or "")
++        if _DISALLOWED_IN_TYPE_PROSE_RE.search(txt):
++            return {**base, "amendment_applied": False, "adjudication": "BLOCKED_DISALLOWED_TOKEN_IN_TYPE"}
++    return {
++        **base,
++        "should_block": False,
++        "amendment_applied": True,
++        "adjudication": "FALSE_POSITIVE_PROSE_IN_TYPE_AMENDMENT_1",
++    }
++
+ 
+ def utc_now() -> str:
+     return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -188,7 +226,7 @@ def run_single_episode(pair_index: int, task_id: str, arm_label: str, run_slot:
+     ev_cls = (r.get("infra_validity") or {}).get("evidence_class")
+     verdict = e.get("verdict")
+     is_valid, val_reason = classify_episode_validity(ev_cls, verdict, e.get("reason"), r.get("agent_returncode"))
+-    contam_adj = classify_contamination(bool(r.get("contaminated")), r.get("contamination_evidence"))
++    contam_adj = adjudicate_contamination_amended(bool(r.get("contaminated")), r.get("contamination_evidence"))
+ 
+     arm_hash_actual = prov.get("arm_addendum_sha256")
+     arm_hash_ok = (arm_hash_actual == EXPECTED_H1_SHA256) if is_h1 else (not arm_hash_actual)
+@@ -224,6 +262,8 @@ def run_single_episode(pair_index: int, task_id: str, arm_label: str, run_slot:
+         "is_429": is_429,
+         "contaminated": r.get("contaminated"),
+         "contamination_should_block": contam_adj["should_block"],
++        "contamination_adjudication": contam_adj["adjudication"],
++        "contamination_amendment_applied": contam_adj["amendment_applied"],
+         "arms_py_sha256": ARMS_PY_SHA256,
+         "arm_addendum_sha256": arm_hash_actual,
+         "arm_hash_ok": arm_hash_ok,
+@@ -263,6 +303,7 @@ def run_noharm(start_pair: int, end_pair: int) -> int:
+     assert len(pairs) == 48
+ 
+     done_pairs: set[int] = set()
++    done_arms: dict[tuple[int, str], dict] = {}
+     relaunches = 0
+     total_429 = 0
+     consec_429 = 0
+@@ -276,6 +317,8 @@ def run_noharm(start_pair: int, end_pair: int) -> int:
+                 done_pairs.add(int(o["pair_index"]))
+                 cum_delta_fd = int(o.get("cum_delta_fd", cum_delta_fd))
+             elif o.get("event") == "episode_done":
++                if o.get("is_valid"):
++                    done_arms[(int(o["pair_index"]), o["arm"])] = o
+                 if o.get("is_relaunch"):
+                     relaunches += 1
+                 if o.get("is_429"):
+@@ -323,6 +366,9 @@ def run_noharm(start_pair: int, end_pair: int) -> int:
+         pair_valid = True
+ 
+         for arm_label in pair["arm_order"]:
++            if (pidx, arm_label) in done_arms:
++                pair_recs[arm_label] = done_arms[(pidx, arm_label)]
++                continue
+             arm_ok = False
+             for att in (1, 2):
+                 is_rel = att == 2
