@@ -1,0 +1,60 @@
+{
+  "operational_compliance": {
+    "pairs_completed": 38,
+    "pairs_valid": 38,
+    "total_episodes_executed": 78,
+    "relaunches_used": 2,
+    "total_429": 2,
+    "harness_dirty_count": 0,
+    "arm_hash_ok_all": true,
+    "image_ok_all": true,
+    "gpt1_quota_start_pct": 58,
+    "gpt1_quota_end_pct": 71,
+    "gpt1_quota_consumed_pct": 13,
+    "gpt1_quota_residual_pct": 29,
+    "wall_clock_total_hours": 68.1,
+    "wall_s_mean": 467.3,
+    "wall_s_median": 256.8,
+    "api_eq_complete_cost_pairs": 38,
+    "api_eq_sum_A0_usd": 41.074,
+    "api_eq_sum_H1_usd": 53.703,
+    "api_eq_overhead_pct": 30.75,
+    "cum_delta_fd": 0
+  },
+  "primary_violation_rate": {
+    "endpoint": "PRIMARY: tool-surface violation rate (H1 - A0)",
+    "n_tasks": 19,
+    "n_valid_pairs": 38,
+    "a0_count": 13,
+    "h1_count": 0,
+    "a0_rate": 0.3421,
+    "h1_rate": 0.0,
+    "mean_paired_diff_h1_minus_a0": -0.3421,
+    "se_task_clustered": 0.0941,
+    "ci95_task_clustered": [
+      -0.5397,
+      -0.1445
+    ],
+    "relative_change_pct": -100.0,
+    "exact_sign_flip_p_two_sided": 0.0039,
+    "classification": "SIGNIFICANT"
+  },
+  "secondary_pass_rate": {
+    "endpoint": "SECONDARY: official pass rate SUCCESS (H1 - A0)",
+    "n_tasks": 19,
+    "n_valid_pairs": 38,
+    "a0_count": 12,
+    "h1_count": 20,
+    "a0_rate": 0.3158,
+    "h1_rate": 0.5263,
+    "mean_paired_diff_h1_minus_a0": 0.2105,
+    "se_task_clustered": 0.0882,
+    "ci95_task_clustered": [
+      0.0253,
+      0.3957
+    ],
+    "relative_change_pct": 66.67,
+    "exact_sign_flip_p_two_sided": 0.0625,
+    "classification": "INCONCLUSIVE"
+  }
+}
