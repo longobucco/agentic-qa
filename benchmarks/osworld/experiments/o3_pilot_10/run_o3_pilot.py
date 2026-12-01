@@ -99,7 +99,7 @@ def audit_sandboxes() -> tuple[int, set[str], list[str]]:
     """Query Daytona API: return (running_count, all_ids, running_details)."""
     try:
         client = osw_sandbox._client()
-        sbs = client.list()
+        sbs = list(client.list())
         all_ids = {s.id for s in sbs}
         running = [
             f"{s.id}:{getattr(s, 'state', '?')}"
