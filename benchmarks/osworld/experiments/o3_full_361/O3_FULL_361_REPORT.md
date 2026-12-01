@@ -3,6 +3,7 @@
 - **Generated (UTC)**: `2026-12-01T19:34:27.734662+00:00`
 - **Image**: `ghcr.io/longobucco/osworld-ab@sha256:5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e`
 - **System tree**: `agent_computer_nullagent_pkgfix3c_official` (zero LLM calls, zero model quota)
+- **Role**: Separate **`pkgfix3c` (`5d319f5f`)** reference audit (distinct from the frozen `pkgfix2` / `d44d8858` baseline; `pkgfix2` O3 runs in its own isolated directory).
 - **Scope & Epistemic Guard**: Includes all 361 official OSWorld-Verified tasks strictly for **descriptive environment/evaluator auditing**; results are **NOT** used to select, filter, or modify the confirmatory E1 split.
 - **Stop status**: `COMPLETED_NORMALLY`
 
@@ -85,4 +86,12 @@ All infeasible tasks scored `FAILURE` under `null_agent` (`0` anomalies).
   - `36037439` sandbox `fe772857-4a4b-4fe8-a5c0-963a28c653d7` status=`LEAKED_ACTIVE` detail=`attempt 4 list err: Failed to list sandboxes: HTTPSConnectionPool(host='app.daytona.io', port=443): Max retries exceeded with url: /api/sandbox (Caused by NameResolutionError("HTTPSConnection(host='app.daytona.io', port=443): Failed to resolve 'app.daytona.io' ([Errno 8] nodename nor servname provided, or not known)"))`
   - `3680a5ee` sandbox `530bba24-ac79-4963-be8a-720e43c01e84` status=`LEAKED_ACTIVE` detail=`attempt 4 list err: Failed to list sandboxes: HTTPSConnectionPool(host='app.daytona.io', port=443): Max retries exceeded with url: /api/sandbox (Caused by NameResolutionError("HTTPSConnection(host='app.daytona.io', port=443): Failed to resolve 'app.daytona.io' ([Errno 8] nodename nor servname provided, or not known)"))`
 - Final `STARTED`/`RUNNING` sandboxes: `[]`
+
+## 7. Infrastructure Outage Window (`14:04–15:00 UTC`) — `NameResolutionError` Classification
+
+- **Incident window**: `2026-12-01 14:04–15:00 UTC` (first run attempt of `o3_full_361`).
+- **Root cause**: Transient host DNS/network outage preventing resolution of `app.daytona.io` (`HTTPSConnectionPool(host='app.daytona.io', port=443): Max retries exceeded ... NameResolutionError`). Zero disk/`/Volumes`/`TOSHIBA` errors occurred.
+- **Classification**: All **`278`** failed sandbox-creation episodes during this window are classified as **infrastructure errors without verdict** (`INFRA_NO_VERDICT`, slots to be re-executed) — **not** as evaluator or harness verdicts (`HARNESS_EXCEPTION`).
+- **Exclusion from statistics**: All `278` slots were re-executed in the resume run (`2026-12-01 16:36–19:34 UTC`), and the `278` outage attempts are **strictly excluded** from all statistics in Sections 1–5 (computed over the `361/361` executed tasks: `342 FAILURE`, `7 SUCCESS`, `11 EVAL_ERROR`, `1 ENVIRONMENT_ERROR`).
+
 
