@@ -1,15 +1,19 @@
-# `A0-clean-H1` No-Harm Screen Report (`48` Fresh Tasks × `1` Rep)
+# `A0-clean-H1` No-Harm Block A Interim Report (`48` Fresh Tasks × `1` Rep)
 
 **Date**: 2026-12-01  
 **Branch**: `exp/arl-offline-audit` (`harness_dirty: 0/101`)  
 **Frozen protocol & amendments**: `protocol_h1_noharm_frozen.json`, `AMENDMENT_1_CONTAMINATION_RULE.md`, `AMENDMENT_2_429_AND_RELAUNCH_RULE.md` (both amendments were frozen mid-run **before reading any outcomes**, applied symmetrically to both arms).  
+**Blinding deviation declaration**: Block A outcomes were read and reported (`c25cd28`) **prior to pre-registering Block B (`60` tasks)**, whereas the user decision to extend to Block B had already been queued prior to seeing Block A outcomes. **No-harm conclusion is formally deferred until the pre-registered pooled Block A + Block B analysis (`n = 108` planned, lower 95% CI bound `> -10 pp`).**  
 **Machine-readable summary**: `h1_noharm_results_summary.json`
 
 ---
 
-## 1. Operational Compliance, Per-Arm Symmetry, and Protocol Amendments
+## 1. Operational Compliance, Invalid Pairs, Per-Arm Symmetry, and Protocol Amendments
 
-- **Pairs completed & valid**: **`46/48`** (`101` episodes executed; `2` incomplete pairs excluded in full per Amendment 2 Rule 2 due to task-specific `EVAL_ERROR` on both attempt 1 and attempt 2: Pair `27` `efcf0d81` on `A0-pkgfix3` and Pair `37` `f3977615` on `A0-clean-H1`).
+- **Pairs completed & valid**: **`46/48`** (`101` episodes executed).
+- **2 excluded invalid pairs (reported per Amendment 2 Rule 2)**:
+  - **Pair `27` (`efcf0d81`, `base_setup`, `unexposed`)**: arm **`A0-pkgfix3`** failed with `EVAL_ERROR` (`invalid_or_ambiguous(ev=AGENT_EVIDENCE, verdict=EVAL_ERROR, rc=0)`) on both attempt 1 and attempt 2 -> pair excluded in full.
+  - **Pair `37` (`f3977615`, `libreoffice_impress`)**: arm **`A0-clean-H1`** failed with `EVAL_ERROR` (`invalid_or_ambiguous(ev=AGENT_EVIDENCE, verdict=EVAL_ERROR, rc=0)`) on both attempt 1 and attempt 2 -> pair excluded in full.
 - **Per-arm operational breakdown**:
   - `A0-pkgfix3`: `50` episodes, `3` relaunches, `2` HTTP `429`s, mean `284.4 s` (median `186.4 s`).
   - `A0-clean-H1`: `51` episodes, `3` relaunches, `1` HTTP `429`, mean `254.5 s` (median `192.3 s`).
@@ -32,5 +36,5 @@
 
 ---
 
-## 3. Conclusion
-`A0-clean-H1` passed the `48`-task fresh no-harm screen with **`0` regressions**, **`0` induced violations**, **`0` excess false `DONE`s**, and **`-9.76%` API-eq cost delta**. Combined with the `19`-task historical-violation result (`13/38 -> 0/38` violations, `p = 0.0039`; `+21.05 pp` pass rate), `A0-clean-H1` is **cleanly eligible for confirmatory `E1` (`55` tasks)** pending explicit user authorization before the **2026-12-11** experimental deadline (`93%` weekly `gpt1` quota residual currently available).
+## 3. Interim Status (Pending Pooled Block A + Block B Analysis)
+On Block A alone (`46/48` valid pairs), `A0-clean-H1` recorded `0` regressions (`+1/46`), `0` induced violations, `0` excess false `DONE`s, and `-9.76%` API-eq cost delta. **Formal non-inferiority (`lower 95% CI > -10 pp`) and the E1 launch gate (`pooled point estimate >= -5 pp`) will be evaluated only after Block B (`60` tasks) completes in the pooled A + B analysis.** `E1` remains unauthorized.
