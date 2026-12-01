@@ -5,7 +5,8 @@ Inherits Protocol Amendments 1 & 2 identically to Block A:
 - gpt1 weekly subscription quota ONLY; STOP if active_used_pct + reserve_pct > 77.0%.
 - Automatic weekly reset logging in h1_noharm_blockB_quota_register.jsonl.
 - Amendment 1: non-blocking prose-in-type contamination rule.
-- Amendment 2: 2 consecutive 429s or >=3 in 10 episodes stop; 60/120/300s cooldown; max 12 relaunches.
+- Amendment 2: 2 consecutive 429s or >=3 in 10 episodes stop; 60/120/300s cooldown.
+- Amendment 3 (reduced, 2026-12-01 15:01 CET): gpt1-only (no gpt2); MAX_RELAUNCHES raised from 12 to 24 (max 2 attempts per arm/pair, same infra invalidity and 429 stop rules).
 - Blinded stdout & blinded Pair-30 checkpoint; post-run Daytona sandbox deletion verification.
 """
 
@@ -48,7 +49,7 @@ ARMS_PY_SHA256 = hashlib.sha256((REPO_ROOT / "benchmarks/osworld/arms.py").read_
 MAX_USED_PLUS_RESERVE_PCT = 77.0
 BLOCK_6_PAIRS_RESERVE_PCT = 3.0
 PAIR_RESERVE_PCT = 0.5
-MAX_RELAUNCHES = 12
+MAX_RELAUNCHES = 24
 COOLDOWN_429_STEPS_S = (60, 120, 300)
 TREE_SUFFIX = "pkgfix3c"
 _LAST_RESET_AT: int | None = None
