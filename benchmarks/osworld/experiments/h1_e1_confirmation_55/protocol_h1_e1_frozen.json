@@ -1,0 +1,20 @@
+{
+  "protocol_id": "a0_clean_h1_e1_confirmation_55_v1",
+  "frozen_utc": "2026-12-01T03:55:00+00:00",
+  "status": "PRE-REGISTERED_OFFLINE_NOT_AUTHORIZED_TO_LAUNCH",
+  "last_run_deadline": "2026-12-10T23:59:00+01:00",
+  "launch_gate": "Pooled A+B no-harm point estimate >= -0.05 (-5 pp) AND explicit user launch approval.",
+  "arm_addendum_sha256": "2258340013c26fc89d00fb546e34cd6680d0177e479a02f440a8864ef68257e2",
+  "guest_image": "ghcr.io/longobucco/osworld-ab@sha256:5d319f5fe0f6c8cfa9b5563a061fd373bac8280f35f11ccbbf39ac043b32533e",
+  "suffix": "pkgfix3c",
+  "design": {
+    "n_tasks": 55,
+    "reps_per_task": 1,
+    "balance": "28 AB / 27 BA",
+    "account": "gpt1 (stop if used_pct + block_reserve > 77%)"
+  },
+  "endpoints": {
+    "primary": "Paired official pass-rate difference (A0-clean-H1 - A0-pkgfix3) and 95% CI on 55 E1 confirmation tasks.",
+    "secondary": "Paired tool-surface violation rate, complete-cost API-eq overhead, and Delta_FD."
+  }
+}
