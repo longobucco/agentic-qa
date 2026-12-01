@@ -95,15 +95,22 @@ def select_stratified_10() -> list[dict]:
     return selected
 
 
-def audit_active_sandboxes() -> tuple[int, list[str]]:
-    """Query Daytona API for any remaining active sandboxes."""
+def audit_sandboxes() -> tuple[int, set[str], list[str]]:
+    """Query Daytona API: return (running_count, all_ids, running_details)."""
     try:
         client = osw_sandbox._client()
         sbs = client.list()
-        active = [f"{s.id}:{getattr(s, 'state', '?')}" for s in sbs]
-        return len(active), active
+        all_ids = {s.id for s in sbs}
+        running = [
+            f"{s.id}:{getattr(s, 'state', '?')}"
+            for s in sbs
+            if "STARTED" in str(getattr(s, "state", "")).upper()
+            or "RUNNING" in str(getattr(s, "state", "")).upper()
+            or "STARTING" in str(getattr(s, "state", "")).upper()
+        ]
+        return len(running), all_ids, running
     except Exception as e:
-        return -1, [f"AUDIT_ERROR: {e}"]
+        return -1, set(), [f"AUDIT_ERROR: {e}"]
 
 
 def load_completed_ids() -> set[str]:
@@ -210,10 +217,10 @@ def main() -> int:
     print(f"[O3-PILOT] Image:  {config.IMAGE}")
     print(f"[O3-PILOT] Tasks:  {len(selected)} (already done: {len(done_ids)})")
 
-    pre_cnt, pre_list = audit_active_sandboxes()
-    print(f"[O3-PILOT] Pre-flight active sandboxes: {pre_cnt} {pre_list}")
-    if pre_cnt > 0:
-        print("[O3-PILOT] ERROR: residual sandboxes present before start; aborting.", file=sys.stderr)
+    pre_run_cnt, baseline_ids, pre_running = audit_sandboxes()
+    print(f"[O3-PILOT] Pre-flight running sandboxes: {pre_run_cnt} (historical stopped/archived={len(baseline_ids)}) {pre_running}")
+    if pre_run_cnt != 0:
+        print("[O3-PILOT] ERROR: running sandboxes present (or audit failed) before start; aborting.", file=sys.stderr)
         return 2
 
     records: list[dict] = []
@@ -273,7 +280,10 @@ def main() -> int:
             teardown_s = round(time.monotonic() - t_td0, 2)
 
         total_s = round(time.monotonic() - t_start, 2)
-        post_cnt, post_list = audit_active_sandboxes()
+        post_run_cnt, post_ids, post_running = audit_sandboxes()
+        leaked_ids = sorted(post_ids - baseline_ids) if post_run_cnt >= 0 else ["AUDIT_ERROR"]
+        post_cnt = post_run_cnt + len(leaked_ids) if post_run_cnt >= 0 else -1
+        post_list = post_running + [f"LEAKED:{lid}" for lid in leaked_ids]
         est_usd = round((total_s / 3600.0) * DAYTONA_HOURLY_USD, 5)
 
         rec = {
