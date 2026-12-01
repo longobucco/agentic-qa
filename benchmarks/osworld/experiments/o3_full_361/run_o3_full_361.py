@@ -440,6 +440,14 @@ def main() -> int:
         except Exception as e:
             err_msg = f"{type(e).__name__}: {e}"
             verdict = "HARNESS_EXCEPTION"
+            if "NameResolutionError" in err_msg or "Failed to resolve" in err_msg:
+                reason = f"NETWORK_DNS_OUTAGE: {err_msg[:120]}"
+                with state_lock:
+                    if not stop_reason_holder:
+                        stop_reason_holder.append(reason)
+                stop_event.set()
+                append_manifest({"event": "STOP_NETWORK_DNS", "utc": utc_now(), "reason": reason})
+                print(f"[O3-FULL] HARD STOP: {reason}", flush=True)
         finally:
             ex_prov.shutdown(wait=False)
             sb = holder.get("sb")
@@ -542,14 +550,16 @@ def main() -> int:
     final_running = list_running_sandbox_ids()
     stop_reason = stop_reason_holder[0] if stop_reason_holder else None
 
-    # Reload all latest task_done records (dedup by task_id keeping latest)
+    # Reload all latest task_done records (prefer COMPLETED over earlier ERROR)
     latest_by_id: dict[str, dict] = {}
     for line in MANIFEST_JSONL.read_text().splitlines():
         if not line.strip():
             continue
         r = json.loads(line)
         if r.get("event") == "task_done":
-            latest_by_id[r["task_id"]] = r
+            prev = latest_by_id.get(r["task_id"])
+            if prev is None or prev.get("status") != "COMPLETED" or r.get("status") == "COMPLETED":
+                latest_by_id[r["task_id"]] = r
     all_records = list(latest_by_id.values())
 
     write_report(all_records, wall_elapsed, final_running, stop_reason)
