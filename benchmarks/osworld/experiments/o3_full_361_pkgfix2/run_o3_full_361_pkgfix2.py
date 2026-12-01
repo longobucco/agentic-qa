@@ -340,8 +340,12 @@ def main() -> int:
 
     pre_running = list_running_sandbox_ids()
     print(f"[O3-FULL] Pre-flight running sandboxes: {len(pre_running)} {pre_running}", flush=True)
-    if len(pre_running) > 0:
-        print("[O3-FULL] ERROR: running sandboxes exist before start; aborting.", file=sys.stderr)
+    if len(pre_running) > MAX_LEAKED_ACTIVE_ALLOWED:
+        print(
+            f"[O3-FULL] ERROR: {len(pre_running)} running sandboxes exist before start "
+            f"(> {MAX_LEAKED_ACTIVE_ALLOWED} allowed for co-running Block B); aborting.",
+            file=sys.stderr,
+        )
         return 2
 
     manifest_lock = threading.Lock()
