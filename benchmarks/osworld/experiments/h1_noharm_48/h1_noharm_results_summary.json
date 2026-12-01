@@ -1,0 +1,75 @@
+{
+  "operational": {
+    "pairs_completed": 46,
+    "pairs_valid": 46,
+    "excluded_incomplete_pairs": [
+      27,
+      37
+    ],
+    "episodes_executed": 101,
+    "relaunches": 6,
+    "total_429": 3,
+    "per_arm": {
+      "A0-pkgfix3": {
+        "episodes": 50,
+        "relaunches": 3,
+        "count_429": 2,
+        "wall_s_mean": 284.4,
+        "wall_s_median": 186.4
+      },
+      "A0-clean-H1": {
+        "episodes": 51,
+        "relaunches": 3,
+        "count_429": 1,
+        "wall_s_mean": 254.5,
+        "wall_s_median": 192.3
+      }
+    },
+    "harness_dirty_count": 0,
+    "wall_s_mean": 269.3,
+    "active_hours": 7.55,
+    "api_eq_complete_cost_pairs": 46,
+    "api_eq_sum_A0_usd": 36.167,
+    "api_eq_sum_H1_usd": 32.637,
+    "api_eq_overhead_pct": -9.76,
+    "contamination_hits": [
+      {
+        "pair_index": 6,
+        "task_id": "236833a3",
+        "arm": "A0-pkgfix3",
+        "adjudication": "FALSE_POSITIVE_PROSE_IN_TYPE_AMENDMENT_1"
+      }
+    ]
+  },
+  "no_harm_pass_rate": {
+    "n_valid": 46,
+    "a0_pass": 38,
+    "h1_pass": 39,
+    "b_recoveries": 1,
+    "c_regressions": 0,
+    "net": 1,
+    "delta": 0.0217,
+    "ci95_delta": [
+      -0.0204,
+      0.0639
+    ],
+    "mcnemar_p_two_sided": 1.0
+  },
+  "sensitivity_no_relaunch_pairs": {
+    "note": "Sensitivity on pairs with zero relaunches; carries selection-bias risk toward shorter episodes.",
+    "n_valid": 42,
+    "b_recoveries": 1,
+    "c_regressions": 0,
+    "net": 1,
+    "delta": 0.0238,
+    "mcnemar_p_two_sided": 1.0
+  },
+  "tool_surface_violations": {
+    "n_valid": 46,
+    "a0_violations": 0,
+    "h1_violations": 0,
+    "b_prevented": 0,
+    "c_induced": 0,
+    "mcnemar_p_two_sided": 1.0
+  }
+}
