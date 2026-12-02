@@ -21,3 +21,8 @@
 ## Updated Weekly Quota Window
 - `gpt1` (`chain1`, `prolite`) automatically reset at `2026-12-02T04:48:17Z` (`05:48 CET`).
 - **New weekly reset**: **`2026-12-09T04:45:44Z`** (**`2026-12-09 05:45 CET`**).
+
+## Additional Standing-Rule Adjudication Logged (Pre-Outcome)
+- **Experiment / Pair / Arm**: E1 (`h1_e1_confirmation_55`), Pair `28`, `3e3fc409-bff3-4905-bf16-c968eee3f807`, `A0-pkgfix3` (`run_slot = 1`, `2026-12-02T10:41:57Z`).
+- **Matched token**: `gold` in `tool_audit.json`, `call[70]`, `batch[3]`, `action: "type"` (same IMDB Top 30 Excel movie descriptions); **`0` appearances in non-`type` actions**.
+- **Adjudication**: **FALSE POSITIVE** under the Standing Type-Batch Rule (`48f45af`), symmetric with Pair 28 `A0-clean-H1`. Pair 28 `A0-pkgfix3` remains valid; resuming `--start-pair 28 --end-pair 55` in untouched worktree `0f2dd5d`.
