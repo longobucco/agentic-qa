@@ -1,0 +1,39 @@
+{
+  "generated_utc": "2026-12-02T03:57:45.462810+00:00",
+  "image": "ghcr.io/longobucco/osworld-ab@sha256:d44d8858ae60adcc81db7d4c2241f0c8b2c910ee1a25479856b092169967c33b",
+  "system_name": "agent_computer_nullagent_official",
+  "tasks_completed": 361,
+  "verdicts": {
+    "FAILURE": 342,
+    "EVAL_ERROR": 11,
+    "SUCCESS": 7,
+    "ENVIRONMENT_ERROR": 1
+  },
+  "null_success_count": 7,
+  "null_success_task_ids": [
+    "28cc3b7e-b194-4bc9-8353-d04c0f4d56d2",
+    "3299584d-8f11-4457-bf4c-ce98f7600250",
+    "4d117223-a354-47fb-8b45-62ab1390a95f",
+    "93eabf48-6a27-4cb6-b963-7d5fe1e0d3a9",
+    "99146c54-4f37-4ab8-9327-5f3291665e1e",
+    "b6781586-6346-41cd-935a-a6b1487918fc",
+    "ef9d12bd-bcee-4ba0-a40e-918400f43ddf"
+  ],
+  "infeasible_count": 27,
+  "infeasible_verdicts": {
+    "FAILURE": 27
+  },
+  "non_standard_verdict_count": 12,
+  "cleanup_absent_deleted": 361,
+  "cleanup_retried_gt1": 32,
+  "cleanup_leaked_count": 0,
+  "final_running_sandboxes": [
+    "4bb52dc2-7cc1-439f-bbfc-e9482637f8fd"
+  ],
+  "stop_reason": null,
+  "wall_elapsed_seconds": 20611.1,
+  "total_vm_hours": 11.441,
+  "estimated_daytona_usd": 3.795,
+  "mean_task_seconds": 114.1,
+  "median_task_seconds": 109.11
+}
