@@ -1,0 +1,1 @@
+49c221e92db67acdd392562c03772bcca21bdd77fbf18bca415567927619bcd8  benchmarks/osworld/experiments/h1_e1_confirmation_55/ADJUDICATION_RULE_TYPE_BATCH.md
