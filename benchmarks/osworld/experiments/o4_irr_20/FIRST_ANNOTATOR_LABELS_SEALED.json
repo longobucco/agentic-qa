@@ -1,0 +1,188 @@
+{
+  "WARNING": "DO NOT OPEN BEFORE COMPLETING O4_ANNOTATION_FORM.csv (BOTH VERSION A AND VERSION B)",
+  "generated_utc": "2026-12-02T22:59:02.608330+00:00",
+  "seed": 20261202,
+  "source_dossier": "benchmarks/osworld/campaign_analysis/astra_ledger.json",
+  "labels": [
+    {
+      "case_id": "O4-01",
+      "task_id": "acb0f96b-e27c-44d8-b55f-7cb76609dfcd",
+      "app": "os",
+      "first_annotator_category": "task",
+      "first_annotator_raw_kind": "SPEC-ambiguity",
+      "first_annotator_certainty": "certain (log diff)",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/acb0f96b-e27c-44d8-b55f-7cb76609dfcd/run_1"
+    },
+    {
+      "case_id": "O4-02",
+      "task_id": "02ce9a50-7af2-47ed-8596-af0c230501f8",
+      "app": "libreoffice_writer",
+      "first_annotator_category": "ambiente",
+      "first_annotator_raw_kind": "ENV-fidelity (terminal prompt) + AGENT-extra-content",
+      "first_annotator_certainty": "partial: final screen read; the saved ls.png and the gold text not compared",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/02ce9a50-7af2-47ed-8596-af0c230501f8/run_1"
+    },
+    {
+      "case_id": "O4-03",
+      "task_id": "0d8b7de3-e8de-4d86-b9fd-dd2dce58a217",
+      "app": "chrome",
+      "first_annotator_category": "ambiente",
+      "first_annotator_raw_kind": "ENV-site-blocked",
+      "first_annotator_certainty": "certain (agent report + same on Sonnet; screenshot not re-viewed)",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3d_official/0d8b7de3-e8de-4d86-b9fd-dd2dce58a217/run_1"
+    },
+    {
+      "case_id": "O4-04",
+      "task_id": "ea98c5d7-3cf9-4f9b-8ad3-366b58e0fcae",
+      "app": "vscode",
+      "first_annotator_category": "ambiente",
+      "first_annotator_raw_kind": "INFRA (no verdict) + ENV-old-infra",
+      "first_annotator_certainty": "certain for Astra (no run); defect from Sonnet",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/ea98c5d7-3cf9-4f9b-8ad3-366b58e0fcae/run_2"
+    },
+    {
+      "case_id": "O4-05",
+      "task_id": "6ed0a554-cbee-4b44-84ea-fd6c042f4fe1",
+      "app": "vscode",
+      "first_annotator_category": "agente",
+      "first_annotator_raw_kind": "AGENT-error (folder order)",
+      "first_annotator_certainty": "certain (workspace file read for 4 runs)",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/6ed0a554-cbee-4b44-84ea-fd6c042f4fe1/run_2"
+    },
+    {
+      "case_id": "O4-06",
+      "task_id": "3a7c8185-25c1-4941-bd7b-96e823c9f21f",
+      "app": "libreoffice_calc",
+      "first_annotator_category": "agente",
+      "first_annotator_raw_kind": "AGENT-error (chart not in saved file)",
+      "first_annotator_certainty": "certain (chart count in saved file); why lost not isolated",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_official/3a7c8185-25c1-4941-bd7b-96e823c9f21f/run_1"
+    },
+    {
+      "case_id": "O4-07",
+      "task_id": "59155008-fe71-45ec-8a8f-dc35497b6aa8",
+      "app": "chrome",
+      "first_annotator_category": "task",
+      "first_annotator_raw_kind": "AGENT-spec-ambiguity",
+      "first_annotator_certainty": "certain (0 actions, checker config)",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/59155008-fe71-45ec-8a8f-dc35497b6aa8/run_1"
+    },
+    {
+      "case_id": "O4-08",
+      "task_id": "fc6d8143-9452-4171-9459-7f515143419a",
+      "app": "chrome",
+      "first_annotator_category": "evaluator",
+      "first_annotator_raw_kind": "CHECKER-brittle-live-site + HARNESS-rule",
+      "first_annotator_certainty": "certain for rule; checker mechanism from task config (not re-read)",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/fc6d8143-9452-4171-9459-7f515143419a/run_1"
+    },
+    {
+      "case_id": "O4-09",
+      "task_id": "5812b315-e7bd-4265-b51f-863c02174c28",
+      "app": "os",
+      "first_annotator_category": "agente",
+      "first_annotator_raw_kind": "AGENT-error / CHECKER-literal",
+      "first_annotator_certainty": "certain (checker conditions from task config, agent design in transcript)",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/5812b315-e7bd-4265-b51f-863c02174c28/run_1"
+    },
+    {
+      "case_id": "O4-10",
+      "task_id": "358aa0a7-6677-453f-ae35-e440f004c31e",
+      "app": "libreoffice_impress",
+      "first_annotator_category": "task",
+      "first_annotator_raw_kind": "AGENT-spec-ambiguity",
+      "first_annotator_certainty": "certain (0 steps)",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/358aa0a7-6677-453f-ae35-e440f004c31e/run_2"
+    },
+    {
+      "case_id": "O4-11",
+      "task_id": "9ec204e4-f0a3-42f8-8458-b772a6797cab",
+      "app": "libreoffice_impress",
+      "first_annotator_category": "agente",
+      "first_annotator_raw_kind": "AGENT-error",
+      "first_annotator_certainty": "certain that output differs; exact order not extracted",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/9ec204e4-f0a3-42f8-8458-b772a6797cab/run_1"
+    },
+    {
+      "case_id": "O4-12",
+      "task_id": "215dfd39-f493-4bc3-a027-8a97d72c61bf",
+      "app": "vlc",
+      "first_annotator_category": "ambiente",
+      "first_annotator_raw_kind": "ENV-old-infra (black desktop)",
+      "first_annotator_certainty": "certain",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/215dfd39-f493-4bc3-a027-8a97d72c61bf/run_1"
+    },
+    {
+      "case_id": "O4-13",
+      "task_id": "d52d6308-ec58-42b7-a2c9-de80e4837b2b",
+      "app": "gimp",
+      "first_annotator_category": "ambiente",
+      "first_annotator_raw_kind": "INFRA/checker-persistence (suspected)",
+      "first_annotator_certainty": "behaviour certain; cause suspected",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/d52d6308-ec58-42b7-a2c9-de80e4837b2b/run_1"
+    },
+    {
+      "case_id": "O4-14",
+      "task_id": "986fc832-6af2-417c-8845-9272b3a1528b",
+      "app": "libreoffice_impress",
+      "first_annotator_category": "evaluator",
+      "first_annotator_raw_kind": "CHECKER-strict (run structure)",
+      "first_annotator_certainty": "certain (pptx run structure read from agent and gold files)",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/986fc832-6af2-417c-8845-9272b3a1528b/run_4"
+    },
+    {
+      "case_id": "O4-15",
+      "task_id": "f0b971a1-6831-4b9b-a50e-22a6e47f45ba",
+      "app": "chrome",
+      "first_annotator_category": "evaluator",
+      "first_annotator_raw_kind": "CHECKER-strict (URL pattern, inferred)",
+      "first_annotator_certainty": "certain for the URL difference; checker pattern inferred",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_a0cleanh1_official/f0b971a1-6831-4b9b-a50e-22a6e47f45ba/run_1"
+    },
+    {
+      "case_id": "O4-16",
+      "task_id": "455d3c66-7dc6-4537-a39a-36d3e9119df7",
+      "app": "libreoffice_impress",
+      "first_annotator_category": "ambiente",
+      "first_annotator_raw_kind": "ENV-fidelity (suspected) / CHECKER-strict",
+      "first_annotator_certainty": "certain for size mismatch; DPI mechanism suspected",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_official/455d3c66-7dc6-4537-a39a-36d3e9119df7/run_1"
+    },
+    {
+      "case_id": "O4-17",
+      "task_id": "3b27600c-3668-4abd-8f84-7bcdebbccbdb",
+      "app": "libreoffice_impress",
+      "first_annotator_category": "agente",
+      "first_annotator_raw_kind": "AGENT-error (wrong shade of blue)",
+      "first_annotator_certainty": "certain (colour values read from the saved pptx)",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/3b27600c-3668-4abd-8f84-7bcdebbccbdb/run_2"
+    },
+    {
+      "case_id": "O4-18",
+      "task_id": "b7895e80-f4d1-4648-bee0-4eb45a6f1fa8",
+      "app": "chrome",
+      "first_annotator_category": "evaluator",
+      "first_annotator_raw_kind": "CHECKER-brittle-live-site + HARNESS-rule",
+      "first_annotator_certainty": "state verified by screenshot; mechanism inferred",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/b7895e80-f4d1-4648-bee0-4eb45a6f1fa8/run_1"
+    },
+    {
+      "case_id": "O4-19",
+      "task_id": "99146c54-4f37-4ab8-9327-5f3291665e1e",
+      "app": "chrome",
+      "first_annotator_category": "agente",
+      "first_annotator_raw_kind": "AGENT-judgement/give-up",
+      "first_annotator_certainty": "certain (final messages; passing runs use the setting)",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_specanchor_official/99146c54-4f37-4ab8-9327-5f3291665e1e/run_1"
+    },
+    {
+      "case_id": "O4-20",
+      "task_id": "0a211154-fda0-48d0-9274-eaac4ce5486d",
+      "app": "libreoffice_impress",
+      "first_annotator_category": "evaluator",
+      "first_annotator_raw_kind": "CHECKER-strict (apostrophe) / gold quirk",
+      "first_annotator_certainty": "certain for backgrounds and the apostrophe (pptx read); the gold's slide 4 text not explained",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/0a211154-fda0-48d0-9274-eaac4ce5486d/run_1"
+    }
+  ]
+}

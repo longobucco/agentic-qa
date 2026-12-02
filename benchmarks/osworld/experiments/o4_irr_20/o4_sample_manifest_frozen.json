@@ -1,0 +1,143 @@
+{
+  "generated_utc": "2026-12-02T22:59:02.608330+00:00",
+  "seed": 20261202,
+  "n_cases": 20,
+  "stratum_quotas_hidden_in_form": {
+    "agente": 6,
+    "ambiente": 6,
+    "evaluator": 5,
+    "task": 3
+  },
+  "app_counts": {
+    "os": 2,
+    "libreoffice_writer": 1,
+    "chrome": 6,
+    "vscode": 2,
+    "libreoffice_calc": 1,
+    "libreoffice_impress": 6,
+    "vlc": 1,
+    "gimp": 1
+  },
+  "cases": [
+    {
+      "case_id": "O4-01",
+      "task_id": "acb0f96b-e27c-44d8-b55f-7cb76609dfcd",
+      "app": "os",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/acb0f96b-e27c-44d8-b55f-7cb76609dfcd/run_1"
+    },
+    {
+      "case_id": "O4-02",
+      "task_id": "02ce9a50-7af2-47ed-8596-af0c230501f8",
+      "app": "libreoffice_writer",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/02ce9a50-7af2-47ed-8596-af0c230501f8/run_1"
+    },
+    {
+      "case_id": "O4-03",
+      "task_id": "0d8b7de3-e8de-4d86-b9fd-dd2dce58a217",
+      "app": "chrome",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3d_official/0d8b7de3-e8de-4d86-b9fd-dd2dce58a217/run_1"
+    },
+    {
+      "case_id": "O4-04",
+      "task_id": "ea98c5d7-3cf9-4f9b-8ad3-366b58e0fcae",
+      "app": "vscode",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/ea98c5d7-3cf9-4f9b-8ad3-366b58e0fcae/run_2"
+    },
+    {
+      "case_id": "O4-05",
+      "task_id": "6ed0a554-cbee-4b44-84ea-fd6c042f4fe1",
+      "app": "vscode",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/6ed0a554-cbee-4b44-84ea-fd6c042f4fe1/run_2"
+    },
+    {
+      "case_id": "O4-06",
+      "task_id": "3a7c8185-25c1-4941-bd7b-96e823c9f21f",
+      "app": "libreoffice_calc",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_official/3a7c8185-25c1-4941-bd7b-96e823c9f21f/run_1"
+    },
+    {
+      "case_id": "O4-07",
+      "task_id": "59155008-fe71-45ec-8a8f-dc35497b6aa8",
+      "app": "chrome",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/59155008-fe71-45ec-8a8f-dc35497b6aa8/run_1"
+    },
+    {
+      "case_id": "O4-08",
+      "task_id": "fc6d8143-9452-4171-9459-7f515143419a",
+      "app": "chrome",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/fc6d8143-9452-4171-9459-7f515143419a/run_1"
+    },
+    {
+      "case_id": "O4-09",
+      "task_id": "5812b315-e7bd-4265-b51f-863c02174c28",
+      "app": "os",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/5812b315-e7bd-4265-b51f-863c02174c28/run_1"
+    },
+    {
+      "case_id": "O4-10",
+      "task_id": "358aa0a7-6677-453f-ae35-e440f004c31e",
+      "app": "libreoffice_impress",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/358aa0a7-6677-453f-ae35-e440f004c31e/run_2"
+    },
+    {
+      "case_id": "O4-11",
+      "task_id": "9ec204e4-f0a3-42f8-8458-b772a6797cab",
+      "app": "libreoffice_impress",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/9ec204e4-f0a3-42f8-8458-b772a6797cab/run_1"
+    },
+    {
+      "case_id": "O4-12",
+      "task_id": "215dfd39-f493-4bc3-a027-8a97d72c61bf",
+      "app": "vlc",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/215dfd39-f493-4bc3-a027-8a97d72c61bf/run_1"
+    },
+    {
+      "case_id": "O4-13",
+      "task_id": "d52d6308-ec58-42b7-a2c9-de80e4837b2b",
+      "app": "gimp",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/d52d6308-ec58-42b7-a2c9-de80e4837b2b/run_1"
+    },
+    {
+      "case_id": "O4-14",
+      "task_id": "986fc832-6af2-417c-8845-9272b3a1528b",
+      "app": "libreoffice_impress",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/986fc832-6af2-417c-8845-9272b3a1528b/run_4"
+    },
+    {
+      "case_id": "O4-15",
+      "task_id": "f0b971a1-6831-4b9b-a50e-22a6e47f45ba",
+      "app": "chrome",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_a0cleanh1_official/f0b971a1-6831-4b9b-a50e-22a6e47f45ba/run_1"
+    },
+    {
+      "case_id": "O4-16",
+      "task_id": "455d3c66-7dc6-4537-a39a-36d3e9119df7",
+      "app": "libreoffice_impress",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_official/455d3c66-7dc6-4537-a39a-36d3e9119df7/run_1"
+    },
+    {
+      "case_id": "O4-17",
+      "task_id": "3b27600c-3668-4abd-8f84-7bcdebbccbdb",
+      "app": "libreoffice_impress",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/3b27600c-3668-4abd-8f84-7bcdebbccbdb/run_2"
+    },
+    {
+      "case_id": "O4-18",
+      "task_id": "b7895e80-f4d1-4648-bee0-4eb45a6f1fa8",
+      "app": "chrome",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3c_official/b7895e80-f4d1-4648-bee0-4eb45a6f1fa8/run_1"
+    },
+    {
+      "case_id": "O4-19",
+      "task_id": "99146c54-4f37-4ab8-9327-5f3291665e1e",
+      "app": "chrome",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_pkgfix3pilot_specanchor_official/99146c54-4f37-4ab8-9327-5f3291665e1e/run_1"
+    },
+    {
+      "case_id": "O4-20",
+      "task_id": "0a211154-fda0-48d0-9274-eaac4ce5486d",
+      "app": "libreoffice_impress",
+      "run_dir": "benchmarks/osworld/results/agent_computer_gpt6astra_max_codex01534_protocol361img3_official/0a211154-fda0-48d0-9274-eaac4ce5486d/run_1"
+    }
+  ]
+}
