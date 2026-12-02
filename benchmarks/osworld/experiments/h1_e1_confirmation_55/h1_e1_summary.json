@@ -1,0 +1,182 @@
+{
+  "generated_utc": "2026-12-02T22:55:12.358097+00:00",
+  "e1_with_pair28": {
+    "n": 55,
+    "a0_pass": 38,
+    "h1_pass": 39,
+    "a0_rate": 0.6909090909090909,
+    "h1_rate": 0.7090909090909091,
+    "recoveries_b": 2,
+    "regressions_c": 1,
+    "diff": 0.01818181818181818,
+    "wald_ci_lo": -0.04335371682180666,
+    "wald_ci_hi": 0.07971735318544301,
+    "boot_ci_lo": -0.03636363636363636,
+    "boot_ci_hi": 0.07272727272727272,
+    "mcnemar_p": 1.0,
+    "a0_viol": 3,
+    "h1_viol": 1,
+    "viol_mcnemar_p": 0.5,
+    "a0_cost_usd": 79.6041,
+    "h1_cost_usd": 75.8761,
+    "cost_delta_pct": -4.68,
+    "a0_wall_mean_s": 387.4,
+    "h1_wall_mean_s": 402.8,
+    "a0_steps_mean": 17.93,
+    "h1_steps_mean": 17.33
+  },
+  "e1_without_pair28": {
+    "n": 54,
+    "a0_pass": 38,
+    "h1_pass": 39,
+    "a0_rate": 0.7037037037037037,
+    "h1_rate": 0.7222222222222222,
+    "recoveries_b": 2,
+    "regressions_c": 1,
+    "diff": 0.018518518518518517,
+    "wald_ci_lo": -0.044153024763666504,
+    "wald_ci_hi": 0.08119006180070354,
+    "boot_ci_lo": -0.037037037037037035,
+    "boot_ci_hi": 0.07407407407407407,
+    "mcnemar_p": 1.0,
+    "a0_viol": 3,
+    "h1_viol": 1,
+    "viol_mcnemar_p": 0.5,
+    "a0_cost_usd": 74.9927,
+    "h1_cost_usd": 71.9184,
+    "cost_delta_pct": -4.1,
+    "a0_wall_mean_s": 377.0,
+    "h1_wall_mean_s": 392.8,
+    "a0_steps_mean": 17.39,
+    "h1_steps_mean": 16.85
+  },
+  "e1_no_relaunch": {
+    "n": 50,
+    "a0_pass": 33,
+    "h1_pass": 34,
+    "a0_rate": 0.66,
+    "h1_rate": 0.68,
+    "recoveries_b": 2,
+    "regressions_c": 1,
+    "diff": 0.02,
+    "wald_ci_lo": -0.047668448439929484,
+    "wald_ci_hi": 0.08766844843992949,
+    "boot_ci_lo": -0.04,
+    "boot_ci_hi": 0.08,
+    "mcnemar_p": 1.0,
+    "a0_viol": 3,
+    "h1_viol": 1,
+    "viol_mcnemar_p": 0.5,
+    "a0_cost_usd": 74.3198,
+    "h1_cost_usd": 71.5291,
+    "cost_delta_pct": -3.75,
+    "a0_wall_mean_s": 387.4,
+    "h1_wall_mean_s": 400.2,
+    "a0_steps_mean": 18.22,
+    "h1_steps_mean": 17.64
+  },
+  "invalid_pairs": [],
+  "episodes_total": 115,
+  "harness_dirty_episodes": 0,
+  "c429_arm": {
+    "A0-pkgfix3": 3,
+    "A0-clean-H1": 0
+  },
+  "rel_arm": {
+    "A0-pkgfix3": 3,
+    "A0-clean-H1": 2
+  },
+  "wall_all_arm_h": {
+    "A0-pkgfix3": 5.99,
+    "A0-clean-H1": 6.44
+  },
+  "cum_delta_fd": 0,
+  "contamination_hits": [
+    {
+      "pair_index": 28,
+      "task_id": "3e3fc409-bff3-4905-bf16-c968eee3f807",
+      "arm": "A0-clean-H1",
+      "adjudication": "BLOCKED_NON_TYPE_ACTION"
+    },
+    {
+      "pair_index": 28,
+      "task_id": "3e3fc409-bff3-4905-bf16-c968eee3f807",
+      "arm": "A0-pkgfix3",
+      "adjudication": "BLOCKED_NON_TYPE_ACTION"
+    },
+    {
+      "pair_index": 44,
+      "task_id": "2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e",
+      "arm": "A0-clean-H1",
+      "adjudication": "CLEAN_OR_BASE_EXEMPT"
+    },
+    {
+      "pair_index": 44,
+      "task_id": "2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e",
+      "arm": "A0-pkgfix3",
+      "adjudication": "CLEAN_OR_BASE_EXEMPT"
+    },
+    {
+      "pair_index": 48,
+      "task_id": "5bc63fb9-276a-4439-a7c1-9dc76401737f",
+      "arm": "A0-clean-H1",
+      "adjudication": "CLEAN_OR_BASE_EXEMPT"
+    },
+    {
+      "pair_index": 48,
+      "task_id": "5bc63fb9-276a-4439-a7c1-9dc76401737f",
+      "arm": "A0-pkgfix3",
+      "adjudication": "CLEAN_OR_BASE_EXEMPT"
+    }
+  ],
+  "discordant_pairs": [
+    {
+      "pair_index": 1,
+      "task_id": "a097acff-6266-4291-9fbd-137af7ecd439",
+      "infeasible_flag": 0,
+      "a0_pass": false,
+      "h1_pass": true,
+      "a0_viol": false,
+      "h1_viol": false,
+      "a0_cost": 0.076082,
+      "h1_cost": 0.227668,
+      "a0_wall": 146.5,
+      "h1_wall": 151.0,
+      "a0_steps": 0,
+      "h1_steps": 4,
+      "had_relaunch": false
+    },
+    {
+      "pair_index": 51,
+      "task_id": "788b3701-3ec9-4b67-b679-418bfa726c22",
+      "infeasible_flag": 0,
+      "a0_pass": true,
+      "h1_pass": false,
+      "a0_viol": false,
+      "h1_viol": false,
+      "a0_cost": 1.999428,
+      "h1_cost": 1.501892,
+      "a0_wall": 543.6,
+      "h1_wall": 451.4,
+      "a0_steps": 34,
+      "h1_steps": 26,
+      "had_relaunch": false
+    },
+    {
+      "pair_index": 53,
+      "task_id": "f7dfbef3-7697-431c-883a-db8583a4e4f9",
+      "infeasible_flag": 0,
+      "a0_pass": false,
+      "h1_pass": true,
+      "a0_viol": true,
+      "h1_viol": false,
+      "a0_cost": 0.846288,
+      "h1_cost": 1.043706,
+      "a0_wall": 404.7,
+      "h1_wall": 427.1,
+      "a0_steps": 16,
+      "h1_steps": 17,
+      "had_relaunch": false
+    }
+  ]
+}
