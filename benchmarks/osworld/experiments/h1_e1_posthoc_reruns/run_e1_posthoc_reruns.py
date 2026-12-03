@@ -101,29 +101,18 @@ def run_one(rep_idx: int, arm_label: str, slot_num: int, is_relaunch: bool) -> t
 
     env = os.environ.copy()
     env["CODEX_HOME"] = str(CODEX_HOME)
-    env["OSW_AGENT_RUNTIME"] = "codex_cli"
-    env["OSW_MODEL"] = "gpt-6-astra"
-    env["OSW_REASONING_EFFORT"] = "max"
-    env["OSW_SYSTEM_SUFFIX"] = TREE_SUFFIX
-    env["OSW_IMAGE"] = EXPECTED_IMAGE
-    env["OSW_TASK_TIMEOUT"] = "14400"
-    env["OSW_MAX_STEPS"] = "100"
-    if is_h1:
-        env["OSW_ARM"] = "a0_clean_h1"
-    else:
-        env.pop("OSW_ARM", None)
+    env["OSW_ASTRA_SYSTEM_SUFFIX"] = TREE_SUFFIX
+    env["OSW_ASTRA_ARM"] = "a0_clean_h1" if is_h1 else ""
 
     cmd = [
-        str(WORKTREE_ROOT / ".venv/bin/python3"),
+        str(WORKTREE_ROOT / ".venv/bin/python"),
         "-m",
         "benchmarks.osworld.run",
-        "--runner",
+        "--system",
         sys_name,
-        "--task-id",
+        "--ids",
         TASK_ID,
         "--runs",
-        "1",
-        "--run-number",
         str(slot_num),
     ]
     t0 = time.monotonic()
