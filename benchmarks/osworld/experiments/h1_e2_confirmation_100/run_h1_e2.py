@@ -279,7 +279,7 @@ def run_single_episode(pair_index: int, task_id: str, arm_label: str, run_slot: 
 
 def run_e1(start_pair: int, end_pair: int) -> int:
     sched = json.loads(SCHEDULE_PATH.read_text(encoding="utf-8"))
-    pairs = sched["pairs"]
+    pairs = sched["pairs"] if isinstance(sched, dict) else sched
     assert len(pairs) == 55
 
     done_pairs: set[int] = set()
