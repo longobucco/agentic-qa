@@ -1,0 +1,11 @@
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "rep1_A0-pkgfix3", "utc": "2026-12-03T02:24:42.339847+00:00", "account": "gpt1", "used_pct": 16, "residual_pct": 84.0, "reset_at": 1796791544}
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "rep1_A0-clean-H1", "utc": "2026-12-03T02:30:32.547727+00:00", "account": "gpt1", "used_pct": 16, "residual_pct": 84.0, "reset_at": 1796791544}
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "rep2_A0-clean-H1", "utc": "2026-12-03T02:38:38.730340+00:00", "account": "gpt1", "used_pct": 16, "residual_pct": 84.0, "reset_at": 1796791544}
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "rep2_A0-pkgfix3", "utc": "2026-12-03T02:52:05.453092+00:00", "account": "gpt1", "used_pct": 17, "residual_pct": 83.0, "reset_at": 1796791544}
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "rep3_A0-pkgfix3", "utc": "2026-12-03T02:59:32.837675+00:00", "account": "gpt1", "used_pct": 17, "residual_pct": 83.0, "reset_at": 1796791544}
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "rep3_A0-clean-H1", "utc": "2026-12-03T03:08:23.272782+00:00", "account": "gpt1", "used_pct": 18, "residual_pct": 82.0, "reset_at": 1796791544}
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "rep4_A0-clean-H1", "utc": "2026-12-03T03:17:32.743009+00:00", "account": "gpt1", "used_pct": 18, "residual_pct": 82.0, "reset_at": 1796791544}
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "rep4_A0-pkgfix3", "utc": "2026-12-03T03:25:32.196439+00:00", "account": "gpt1", "used_pct": 18, "residual_pct": 82.0, "reset_at": 1796791544}
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "rep5_A0-pkgfix3", "utc": "2026-12-03T03:33:04.702142+00:00", "account": "gpt1", "used_pct": 19, "residual_pct": 81.0, "reset_at": 1796791544}
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "rep5_A0-clean-H1", "utc": "2026-12-03T03:44:05.089598+00:00", "account": "gpt1", "used_pct": 19, "residual_pct": 81.0, "reset_at": 1796791544}
+{"event": "quota_probe", "posthoc_exploratory": true, "context": "posthoc_end", "utc": "2026-12-03T03:51:29.195230+00:00", "account": "gpt1", "used_pct": 19, "residual_pct": 81.0, "reset_at": 1796791544}

@@ -1,0 +1,34 @@
+{
+  "posthoc_exploratory": true,
+  "generated_utc": "2026-12-03T03:51:29.196320+00:00",
+  "task_id": "788b3701-3ec9-4b67-b679-418bfa726c22",
+  "note": "STRICTLY EXPLORATORY POST-HOC: does NOT replace or modify primary E1 (55/55) outcome.",
+  "results": {
+    "A0-pkgfix3": [
+      "SUCCESS",
+      "FAILURE",
+      "SUCCESS",
+      "FAILURE",
+      "FAILURE"
+    ],
+    "A0-clean-H1": [
+      "SUCCESS",
+      "SUCCESS",
+      "SUCCESS",
+      "SUCCESS",
+      "SUCCESS"
+    ]
+  },
+  "a0_pass": 2,
+  "h1_pass": 5,
+  "end_quota": {
+    "event": "quota_probe",
+    "posthoc_exploratory": true,
+    "context": "posthoc_end",
+    "utc": "2026-12-03T03:51:29.195230+00:00",
+    "account": "gpt1",
+    "used_pct": 19,
+    "residual_pct": 81.0,
+    "reset_at": 1796791544
+  }
+}
