@@ -1,6 +1,6 @@
 # A0-clean-H1 Confirmatory E1 Report (Separate from Pooled A+B No-Harm)
 
-- **Generated (UTC)**: `2026-12-02T22:55:12.358097+00:00`
+- **Generated (UTC)**: `2026-12-03T00:47:31.679218+00:00`
 - **Scope**: Separate confirmatory evaluation on the `55`-task E1 split (`h1_e1_confirmation_55`, `0f2dd5d` isolated worktree). Primary non-inferiority remains the pooled A+B analysis (`n = 106/108`).
 - **Integrity**: `harness_dirty = 0/115`, `cum_delta_fd = 0`, weekly `gpt1` reset window `2026-12-09 05:45 CET`.
 
