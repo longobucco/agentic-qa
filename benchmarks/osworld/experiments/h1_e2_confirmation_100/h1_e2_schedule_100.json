@@ -1,0 +1,1202 @@
+[
+  {
+    "pair_index": 1,
+    "block_index": 1,
+    "task_id": "08aced46-45a2-48d7-993b-ed3fb5b32302",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 2,
+    "block_index": 1,
+    "task_id": "6f81754e-285d-4ce0-b59e-af7edb02d108",
+    "app": "libreoffice_writer",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 3,
+    "block_index": 1,
+    "task_id": "937087b6-f668-4ba6-9110-60682ee33441",
+    "app": "vlc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 4,
+    "block_index": 1,
+    "task_id": "9cf05d24-6bd9-4dae-8967-f67d88f5d38a",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 5,
+    "block_index": 1,
+    "task_id": "5ca86c6f-f317-49d8-b6a7-b527541caae8",
+    "app": "gimp",
+    "infeasible_flag": 1,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 6,
+    "block_index": 1,
+    "task_id": "82e3c869-49f6-4305-a7ce-f3e64a0618e7",
+    "app": "multiapps",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 7,
+    "block_index": 1,
+    "task_id": "5990457f-2adb-467b-a4af-5c857c92d762",
+    "app": "chrome",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 8,
+    "block_index": 1,
+    "task_id": "5cfb9197-e72b-454b-900e-c06b0c802b40",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 9,
+    "block_index": 1,
+    "task_id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+    "app": "libreoffice_writer",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 10,
+    "block_index": 1,
+    "task_id": "12382c62-0cd1-4bf2-bdc8-1d20bf9b2371",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 11,
+    "block_index": 1,
+    "task_id": "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 12,
+    "block_index": 1,
+    "task_id": "045bf3ff-9077-4b86-b483-a1040a949cff",
+    "app": "gimp",
+    "infeasible_flag": 1,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 13,
+    "block_index": 1,
+    "task_id": "bf4e9888-f10f-47af-8dba-76413038b73c",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 14,
+    "block_index": 1,
+    "task_id": "6f4073b8-d8ea-4ade-8a18-c5d1d5d5aa9a",
+    "app": "multiapps",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 15,
+    "block_index": 1,
+    "task_id": "70bca0cc-c117-427e-b0be-4df7299ebeb6",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 16,
+    "block_index": 1,
+    "task_id": "6ed0a554-cbee-4b44-84ea-fd6c042f4fe1",
+    "app": "vscode",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 17,
+    "block_index": 1,
+    "task_id": "04d9aeaf-7bed-4024-bedb-e10e6f00eb7f",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 18,
+    "block_index": 1,
+    "task_id": "2e6f678f-472d-4c55-99cc-8e7c5c402a71",
+    "app": "gimp",
+    "infeasible_flag": 1,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 19,
+    "block_index": 1,
+    "task_id": "881deb30-9549-4583-a841-8270c65f2a17",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 20,
+    "block_index": 1,
+    "task_id": "f8369178-fafe-40c2-adc4-b9b08a125456",
+    "app": "chrome",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 21,
+    "block_index": 2,
+    "task_id": "386dbd0e-0241-4a0a-b6a2-6704fba26b1c",
+    "app": "chrome",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 22,
+    "block_index": 2,
+    "task_id": "734d6579-c07d-47a8-9ae2-13339795476b",
+    "app": "gimp",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 23,
+    "block_index": 2,
+    "task_id": "26150609-0da3-4a7d-8868-0faf9c5f01bb",
+    "app": "vscode",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 24,
+    "block_index": 2,
+    "task_id": "48c46dc7-fe04-4505-ade7-723cba1aa6f6",
+    "app": "chrome",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 25,
+    "block_index": 2,
+    "task_id": "28cc3b7e-b194-4bc9-8353-d04c0f4d56d2",
+    "app": "os",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 26,
+    "block_index": 2,
+    "task_id": "42f4d1c7-4521-4161-b646-0a8934e36081",
+    "app": "gimp",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 27,
+    "block_index": 2,
+    "task_id": "936321ce-5236-426a-9a20-e0e3c5dc536f",
+    "app": "libreoffice_writer",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 28,
+    "block_index": 2,
+    "task_id": "da922383-bfa4-4cd3-bbad-6bebab3d7742",
+    "app": "multiapps",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 29,
+    "block_index": 2,
+    "task_id": "3aaa4e37-dc91-482e-99af-132a612d40f3",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 30,
+    "block_index": 2,
+    "task_id": "08c73485-7c6d-4681-999d-919f5c32dcfa",
+    "app": "thunderbird",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 31,
+    "block_index": 2,
+    "task_id": "c867c42d-a52d-4a24-8ae3-f75d256b5618",
+    "app": "thunderbird",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 32,
+    "block_index": 2,
+    "task_id": "0a2e43bf-b26c-4631-a966-af9dfa12c9e5",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 33,
+    "block_index": 2,
+    "task_id": "6a33f9b9-0a56-4844-9c3f-96ec3ffb3ba2",
+    "app": "libreoffice_writer",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 34,
+    "block_index": 2,
+    "task_id": "6054afcb-5bab-4702-90a0-b259b5d3217c",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 35,
+    "block_index": 2,
+    "task_id": "af23762e-2bfd-4a1d-aada-20fa8de9ce07",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 36,
+    "block_index": 2,
+    "task_id": "21760ecb-8f62-40d2-8d85-0cee5725cb72",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 37,
+    "block_index": 2,
+    "task_id": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 38,
+    "block_index": 2,
+    "task_id": "51b11269-2ca8-4b2a-9163-f21758420e78",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 39,
+    "block_index": 2,
+    "task_id": "3ce045a0-877b-42aa-8d2c-b4a863336ab8",
+    "app": "os",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 40,
+    "block_index": 2,
+    "task_id": "a82b78bb-7fde-4cb3-94a4-035baf10bcf0",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 41,
+    "block_index": 3,
+    "task_id": "a01fbce3-2793-461f-ab86-43680ccbae25",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 42,
+    "block_index": 3,
+    "task_id": "f5d96daf-83a8-4c86-9686-bada31fc66ab",
+    "app": "chrome",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 43,
+    "block_index": 3,
+    "task_id": "21df9241-f8d7-4509-b7f1-37e501a823f7",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 44,
+    "block_index": 3,
+    "task_id": "3a7c8185-25c1-4941-bd7b-96e823c9f21f",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 45,
+    "block_index": 3,
+    "task_id": "8979838c-54a5-4454-a2b8-3d135a1a5c8f",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 46,
+    "block_index": 3,
+    "task_id": "42e0a640-4f19-4b28-973d-729602b5a4a7",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 47,
+    "block_index": 3,
+    "task_id": "7dbc52a6-11e0-4c9a-a2cb-1e36cfda80d8",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 48,
+    "block_index": 3,
+    "task_id": "7e287123-70ca-47b9-8521-47db09b69b14",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 49,
+    "block_index": 3,
+    "task_id": "26a8440e-c166-4c50-aef4-bfb77314b46b",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 50,
+    "block_index": 3,
+    "task_id": "15c3b339-88f7-4a86-ab16-e71c58dcb01e",
+    "app": "thunderbird",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 51,
+    "block_index": 3,
+    "task_id": "2b9493d7-49b8-493a-a71b-56cd1f4d6908",
+    "app": "libreoffice_writer",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 52,
+    "block_index": 3,
+    "task_id": "06fe7178-4491-4589-810f-2e2bc9502122",
+    "app": "chrome",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 53,
+    "block_index": 3,
+    "task_id": "185f29bd-5da0-40a6-b69c-ba7f4e0324ef",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 54,
+    "block_index": 3,
+    "task_id": "3a93cae4-ad3e-403e-8c12-65303b271818",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 55,
+    "block_index": 3,
+    "task_id": "21ab7b40-77c2-4ae6-8321-e00d3a086c73",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 56,
+    "block_index": 3,
+    "task_id": "5d901039-a89c-4bfb-967b-bf66f4df075e",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 57,
+    "block_index": 3,
+    "task_id": "554785e9-4523-4e7a-b8e1-8016f565f56a",
+    "app": "gimp",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 58,
+    "block_index": 3,
+    "task_id": "3720f614-37fd-4d04-8a6b-76f54f8c222d",
+    "app": "chrome",
+    "infeasible_flag": 1,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 59,
+    "block_index": 3,
+    "task_id": "58d3eeeb-e9d0-499f-962e-fd0db2a744d8",
+    "app": "gimp",
+    "infeasible_flag": 1,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 60,
+    "block_index": 3,
+    "task_id": "2a729ded-3296-423d-aec4-7dd55ed5fbb3",
+    "app": "gimp",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 61,
+    "block_index": 4,
+    "task_id": "535364ea-05bd-46ea-9937-9f55c68507e8",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 62,
+    "block_index": 4,
+    "task_id": "44ee5668-ecd5-4366-a6ce-c1c9b8d4e938",
+    "app": "chrome",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 63,
+    "block_index": 4,
+    "task_id": "9f3f70fc-5afc-4958-a7b7-3bb4fcb01805",
+    "app": "chrome",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 64,
+    "block_index": 4,
+    "task_id": "f918266a-b3e0-4914-865d-4faa564f1aef",
+    "app": "vscode",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 65,
+    "block_index": 4,
+    "task_id": "1de60575-bb6e-4c3d-9e6a-2fa699f9f197",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 66,
+    "block_index": 4,
+    "task_id": "f23acfd2-c485-4b7c-a1e7-d4303ddfe864",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 67,
+    "block_index": 4,
+    "task_id": "04578141-1d42-4146-b9cf-6fab4ce5fd74",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 68,
+    "block_index": 4,
+    "task_id": "2bd59342-0664-4ccb-ba87-79379096cc08",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 1,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 69,
+    "block_index": 4,
+    "task_id": "b5062e3e-641c-4e3a-907b-ac864d2e7652",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 70,
+    "block_index": 4,
+    "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc",
+    "app": "os",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 71,
+    "block_index": 4,
+    "task_id": "72b810ef-4156-4d09-8f08-a0cf57e7cefe",
+    "app": "libreoffice_writer",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 72,
+    "block_index": 4,
+    "task_id": "00fa164e-2612-4439-992e-157d019a8436",
+    "app": "libreoffice_writer",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 73,
+    "block_index": 4,
+    "task_id": "0326d92d-d218-48a8-9ca1-981cd6d064c7",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 74,
+    "block_index": 4,
+    "task_id": "550ce7e7-747b-495f-b122-acdc4d0b8e54",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 75,
+    "block_index": 4,
+    "task_id": "d1acdb87-bb67-4f30-84aa-990e56a09c92",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 76,
+    "block_index": 4,
+    "task_id": "62f7fd55-0687-4a43-b6e1-3eda16fc6252",
+    "app": "gimp",
+    "infeasible_flag": 1,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 77,
+    "block_index": 4,
+    "task_id": "20236825-b5df-46e7-89bf-62e1d640a897",
+    "app": "vscode",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 78,
+    "block_index": 4,
+    "task_id": "7767eef2-56a3-4cea-8c9f-48c070c7d65b",
+    "app": "gimp",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 79,
+    "block_index": 4,
+    "task_id": "d53ff5ee-3b1a-431e-b2be-30ed2673079b",
+    "app": "libreoffice_writer",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 80,
+    "block_index": 4,
+    "task_id": "3b27600c-3668-4abd-8f84-7bcdebbccbdb",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 81,
+    "block_index": 5,
+    "task_id": "510f64c8-9bcc-4be1-8d30-638705850618",
+    "app": "vscode",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 82,
+    "block_index": 5,
+    "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+    "app": "chrome",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 83,
+    "block_index": 5,
+    "task_id": "51f5801c-18b3-4f25-b0c3-02f85507a078",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 84,
+    "block_index": 5,
+    "task_id": "8472fece-c7dd-4241-8d65-9b3cd1a0b568",
+    "app": "libreoffice_writer",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 85,
+    "block_index": 5,
+    "task_id": "37608790-6147-45d0-9f20-1137bb35703d",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 86,
+    "block_index": 5,
+    "task_id": "480bcfea-d68f-4aaa-a0a9-2589ef319381",
+    "app": "chrome",
+    "infeasible_flag": 1,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 87,
+    "block_index": 5,
+    "task_id": "7a4e4bc8-922c-4c84-865c-25ba34136be1",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 88,
+    "block_index": 5,
+    "task_id": "eb303e01-261e-4972-8c07-c9b4e7a4922a",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 89,
+    "block_index": 5,
+    "task_id": "0cecd4f3-74de-457b-ba94-29ad6b5dafb6",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 90,
+    "block_index": 5,
+    "task_id": "edb61b14-a854-4bf5-a075-c8075c11293a",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 91,
+    "block_index": 5,
+    "task_id": "38f48d40-764e-4e77-a7cf-51dfce880291",
+    "app": "gimp",
+    "infeasible_flag": 1,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 92,
+    "block_index": 5,
+    "task_id": "ce88f674-ab7a-43da-9201-468d38539e4a",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 93,
+    "block_index": 5,
+    "task_id": "f9be0997-4b7c-45c5-b05c-4612b44a6118",
+    "app": "os",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 94,
+    "block_index": 5,
+    "task_id": "bc2b57f3-686d-4ec9-87ce-edf850b7e442",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 95,
+    "block_index": 5,
+    "task_id": "09a37c51-e625-49f4-a514-20a773797a8a",
+    "app": "libreoffice_writer",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 96,
+    "block_index": 5,
+    "task_id": "99146c54-4f37-4ab8-9327-5f3291665e1e",
+    "app": "chrome",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 97,
+    "block_index": 5,
+    "task_id": "30e3e107-1cfb-46ee-a755-2cd080d7ba6a",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 98,
+    "block_index": 5,
+    "task_id": "af2d657a-e6b3-4c6a-9f67-9e3ed015974c",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  },
+  {
+    "pair_index": 99,
+    "block_index": 5,
+    "task_id": "357ef137-7eeb-4c80-a3bb-0951f26a8aff",
+    "app": "libreoffice_calc",
+    "infeasible_flag": 0,
+    "order": "BA",
+    "arms": [
+      "A0-clean-H1",
+      "A0-pkgfix3"
+    ]
+  },
+  {
+    "pair_index": 100,
+    "block_index": 5,
+    "task_id": "73c99fb9-f828-43ce-b87a-01dc07faa224",
+    "app": "libreoffice_impress",
+    "infeasible_flag": 0,
+    "order": "AB",
+    "arms": [
+      "A0-pkgfix3",
+      "A0-clean-H1"
+    ]
+  }
+]

@@ -1,0 +1,53 @@
+--- benchmarks/osworld/experiments/h1_e1_confirmation_55/run_h1_e1.py	2026-12-02 00:46:36
++++ benchmarks/osworld/experiments/h1_e2_confirmation_100/run_h1_e2.py	2026-12-03 18:07:23
+@@ -3,7 +3,7 @@
+ 
+ Inherits Protocol Amendments 1 & 2 identically to Block A:
+ - gpt1 weekly subscription quota ONLY; STOP if active_used_pct + reserve_pct > 77.0%.
+-- Automatic weekly reset logging in h1_e1_quota_register.jsonl.
++- Automatic weekly reset logging in h1_e2_quota_register.jsonl.
+ - Amendment 1: non-blocking prose-in-type contamination rule.
+ - Amendment 2: 2 consecutive 429s or >=3 in 10 episodes stop; 60/120/300s cooldown.
+ - Frozen E1 protocol: gpt1-only, MAX_RELAUNCHES = 12 (max 2 attempts per arm/pair, same infra invalidity and 429 stop rules).
+@@ -32,10 +32,10 @@
+ from benchmarks.osworld.experiments.h1_noharm_48.run_h1_noharm import adjudicate_contamination_amended
+ from benchmarks.osworld.experiments.pilot_3arms.focused_validity import classify_episode_validity
+ 
+-EXP_DIR = REPO_ROOT / "benchmarks/osworld/experiments/h1_e1_confirmation_55"
+-SCHEDULE_PATH = EXP_DIR / "h1_e1_schedule_55.json"
+-MANIFEST_PATH = EXP_DIR / "h1_e1_manifest.jsonl"
+-QUOTA_REGISTER = EXP_DIR / "h1_e1_quota_register.jsonl"
++EXP_DIR = REPO_ROOT / "benchmarks/osworld/experiments/h1_e2_confirmation_100"
++SCHEDULE_PATH = EXP_DIR / "h1_e2_schedule_100.json"
++MANIFEST_PATH = EXP_DIR / "h1_e2_manifest.jsonl"
++QUOTA_REGISTER = EXP_DIR / "h1_e2_quota_register.jsonl"
+ CODEX_HOME = pathlib.Path.home() / ".codex-gpt/chain1/.codex"
+ AUTH_JSON = CODEX_HOME / "auth.json"
+ 
+@@ -315,7 +315,7 @@
+     append_jsonl(
+         MANIFEST_PATH,
+         {
+-            "event": "e1_segment_start",
++            "event": "e2_segment_start",
+             "utc": utc_now(),
+             "start_pair": start_pair,
+             "end_pair": end_pair,
+@@ -448,7 +448,7 @@
+     append_jsonl(
+         MANIFEST_PATH,
+         {
+-            "event": "e1_segment_complete",
++            "event": "e2_segment_complete",
+             "utc": utc_now(),
+             "start_pair": start_pair,
+             "end_pair": end_pair,
+@@ -465,7 +465,7 @@
+ def main() -> int:
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--start-pair", type=int, default=1)
+-    ap.add_argument("--end-pair", type=int, default=55)
++    ap.add_argument("--end-pair", type=int, default=100)
+     args = ap.parse_args()
+     return run_e1(args.start_pair, args.end_pair)
+ 
