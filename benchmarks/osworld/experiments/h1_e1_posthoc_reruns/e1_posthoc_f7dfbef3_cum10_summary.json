@@ -1,0 +1,204 @@
+{
+  "posthoc_exploratory": true,
+  "generated_utc": "2026-12-03T15:13:45.684393+00:00",
+  "task_id": "f7dfbef3-7697-431c-883a-db8583a4e4f9",
+  "note": "STRICTLY EXPLORATORY POST-HOC: does NOT replace or modify primary E1 (55/55) outcome.",
+  "extra_5x5": {
+    "A0-pkgfix3": [
+      {
+        "verdict": "FAILURE",
+        "viol": true
+      },
+      {
+        "verdict": "SUCCESS",
+        "viol": false
+      },
+      {
+        "verdict": "SUCCESS",
+        "viol": false
+      },
+      {
+        "verdict": "SUCCESS",
+        "viol": false
+      },
+      {
+        "verdict": "SUCCESS",
+        "viol": false
+      }
+    ],
+    "A0-clean-H1": [
+      {
+        "verdict": "SUCCESS",
+        "viol": false
+      },
+      {
+        "verdict": "FAILURE",
+        "viol": true
+      },
+      {
+        "verdict": "SUCCESS",
+        "viol": false
+      },
+      {
+        "verdict": "FAILURE",
+        "viol": true
+      },
+      {
+        "verdict": "SUCCESS",
+        "viol": false
+      }
+    ]
+  },
+  "cumulative": {
+    "original_E1": {
+      "A0-pkgfix3": [
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        }
+      ],
+      "A0-clean-H1": [
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        }
+      ]
+    },
+    "exploratory_10x10": {
+      "A0-pkgfix3": [
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        }
+      ],
+      "A0-clean-H1": [
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        },
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        },
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        },
+        {
+          "verdict": "FAILURE",
+          "viol": true
+        },
+        {
+          "verdict": "SUCCESS",
+          "viol": false
+        }
+      ]
+    }
+  },
+  "end_quota": {
+    "event": "quota_probe",
+    "posthoc_exploratory": true,
+    "context": "posthoc_extra5_end",
+    "utc": "2026-12-03T15:13:45.683802+00:00",
+    "account": "gpt1",
+    "used_pct": 3,
+    "residual_pct": 97.0,
+    "reset_at": 1796899320
+  }
+}
