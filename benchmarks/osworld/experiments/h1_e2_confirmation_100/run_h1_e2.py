@@ -334,7 +334,7 @@ def run_e1(start_pair: int, end_pair: int) -> int:
         if pidx < start_pair or pidx > end_pair or pidx in done_pairs:
             continue
 
-        blk = int(pair["block_id"])
+        blk = int(pair.get("block_id", pair.get("block_index")))
         if last_block_probed != blk:
             q = probe_gpt1_quota(f"e1_blk{blk}_pre_pair{pidx}")
             last_block_probed = blk
