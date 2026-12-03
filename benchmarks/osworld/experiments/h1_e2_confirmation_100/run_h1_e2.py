@@ -352,7 +352,7 @@ def run_e1(start_pair: int, end_pair: int) -> int:
         pair_recs: dict[str, dict] = {}
         pair_valid = True
 
-        for arm_label in pair["arm_order"]:
+        for arm_label in pair.get("arm_order", pair.get("arms")):
             if (pidx, arm_label) in done_arms:
                 pair_recs[arm_label] = done_arms[(pidx, arm_label)]
                 continue
