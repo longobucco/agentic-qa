@@ -1,0 +1,49 @@
+{
+  "posthoc_exploratory": true,
+  "generated_utc": "2026-12-03T12:23:37.195184+00:00",
+  "note": "STRICTLY EXPLORATORY POST-HOC: does NOT replace or modify primary E1 (55/55) outcome.",
+  "tasks": {
+    "a097acff-6266-4291-9fbd-137af7ecd439": {
+      "A0-pkgfix3": [
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "A0-clean-H1": [
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS"
+      ]
+    },
+    "f7dfbef3-7697-431c-883a-db8583a4e4f9": {
+      "A0-pkgfix3": [
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS"
+      ],
+      "A0-clean-H1": [
+        "FAILURE",
+        "FAILURE",
+        "SUCCESS",
+        "FAILURE",
+        "FAILURE"
+      ]
+    }
+  },
+  "end_quota": {
+    "event": "quota_probe",
+    "posthoc_exploratory": true,
+    "context": "posthoc_symmetric_end",
+    "utc": "2026-12-03T12:23:37.194682+00:00",
+    "account": "gpt1",
+    "used_pct": 2,
+    "residual_pct": 98.0,
+    "reset_at": 1796899320
+  }
+}
