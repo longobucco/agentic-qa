@@ -31,8 +31,13 @@
     "account": "gpt1 (stop if residual_pct < 25%, i.e., used_pct > 75%)"
   },
   "endpoints": {
-    "primary": "Paired official pass-rate difference (A0-clean-H1 - A0-pkgfix3) and 95% CI on completed E2 blocks (non-inferiority margin -10 pp).",
-    "secondary": "Paired tool-surface violation rate, complete-cost API-eq overhead, and Delta_FD."
+    "primary": "Paired official pass-rate difference (A0-clean-H1 - A0-pkgfix3) and 95% CI on E2 alone (completed 20-pair blocks). Non-inferiority established iff lower 95% CI > -10 pp; otherwise verdict is 'non-inferiorita non stabilita'.",
+    "pooled_note": "Pooled A+B+E1+E2 is strictly descriptive. E2 was designed after E1 and reruns.",
+    "secondary": "Paired tool-surface violation rate, complete-cost API-eq overhead, Delta_FD, and pre-specified descriptive CLI subgroup (command line|terminal|shell).",
+    "cli_subgroup_prespecified": {
+      "e1_tasks": ["d68204bf", "91190194", "f7dfbef3"],
+      "e2_tasks": ["48c46dc7", "2b9493d7", "510f64c8"]
+    }
   },
   "stop_rules": {
     "429_burst": "2 consecutive or >=3 in 10 episodes (60/120/300s cooldown)",
