@@ -148,7 +148,8 @@ def run_one(rep_idx: int, arm_label: str, slot_num: int, is_relaunch: bool) -> t
 
     dirty = bool(prov.get("harness_dirty", False))
     img_ok = prov.get("image") == EXPECTED_IMAGE
-    is_valid, val_reason = classify_episode_validity(run_dir)
+    ev_cls = (res.get("infra_validity") or {}).get("evidence_class")
+    is_valid, val_reason = classify_episode_validity(ev_cls, verdict, ev.get("reason"), res.get("agent_returncode"))
     if verdict not in ("SUCCESS", "FAILURE"):
         is_valid = False
 
