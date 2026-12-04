@@ -62,7 +62,6 @@
     ]
   },
   "protocol": {
-    "plan": "docs/superpowers/plans/2026-09-24-osworld-official-fidelity.md",
     "protocol": "official",
     "backend": "kvm",
     "screen": "1920x1080",

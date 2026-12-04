@@ -350,7 +350,7 @@ def test_official_provenance_records_the_cli_turn_limit(monkeypatch, tmp_path):
 def _leaky_lines(repo):
     return [
         {"type": "attachment", "attachment": {"type": "hook_additional_context",
-                                              "content": ["You have superpowers."]}},
+                                              "content": ["Host hook context."]}},
         {"type": "attachment", "attachment": {"type": "instructions", "files": [
             {"path": "/h/.claude/projects/x/memory/MEMORY.md", "type": "AutoMem"}]}},
         {"type": "attachment", "attachment": {"type": "session_context", "context": {

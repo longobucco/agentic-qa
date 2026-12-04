@@ -16,7 +16,7 @@ import urllib.request
 REPO_ROOT = pathlib.Path("/Users/lucavisconti/Thesis/agentic-qa")
 SCHEDULE_PATH = REPO_ROOT / "benchmarks/osworld/experiments/pilot_3arms/tranche2_schedule.json"
 MANIFEST_PATH = pathlib.Path(
-    "/Users/lucavisconti/.gemini/antigravity/brain/f4c451ec-d541-4bf3-9dac-c0501e67e835/scratch/tranche2_live_manifest.jsonl"
+    "<scratch>/tranche2_live_manifest.jsonl"
 )
 CODEX_HOME = "/Users/lucavisconti/.codex-gpt/chain1/.codex"
 AUTH_JSON = pathlib.Path(CODEX_HOME) / "auth.json"

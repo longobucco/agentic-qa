@@ -129,7 +129,6 @@ def test_official_lock_contents():
     assert lock["population"]["count"] == len(ids) == 361
     assert lock["population"]["sha256"] == digest
     assert lock["protocol"] == {
-        "plan": "docs/superpowers/plans/2026-09-24-osworld-official-fidelity.md",
         "protocol": "official", "backend": "kvm", "screen": "1920x1080", "max_steps": 100,
         "system_prompt_channel": "model_instructions_file"}
     assert tuple(lock["tool_policy"]["isolation_config"]) == gpt_astra.CODEX_ISOLATION_CONFIG
